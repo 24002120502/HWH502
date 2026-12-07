@@ -1,0 +1,28 @@
+/*
+ * iconfont 字体图标样式
+ * 学号：24002120502  姓名：胡文豪
+ * 图标来源：https://www.iconfont.cn/（图标 id 见 font/README.md）
+ */
+@font-face {
+  font-family: "huiconfont";
+  src: url("iconfont.woff2") format("woff2"),
+       url("iconfont.woff") format("woff"),
+       url("iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.hu_iconfont {
+  font-family: "huiconfont" !important;
+  font-size: 26px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hu_zixun:before { content: "\e600"; }
+.hu_haoyou:before { content: "\e601"; }
+.hu_shequ:before { content: "\e602"; }
+.hu_zhanji:before { content: "\e603"; }
+.hu_wode:before { content: "\e604"; }

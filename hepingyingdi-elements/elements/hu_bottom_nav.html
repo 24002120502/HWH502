@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    if (new URLSearchParams(window.location.search).has('hu_transition')) {
+      document.documentElement.classList.add('hu_page_entering');
+      window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => document.documentElement.classList.remove('hu_page_entering'));
+      }, { once: true });
+    }
+  </script>
+  <title>24002120502 胡文豪 - 和平营地战绩页</title>
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_chrome.css">
+  <link rel="stylesheet" href="../font/iconfont.css">
+  <style>
+    .hu_record_page { background: var(--hu-bg); padding-bottom: 8px; }
+    .hu_record_hero { height: 212px; position: relative; overflow: hidden; padding: 0 12px; color: #fff; background: linear-gradient(180deg,rgba(8,15,20,.08) 0%,rgba(9,14,18,.2) 32%,rgba(8,12,16,.91) 100%), radial-gradient(ellipse at 70% 40%,#817d6e 0,#47505a 26%,#26323c 57%,#151c22 100%); }
+    .hu_record_hero::before { content: ""; position: absolute; inset: 42px 0 0; opacity: .48; background: linear-gradient(130deg,transparent 36%,#171d20 36.5% 47%,transparent 47.5%),linear-gradient(35deg,transparent 47%,#353b38 47.5% 58%,transparent 58.5%); }
+    .hu_record_user { position: absolute; top: 116px; left: 10px; z-index: 1; }
+    .hu_record_name { font-size: 15px; font-weight: 700; }
+    .hu_record_account { margin-top: 3px; font-size: 12px; color: #b7c1c8; }
+    .hu_record_account strong { color: #338fd8; font-weight: 500; }
+    .hu_record_share { position: absolute; top: 49px; right: 16px; font-size: 24px; color: #fff; z-index: 1; }
+    .hu_record_season { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 1; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .hu_record_season span { padding: 5px 8px; background: rgba(15,18,21,.78); }
+    .hu_record_season strong { padding: 5px 8px; background: rgba(245,248,250,.94); color: #32383e; font-weight: 500; }
+    .hu_record_summary { margin: -1px 8px 0; padding: 12px 8px 10px; background: #171b1e; color: #f4f5f6; }
+    .hu_record_rankline { display: grid; grid-template-columns: 112px 1fr; gap: 8px; align-items: center; }
+    .hu_record_emblem { height: 52px; border: 2px solid #aa9560; border-radius: 12px 4px; background: linear-gradient(135deg,#d9c58a,#5f573f 56%,#b5a16b); color: #302b1f; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+    .hu_record_grade { font-size: 18px; font-weight: 700; }
+    .hu_record_points { float: right; color: #edb51c; font-size: 14px; }
+    .hu_record_progress { height: 4px; margin-top: 5px; background: #43484c; }
+    .hu_record_progress::before { content: ""; display: block; width: 48%; height: 100%; background: #efb61b; }
+    .hu_record_numbers { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; margin-top: 12px; text-align: center; }
+    .hu_record_numbers div { padding: 6px 1px; background: #252a2e; }
+    .hu_record_numbers strong { display: block; font-size: 15px; }
+    .hu_record_numbers small { display: block; margin-top: 4px; color: #92999f; font-size: 10px; white-space: nowrap; }
+    .hu_record_quick { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; padding: 12px 5px 10px; background: #fff; border-radius: 12px 12px 0 0; }
+    .hu_record_quick_item { min-width: 0; text-align: center; color: #30363c; font-size: 12px; }
+    .hu_record_quick_icon { height: 30px; display: grid; place-items: center; color: #f4b400; font-size: 23px; }
+    .hu_record_loot { padding: 5px 17px 12px; background: #fff; }
+    .hu_record_section_head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 10px; font-size: 16px; font-weight: 700; }
+    .hu_record_more { color: #9da3a8; font-size: 12px; font-weight: 400; }
+    .hu_loot_row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
+    .hu_loot_item { min-width: 0; aspect-ratio: .78; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 5px 4px; border-radius: 0; background: linear-gradient(160deg,#332a25,#171514 72%,#cb7627); color: #ece5dc; font-size: 9px; text-align: center; }
+    .hu_loot_item::before { content: "CH.14"; text-align: left; font-size: 8px; }
+    .hu_record_table { margin-top: 5px; padding: 11px 17px 8px; border-top: 5px solid #edf2f5; background: #fff; }
+    .hu_record_table_head { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+    .hu_record_table_head strong { font-size: 16px; white-space: nowrap; }
+    .hu_record_table_head span { color: #9ba1a6; font-size: 12px; white-space: nowrap; }
+    .hu_record_table_head .hu_record_more { margin-left: auto; }
+    .hu_record_columns,.hu_record_match { display: grid; grid-template-columns: .55fr 1.1fr .75fr .75fr 1.1fr .4fr; align-items: center; gap: 3px; }
+    .hu_record_columns { padding: 5px 3px; background: #f1f5f7; color: #8e969c; font-size: 10px; }
+    .hu_record_match { min-height: 76px; border-bottom: 1px solid #e8edf0; color: #3a4045; }
+    .hu_record_match strong { font-size: 16px; }
+    .hu_record_match span { font-size: 12px; }
+    .hu_record_match small { display: block; margin-top: 3px; color: #9aa1a6; font-size: 9px; }
+    .hu_record_match .hu_match_score { color: #333a40; font-size: 17px; font-weight: 700; }
+    .hu_match_rank { color: #edaa19 !important; }
+    .hu_match_replay { color: #687178; font-size: 20px !important; }
+    .hu_record_logged_out { min-height: calc(100dvh - 90px); align-content: center; justify-items: center; gap: 12px; padding: 32px 24px; background: #fff; text-align: center; }
+    .hu_record_logged_out:not([hidden]) { display: grid; }
+    .hu_record_logged_out_mark { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 18px; background: #fff3dc; color: #f0a000; font-size: 28px; font-weight: 700; }
+    .hu_record_logged_out h1 { margin: 0; color: #252a2e; font-size: 19px; }
+    .hu_record_logged_out p { margin: 0; color: #858d93; font-size: 13px; line-height: 1.6; }
+    .hu_record_login { margin-top: 8px; padding: 10px 28px; border: 0; border-radius: 22px; background: #ffb31a; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+    .hu_record_demo_notice { margin: 0 8px; padding: 9px 12px; background: #fff7e8; color: #88621d; font-size: 12px; line-height: 1.5; }
+  </style>
+</head>
+<body data-active-tab="record" data-status-overlay="true">
+  <div class="hu_phone">
+    <main class="hu_record_page">
+      <section class="hu_record_logged_out" hidden>
+        <div class="hu_record_logged_out_mark" aria-hidden="true">和</div>
+        <h1>登录后查看战绩</h1>
+        <p>登录后才能查看个人段位、战利品和对局数据</p>
+        <button class="hu_record_login" type="button" data-hu-navigate="login">前往登录</button>
+      </section>
+      <div class="hu_record_authenticated" hidden>
+      <p class="hu_record_demo_notice">以下为页面演示数据，并非当前账号的真实游戏战绩。</p>
+      <header class="hu_record_hero">
+        <span class="hu_record_share">□↗</span>
+        <div class="hu_record_user"><div class="hu_record_name">演示玩家 ▣</div><div class="hu_record_account">当前账号 · 演示数据</div></div>
+        <div class="hu_record_season"><span>CH.14赛季⌄</span><span>最近模式　<strong>地铁-全部⌄</strong></span></div>
+      </header>
+      <section class="hu_record_summary">
+        <div class="hu_record_rankline"><div class="hu_record_emblem">本季演示</div><div><div class="hu_record_grade">段位样例 <span class="hu_record_points">0/3000</span></div><div class="hu_record_progress"></div></div></div>
+        <div class="hu_record_numbers"><div><strong>123</strong><small>场数</small></div><div><strong>1.39</strong><small>K/D</small></div><div><strong>601.9万</strong><small>单局最高收益</small></div><div><strong>1.0264亿</strong><small>赛季总收益</small></div></div>
+      </section>
+      <section class="hu_record_quick">
+        <div class="hu_record_quick_item"><span class="hu_record_quick_icon">ϟ</span>启动游戏</div>
+        <div class="hu_record_quick_item"><span class="hu_record_quick_icon">▣</span>周报</div>
+        <div class="hu_record_quick_item"><span class="hu_record_quick_icon">♜</span>地铁战利品</div>
+        <div class="hu_record_quick_item"><span class="hu_record_quick_icon">♙</span>巅峰榜</div>
+        <div class="hu_record_quick_item"><span class="hu_record_quick_icon">♟</span>好友排行</div>
+      </section>
+      <section class="hu_record_loot">
+        <div class="hu_record_section_head"><span>我的地铁战利品　♧</span><span class="hu_record_more">全部战利品 ›</span></div>
+        <div class="hu_loot_row"><div class="hu_loot_item">挚爱八音盒<br>1600000</div><div class="hu_loot_item">微光守望烛<br>1380000</div><div class="hu_loot_item">蚀渊之心<br>1080000</div><div class="hu_loot_item">橘猫揽月<br>815000</div></div>
+      </section>
+      <section class="hu_record_table">
+        <div class="hu_record_table_head"><strong>最近战绩</strong><span>全部⌄　♧</span><span class="hu_record_more">全部对局 ›</span></div>
+        <div class="hu_record_columns"><span>排名</span><span>模式</span><span>淘汰/伤害</span><span>积分</span><span>评分</span><span></span></div>
+        <div class="hu_record_match"><strong>#4</strong><span>海岛<small>排位</small></span><span>3<small>伤害694</small></span><span class="hu_match_score">4966<small class="hu_match_rank">+26</small></span><span class="hu_match_rank">SS MVP<small>10-15 21:43</small></span><span class="hu_match_replay">◉</span></div>
+        <div class="hu_record_match"><strong>#10</strong><span>海岛<small>排位</small></span><span>5<small>伤害1444</small></span><span class="hu_match_score">4940<small class="hu_match_rank">+23</small></span><span class="hu_match_rank">SSS MVP<small>10-15 21:12</small></span><span class="hu_match_replay">◉</span></div>
+      </section>
+      </div>
+    </main>
+  </div>
+  <script src="../js/hu_app_auth.js"></script>
+  <script src="../js/hu_demo_game_data.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+  <script src="../js/hu_app_interactions.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      window.addEventListener('storage', event => {
+        if (event.key === 'hu_app_demo_login_provider' || event.key === 'hu_app_auth_session') window.location.reload();
+      });
+      const hu_authenticated = Boolean(window.hu_app_auth.getUser());
+      document.querySelector('.hu_record_logged_out').hidden = hu_authenticated;
+      document.querySelector('.hu_record_authenticated').hidden = !hu_authenticated;
+      if (!hu_authenticated) return;
+
+      const hu_user = window.hu_app_auth.getUser();
+      const hu_demo_data = window.hu_demo_game_data.hu_for_user(hu_user);
+      document.querySelector('.hu_record_name').textContent = hu_demo_data.displayName + ' ▣';
+      document.querySelector('.hu_record_emblem').textContent = '本季演示';
+      document.querySelector('.hu_record_grade').firstChild.nodeValue = hu_demo_data.rank + ' ';
+      document.querySelector('.hu_record_points').textContent = hu_demo_data.points;
+      document.querySelectorAll('.hu_record_numbers strong').forEach((hu_stat, hu_index) => {
+        hu_stat.textContent = hu_demo_data.currentStats[hu_index];
+      });
+      const hu_loot_row = document.querySelector('.hu_loot_row');
+      hu_loot_row.replaceChildren();
+      hu_demo_data.loot.forEach(hu_item => {
+        const hu_loot = document.createElement('div');
+        hu_loot.className = 'hu_loot_item';
+        hu_loot.append(document.createTextNode(hu_item.name), document.createElement('br'), document.createTextNode(hu_item.value));
+        hu_loot_row.appendChild(hu_loot);
+      });
+      const hu_match_table = document.querySelector('.hu_record_table');
+      hu_match_table.querySelectorAll('.hu_record_match').forEach(hu_match => hu_match.remove());
+      hu_demo_data.matches.forEach(hu_match => {
+        const hu_row = document.createElement('div');
+        hu_row.className = 'hu_record_match';
+        const hu_place = document.createElement('strong');
+        hu_place.textContent = hu_match.placement;
+        const hu_map = document.createElement('span');
+        hu_map.append(document.createTextNode(hu_match.map), Object.assign(document.createElement('small'), { textContent: hu_match.mode }));
+        const hu_kills = document.createElement('span');
+        hu_kills.append(document.createTextNode(String(hu_match.kills)), Object.assign(document.createElement('small'), { textContent: '伤害' + hu_match.damage }));
+        const hu_score = document.createElement('span');
+        hu_score.className = 'hu_match_score';
+        hu_score.append(document.createTextNode(String(hu_match.score)), Object.assign(document.createElement('small'), { className: 'hu_match_rank', textContent: hu_match.delta }));
+        const hu_grade = document.createElement('span');
+        hu_grade.className = 'hu_match_rank';
+        hu_grade.append(document.createTextNode(hu_match.grade), Object.assign(document.createElement('small'), { textContent: hu_match.time }));
+        const hu_replay = document.createElement('span');
+        hu_replay.className = 'hu_match_replay';
+        hu_replay.textContent = '◉';
+        hu_row.append(hu_place, hu_map, hu_kills, hu_score, hu_grade, hu_replay);
+        hu_match_table.appendChild(hu_row);
+      });
+
+      const hu_notify = window.hu_app_notify;
+      const hu_share = document.querySelector('.hu_record_share');
+      hu_share.tabIndex = 0;
+      hu_share.setAttribute('role', 'button');
+      hu_share.setAttribute('aria-label', '分享战绩');
+      hu_share.addEventListener('click', () => window.hu_app_copy(window.location.href, '战绩链接已复制'));
+
+      const hu_season = document.querySelector('.hu_record_season > span:first-child');
+      hu_season.tabIndex = 0;
+      hu_season.setAttribute('role', 'button');
+      hu_season.addEventListener('click', () => {
+        const hu_choice = window.prompt('选择赛季：输入 1 查看 CH.14，输入 2 查看 CH.13', '1');
+        if (hu_choice === '1') hu_season.textContent = 'CH.14赛季⌄';
+        if (hu_choice === '2') hu_season.textContent = 'CH.13赛季⌄';
+      });
+
+      const hu_mode = document.querySelector('.hu_record_season strong');
+      hu_mode.tabIndex = 0;
+      hu_mode.setAttribute('role', 'button');
+      hu_mode.addEventListener('click', () => {
+        const hu_choice = window.prompt('选择模式：输入 1 地铁-全部，输入 2 经典-全部', '1');
+        if (hu_choice === '1') hu_mode.textContent = '地铁-全部⌄';
+        if (hu_choice === '2') hu_mode.textContent = '经典-全部⌄';
+      });
+
+      const hu_quick_actions = document.querySelectorAll('.hu_record_quick_item');
+      const hu_quick_messages = [
+        '启动游戏需安装官方客户端，网页无法代为启动',
+        '周报数据为本地演示内容',
+        '已定位到地铁战利品',
+        '巅峰榜服务尚未接入',
+        '好友排行榜服务尚未接入'
+      ];
+      hu_quick_actions.forEach((action, index) => {
+        action.tabIndex = 0;
+        action.setAttribute('role', 'button');
+        action.addEventListener('click', () => {
+          if (index === 2) document.querySelector('.hu_record_loot').scrollIntoView({ behavior: 'smooth', block: 'center' });
+          hu_notify(hu_quick_messages[index]);
+        });
+      });
+
+      document.querySelector('.hu_record_more').addEventListener('click', () => {
+        document.querySelector('.hu_record_loot').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      document.querySelector('.hu_record_table_head .hu_record_more').addEventListener('click', () => {
+        hu_notify('暂无更多本地战绩数据');
+      });
+
+      const hu_filter = document.querySelector('.hu_record_table_head span:not(.hu_record_more)');
+      hu_filter.tabIndex = 0;
+      hu_filter.setAttribute('role', 'button');
+      hu_filter.addEventListener('click', () => {
+        const hu_ranked = hu_filter.dataset.ranked === 'true';
+        hu_filter.dataset.ranked = String(!hu_ranked);
+        hu_filter.textContent = hu_ranked ? '全部⌄　♧' : '排位⌄　♧';
+        document.querySelectorAll('.hu_record_match').forEach(match => {
+          match.hidden = !hu_ranked && !match.textContent.includes('排位');
+        });
+      });
+
+      document.querySelectorAll('.hu_match_replay').forEach(replay => {
+        replay.tabIndex = 0;
+        replay.setAttribute('role', 'button');
+        replay.setAttribute('aria-label', '查看对局回放');
+        replay.addEventListener('click', () => hu_notify('对局回放服务尚未接入'));
+      });
+      document.querySelectorAll('.hu_loot_item').forEach(loot => {
+        loot.tabIndex = 0;
+        loot.setAttribute('role', 'button');
+        loot.addEventListener('click', () => hu_notify(loot.textContent.replace(/\s+/g, ' ').trim() + '（战利品演示）'));
+      });
+      const hu_record_user = document.querySelector('.hu_record_user');
+      hu_record_user.tabIndex = 0;
+      hu_record_user.setAttribute('role', 'button');
+      hu_record_user.setAttribute('aria-label', '打开个人中心');
+      hu_record_user.addEventListener('click', () => {
+        window.location.href = 'hu_profile_grid.html';
+      });
+    })();
+  </script>
+  <script src="../js/hu_app_chrome.js"></script>
+</body>
+</html>

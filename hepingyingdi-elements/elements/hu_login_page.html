@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-04 | 大模型：Copilot SDK（具体型号未向会话提供） -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>和平营地 - 登录</title>
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_entry.css">
+</head>
+<body class="hu_entry_body">
+  <main class="hu_entry_phone hu_login_screen">
+    <button class="hu_login_back" type="button" aria-label="返回启动页" data-hu-navigate="splash">‹</button>
+    <section class="hu_login_brand">
+      <div class="hu_login_mark" aria-hidden="true">和</div>
+      <h1>欢迎来到和平营地</h1>
+      <p>与千万特种兵一起分享精彩</p>
+    </section>
+    <section class="hu_login_methods" aria-labelledby="hu_login_heading">
+      <h2 id="hu_login_heading">手机号 / 用户名登录</h2>
+      <form class="hu_login_phone_form" novalidate>
+        <div class="hu_login_field">
+          <label for="hu_login_identifier">手机号或用户名</label>
+          <input id="hu_login_identifier" name="identifier" type="text" maxlength="20" autocomplete="username" placeholder="请输入手机号或注册用户名">
+        </div>
+        <div class="hu_login_field">
+          <label for="hu_login_password">密码</label>
+          <input id="hu_login_password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码">
+        </div>
+        <button class="hu_login_submit" type="submit">登录</button>
+      </form>
+      <p class="hu_login_other_title">其他登录方式</p>
+      <div class="hu_login_social">
+        <button class="hu_login_button" type="button" data-login-provider="QQ">
+          <span class="hu_login_social_icon" aria-hidden="true">Q</span>QQ 登录
+        </button>
+        <button class="hu_login_button" type="button" data-login-provider="微信">
+          <span class="hu_login_social_icon hu_login_social_icon_wechat" aria-hidden="true">微</span>微信登录
+        </button>
+      </div>
+      <button class="hu_login_qr" type="button" data-login-qr>扫码登录</button>
+      <div class="hu_login_qr_panel" aria-live="polite">
+        <div class="hu_fake_qr" aria-label="扫码登录示意图"></div>
+        <p>扫码登录示意 · 功能未接入</p>
+      </div>
+      <p class="hu_login_feedback" aria-live="polite"></p>
+      <button class="hu_login_guest" type="button" data-hu-navigate="news">暂不登录，先逛逛</button>
+      <button class="hu_register_login" type="button" data-hu-navigate="register">没有账号？立即注册</button>
+      <p class="hu_login_agreement">登录即表示同意 <a href="#hu_terms">用户协议</a> 与 <a href="#hu_privacy">隐私政策</a></p>
+    </section>
+  </main>
+  <script src="../js/hu_app_auth.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>24002120502 胡文豪 - 和平营地底部导航图标总览（iconfont）</title>
+  <!--
+    学号：24002120502
+    姓名：胡文豪
+    班级：电商 24005
+    说明：底部导航使用的全部图标总览，图标检索自 iconfont 阿里巴巴矢量图标库
+    （https://www.iconfont.cn/），以本地字体文件 font/iconfont.ttf 等呈现。
+  -->
+  <link rel="stylesheet" href="../font/iconfont.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #fff;
+      color: #1c1c1e;
+      padding: 28px 24px;
+    }
+    .hu_icon_title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .hu_icon_sub { font-size: 12px; color: #9a9a9f; margin-bottom: 20px; }
+    .hu_icon_grid { display: flex; gap: 24px; flex-wrap: wrap; }
+    .hu_icon_item {
+      width: 132px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      border: 1px solid #ebebeb; border-radius: 10px; padding: 18px 8px 14px;
+    }
+    .hu_icon_item .hu_iconfont { font-size: 40px; color: #1c1c1e; }
+    .hu_icon_item_active .hu_iconfont { color: #ff9f0a; }
+    .hu_icon_name { font-size: 12px; font-weight: 600; }
+    .hu_icon_meta { font-size: 10px; color: #9a9a9f; text-align: center; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="hu_icon_title">底部导航图标（来源：iconfont 阿里巴巴矢量图标库）</div>
+  <div class="hu_icon_sub">学号：24002120502&nbsp;&nbsp;姓名：胡文豪&nbsp;&nbsp;字体文件：font/iconfont.woff2 / woff / ttf</div>
+  <div class="hu_icon_grid" id="hu_icon_grid"></div>
+
+  <script>
+    /*
+      学号：24002120502
+      姓名：胡文豪
+      班级：电商 24005
+    */
+    (function () {
+      'use strict';
+      // 图标信息：iconfont 图标 id 可在 iconfont.cn 溯源
+      const hu_iconList = [
+        { label: '资讯', cls: 'hu_zixun',    code: '\\e600', id: 1727382,  name: '35新闻、资讯', active: false },
+        { label: '好友', cls: 'hu_haoyou',   code: '\\e601', id: 201692,   name: '3.1 好友',     active: false },
+        { label: '社区', cls: 'hu_shequ',    code: '\\e602', id: 9810491,  name: '社区',         active: false },
+        { label: '战绩', cls: 'hu_zhanji',   code: '\\e603', id: 10129643, name: '战绩',         active: true },
+        { label: '我',   cls: 'hu_wode',     code: '\\e604', id: 19949534, name: '我的',         active: false }
+      ];
+      const grid = document.getElementById('hu_icon_grid');
+      hu_iconList.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'hu_icon_item' + (it.active ? ' hu_icon_item_active' : '');
+        div.innerHTML =
+          '<span class="hu_iconfont ' + it.cls + '"></span>' +
+          '<span class="hu_icon_name">' + it.label + ' · ' + it.cls + '</span>' +
+          '<span class="hu_icon_meta">' + it.code + '<br>iconfont 图标 id: ' + it.id + '<br>原名：' + it.name + '</span>';
+        grid.appendChild(div);
+      });
+    })();
+  </script>
+</body>
+</html>

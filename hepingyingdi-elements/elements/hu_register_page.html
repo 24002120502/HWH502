@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-04 | 大模型：Copilot SDK（具体型号未向会话提供） -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>和平营地 - 注册</title>
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_entry.css">
+</head>
+<body class="hu_entry_body">
+  <main class="hu_entry_phone hu_register_screen">
+    <header class="hu_register_header">
+      <button class="hu_register_back" type="button" aria-label="返回登录页" data-hu-navigate="login">‹</button>
+      <h1>注册和平营地账号</h1>
+    </header>
+    <form class="hu_register_form" novalidate>
+      <div class="hu_register_field">
+        <label for="hu_register_username">用户名</label>
+        <input id="hu_register_username" name="username" type="text" maxlength="20" autocomplete="username" placeholder="3-20 位字母、数字或下划线">
+      </div>
+      <div class="hu_register_field">
+        <label for="hu_register_nickname">昵称</label>
+        <input id="hu_register_nickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="选填，默认使用用户名">
+      </div>
+      <div class="hu_register_field">
+        <label for="hu_register_password">密码</label>
+        <input id="hu_register_password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="至少 8 位，包含字母和数字">
+      </div>
+      <div class="hu_register_field">
+        <label for="hu_register_confirm_password">确认密码</label>
+        <input id="hu_register_confirm_password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="再次输入密码">
+      </div>
+      <label class="hu_register_agreement">
+        <input type="checkbox" name="agreement">
+        <span>我已阅读并同意《用户协议》和《隐私政策》</span>
+      </label>
+      <p class="hu_register_feedback" aria-live="polite"></p>
+      <button class="hu_register_submit" type="submit">注册并登录</button>
+      <button class="hu_register_login" type="button" data-hu-navigate="login">已有账号，返回登录</button>
+    </form>
+  </main>
+  <script src="../js/hu_app_auth.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+  <script>
+    (function () {
+      const hu_form = document.querySelector('.hu_register_form');
+      const hu_feedback = document.querySelector('.hu_register_feedback');
+      const hu_submit = document.querySelector('.hu_register_submit');
+
+      hu_form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const hu_username = hu_form.elements.username.value.trim();
+        const hu_nickname = hu_form.elements.nickname.value.trim();
+        const hu_password = hu_form.elements.password.value;
+        const hu_confirm_password = hu_form.elements.confirmPassword.value;
+        if (!/^[A-Za-z0-9_]{3,20}$/.test(hu_username)) {
+          hu_feedback.textContent = '用户名需为 3-20 位字母、数字或下划线';
+          hu_form.elements.username.focus();
+          return;
+        }
+        if (!/^(?=.*[A-Za-z])(?=.*\d).{8,}$/.test(hu_password)) {
+          hu_feedback.textContent = '密码需至少 8 位，并包含字母和数字';
+          hu_form.elements.password.focus();
+          return;
+        }
+        if (hu_password !== hu_confirm_password) {
+          hu_feedback.textContent = '两次输入的密码不一致';
+          hu_form.elements.confirmPassword.focus();
+          return;
+        }
+        if (!hu_form.elements.agreement.checked) {
+          hu_feedback.textContent = '请先同意用户协议和隐私政策';
+          return;
+        }
+        hu_submit.disabled = true;
+        hu_feedback.textContent = '正在创建账号…';
+        try {
+          await window.hu_app_auth.register({
+            username: hu_username,
+            nickname: hu_nickname,
+            password: hu_password
+          });
+          hu_feedback.textContent = '注册成功，正在进入首页';
+          window.setTimeout(() => window.hu_app_navigate('news'), 500);
+        } catch (hu_error) {
+          hu_feedback.textContent = hu_error.message;
+        } finally {
+          hu_submit.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

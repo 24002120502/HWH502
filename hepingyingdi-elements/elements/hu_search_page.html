@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-04 | 大模型：Copilot SDK（具体型号未向会话提供） -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>和平营地 - 搜索</title>
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_entry.css">
+</head>
+<body>
+  <main class="hu_entry_phone hu_search_page">
+    <header class="hu_search_header">
+      <form id="hu_search_form" class="hu_search_form" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input class="hu_search_input" type="search" aria-label="搜索资讯、攻略和玩家" placeholder="搜索资讯、攻略和玩家" autocomplete="off">
+        <button class="hu_search_clear_input" type="button" aria-label="清空搜索内容">×</button>
+      </form>
+      <button class="hu_search_cancel" type="button" data-hu-back="news">取消</button>
+    </header>
+    <div class="hu_search_content">
+      <section class="hu_search_section">
+        <div class="hu_search_section_head">
+          <h1>搜索历史</h1>
+          <button class="hu_search_clear_history" type="button" aria-label="清空搜索历史" data-clear-history>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v6m4-6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </button>
+        </div>
+        <div class="hu_search_history"></div>
+      </section>
+      <section class="hu_search_section hu_search_discovery" aria-label="热门搜索与搜索推荐">
+        <div class="hu_search_discovery_card">
+          <div class="hu_search_section_head"><h2>营地热搜</h2></div>
+          <ol class="hu_search_hot_list">
+            <li class="hu_search_hot_item" role="button" tabindex="0" data-search-query="灵敏度设置"><span class="hu_search_hot_fire">🔥</span><span class="hu_search_hot_title">灵敏度设置</span></li>
+            <li class="hu_search_hot_item" role="button" tabindex="0" data-search-query="自动加密箱"><span class="hu_search_hot_fire">🔥</span><span class="hu_search_hot_title">自动加密箱</span></li>
+            <li class="hu_search_hot_item" role="button" tabindex="0" data-search-query="精英战场求购"><span class="hu_search_hot_fire">🔥</span><span class="hu_search_hot_title">精英战场求购</span></li>
+            <li class="hu_search_hot_item" role="button" tabindex="0" data-search-query="地铁交易记录"><span class="hu_search_rank">4</span><span class="hu_search_hot_title">地铁交易记录</span></li>
+            <li class="hu_search_hot_item" role="button" tabindex="0" data-search-query="画质提升"><span class="hu_search_rank">5</span><span class="hu_search_hot_title">画质提升</span></li>
+            <li class="hu_search_hot_item" role="button" tabindex="0" data-search-query="跨系统角色转移"><span class="hu_search_rank">6</span><span class="hu_search_hot_title">跨系统角色转移</span></li>
+            <li class="hu_search_hot_item" role="button" tabindex="0" data-search-query="营地工具"><span class="hu_search_rank">7</span><span class="hu_search_hot_title">营地工具</span></li>
+          </ol>
+        </div>
+        <div class="hu_search_discovery_card">
+          <div class="hu_search_section_head"><h2>猜你想搜</h2></div>
+          <ul class="hu_search_suggestion_list">
+            <li><button type="button" data-search-query="MK12射手步枪"><span>•</span>MK12射手步枪</button></li>
+            <li><button type="button" data-search-query="野牛冲锋枪"><span>•</span>野牛冲锋枪</button></li>
+            <li><button type="button" data-search-query="团竞排位"><span>•</span>团竞排位</button></li>
+            <li><button type="button" data-search-query="自行车"><span>•</span>自行车</button></li>
+            <li><button type="button" data-search-query="声音提示"><span>•</span>声音提示</button></li>
+            <li><button type="button" data-search-query="轩辕禁地"><span>•</span>轩辕禁地</button></li>
+            <li><button type="button" data-search-query="史前蝾螈"><span>•</span>史前蝾螈</button></li>
+            <li><button type="button" data-search-query="格蕾丝"><span>•</span>格蕾丝</button></li>
+          </ul>
+        </div>
+      </section>
+      <section class="hu_search_section hu_search_ranking_section" aria-labelledby="hu_search_ranking_heading">
+        <div class="hu_search_section_head"><h2 id="hu_search_ranking_heading">热门榜单</h2></div>
+        <div class="hu_search_ranking_scroller" role="region" aria-label="热门榜单，可左右滑动" tabindex="0">
+          <section class="hu_search_rank_card" aria-labelledby="hu_search_popular_heading">
+            <h3 id="hu_search_popular_heading">人气榜</h3>
+            <ol class="hu_search_rank_entries">
+              <li>
+                <button class="hu_search_rank_entry" type="button" data-search-query="密钥获取方法">
+                  <span class="hu_search_rank_art hu_search_rank_art_gold"><span class="hu_search_rank_medal">1</span><span>精彩攻略</span></span>
+                  <span class="hu_search_rank_copy"><strong>百分百获得密钥的3种快速方法</strong><span class="hu_search_rank_metrics">点赞 39.8万　评论 565</span><small>柚子家的妹妹</small></span>
+                </button>
+              </li>
+              <li>
+                <button class="hu_search_rank_entry" type="button" data-search-query="地铁逃生">
+                  <span class="hu_search_rank_art hu_search_rank_art_blue"><span class="hu_search_rank_medal">2</span><span>地铁逃生</span></span>
+                  <span class="hu_search_rank_copy"><strong>地铁小剧场回归！看鼠鼠如何逃离苏尔南</strong><span class="hu_search_rank_metrics">点赞 2.4万　评论 9117</span><small>策划小白裙</small></span>
+                </button>
+              </li>
+              <li>
+                <button class="hu_search_rank_entry" type="button" data-search-query="史上最简单清图">
+                  <span class="hu_search_rank_art hu_search_rank_art_olive"><span class="hu_search_rank_medal">3</span><span>实战复盘</span></span>
+                  <span class="hu_search_rank_copy"><strong>史上最简单的一次清图！纯探头教学</strong><span class="hu_search_rank_metrics">点赞 1.8万　评论 2301</span><small>营地攻略组</small></span>
+                </button>
+              </li>
+            </ol>
+          </section>
+          <section class="hu_search_rank_card" aria-labelledby="hu_search_highlight_heading">
+            <h3 id="hu_search_highlight_heading">高能榜</h3>
+            <ol class="hu_search_rank_entries">
+              <li>
+                <button class="hu_search_rank_entry" type="button" data-search-query="极限反杀">
+                  <span class="hu_search_rank_art hu_search_rank_art_purple"><span class="hu_search_rank_medal">1</span><span>极限反杀</span></span>
+                  <span class="hu_search_rank_copy"><strong>一打四极限反杀，这波配合太稳了</strong><span class="hu_search_rank_metrics">播放 82.6万　评论 4802</span><small>海岛突击手</small></span>
+                </button>
+              </li>
+              <li>
+                <button class="hu_search_rank_entry" type="button" data-search-query="决赛圈战术">
+                  <span class="hu_search_rank_art hu_search_rank_art_red"><span class="hu_search_rank_medal">2</span><span>决赛圈</span></span>
+                  <span class="hu_search_rank_copy"><strong>决赛圈烟雾封锁与转点实战演示</strong><span class="hu_search_rank_metrics">播放 56.3万　评论 3290</span><small>战术研究所</small></span>
+                </button>
+              </li>
+              <li>
+                <button class="hu_search_rank_entry" type="button" data-search-query="四排默契配合">
+                  <span class="hu_search_rank_art hu_search_rank_art_teal"><span class="hu_search_rank_medal">3</span><span>四排配合</span></span>
+                  <span class="hu_search_rank_copy"><strong>四排默契配合，队友间的神级救援</strong><span class="hu_search_rank_metrics">播放 42.1万　评论 1876</span><small>晚风小队</small></span>
+                </button>
+              </li>
+            </ol>
+          </section>
+        </div>
+      </section>
+      <section class="hu_search_results" aria-live="polite"></section>
+    </div>
+  </main>
+  <script src="../js/hu_news_data.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24002120502 胡文豪 - AI 助手</title>
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <style>
+    body { background: #f3f6fb; }
+    .hu_ai_phone { width: 100%; max-width: 390px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; background: radial-gradient(ellipse at 50% 0%,#e8eaff 0,transparent 35%),#f7f8fc; }
+    .hu_ai_header { height: 56px; flex: 0 0 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid rgba(41,49,76,.06); }
+    .hu_ai_back,.hu_ai_new { width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #30364a; font: inherit; font-size: 23px; cursor: pointer; }
+    .hu_ai_header_title { text-align: center; color: #252b3b; font-size: 16px; font-weight: 700; }
+    .hu_ai_header_title small { display: block; margin-top: 1px; color: #9399a8; font-size: 10px; font-weight: 400; }
+    .hu_ai_messages { flex: 1; padding: 25px 16px 18px; overflow-y: auto; }
+    .hu_ai_intro { margin: 3px 0 24px; text-align: center; }
+    .hu_ai_mark { width: 58px; height: 58px; margin: 0 auto 12px; display: grid; place-items: center; border-radius: 20px; background: linear-gradient(145deg,#7787ff,#a75be4); color: #fff; font-size: 29px; box-shadow: 0 8px 20px rgba(112,106,223,.27); }
+    .hu_ai_intro h1 { color: #252b3b; font-size: 20px; }
+    .hu_ai_intro p { margin-top: 5px; color: #82899a; font-size: 12px; }
+    .hu_ai_notice { max-width: 290px; margin: 13px auto 0; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.76); color: #9a9eaa; font-size: 10px; }
+    .hu_ai_suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .hu_ai_suggestion { min-height: 65px; padding: 10px 11px; border: 1px solid #e8eaf3; border-radius: 11px; background: rgba(255,255,255,.9); color: #4a5061; text-align: left; font: inherit; font-size: 12px; line-height: 1.45; cursor: pointer; transition: border-color .16s, transform .16s; }
+    .hu_ai_suggestion:active { transform: scale(.97); border-color: #9d8bea; }
+    .hu_ai_suggestion span { display: block; margin-bottom: 3px; color: #8d78dc; font-size: 15px; }
+    .hu_ai_message { max-width: 88%; margin: 12px 0; padding: 10px 12px; border-radius: 13px; color: #42495b; background: #fff; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 2px 8px rgba(45,52,79,.04); }
+    .hu_ai_message_user { margin-left: auto; color: #fff; background: linear-gradient(120deg,#7c81ef,#9c69d6); }
+    .hu_ai_message_error { color: #a64b45; background: #fff4f2; white-space: pre-wrap; }
+    .hu_ai_retry { display: block; margin-top: 7px; padding: 4px 10px; border: 1px solid #e7b5af; border-radius: 7px; background: #fff; color: #a64b45; font: inherit; font-size: 11px; cursor: pointer; }
+    .hu_ai_message_loading { color: #969bad; }
+    .hu_ai_composer { position: sticky; bottom: 0; padding: 10px 12px max(12px,env(safe-area-inset-bottom)); border-top: 1px solid rgba(41,49,76,.06); background: rgba(248,249,253,.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+    .hu_ai_form { display: flex; align-items: flex-end; gap: 8px; padding: 7px 7px 7px 13px; border: 1px solid #e5e7f0; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px rgba(55,61,94,.05); }
+    .hu_ai_input { flex: 1; min-width: 0; max-height: 88px; resize: none; border: 0; outline: 0; color: #343a4b; font: inherit; font-size: 13px; line-height: 1.5; }
+    .hu_ai_input::placeholder { color: #a5a9b5; }
+    .hu_ai_send { width: 34px; height: 34px; flex: 0 0 34px; border: 0; border-radius: 10px; background: linear-gradient(140deg,#7885f5,#a06bd8); color: #fff; font-size: 17px; cursor: pointer; }
+    .hu_ai_send:disabled { opacity: .42; cursor: default; }
+    .hu_ai_footer_note { padding: 6px 0 0; color: #a0a5b1; text-align: center; font-size: 9px; }
+    @media (min-width: 600px) {
+      .hu_ai_phone { min-height: 700px; height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="hu_ai_phone">
+    <header class="hu_ai_header">
+      <button class="hu_ai_back" type="button" aria-label="返回首页">‹</button>
+      <div class="hu_ai_header_title">AI 助手<small>和平营地 · 智能陪练</small></div>
+      <button class="hu_ai_new" type="button" aria-label="新对话">＋</button>
+    </header>
+    <section class="hu_ai_messages" aria-live="polite">
+      <div class="hu_ai_intro">
+        <div class="hu_ai_mark" aria-hidden="true">✦</div>
+        <h1>你好，特种兵</h1>
+        <p>我是你的和平营地 AI 助手，今天想了解什么？</p>
+        <div class="hu_ai_notice">发送问题，与 AI 助手开始对话</div>
+      </div>
+      <div class="hu_ai_suggestions">
+        <button class="hu_ai_suggestion" type="button" data-prompt="四人小队决赛圈怎么分工？"><span>⌖ 战术分析</span>四人小队决赛圈怎么分工？</button>
+        <button class="hu_ai_suggestion" type="button" data-prompt="推荐一条海岛安全进圈路线"><span>▧ 地图攻略</span>推荐一条海岛安全进圈路线</button>
+        <button class="hu_ai_suggestion" type="button" data-prompt="M416 配什么配件更稳？"><span>♜ 武器搭配</span>M416 配什么配件更稳？</button>
+        <button class="hu_ai_suggestion" type="button" data-prompt="新手如何快速积累装备？"><span>◷ 地铁逃生</span>新手如何快速积累装备？</button>
+      </div>
+    </section>
+    <footer class="hu_ai_composer">
+      <form class="hu_ai_form">
+        <textarea class="hu_ai_input" rows="1" maxlength="300" aria-label="输入问题" placeholder="问问 AI 助手…"></textarea>
+        <button class="hu_ai_send" type="submit" aria-label="发送" disabled>↑</button>
+      </form>
+      <p class="hu_ai_footer_note">AI 生成内容仅供参考，请以游戏内实际情况为准</p>
+    </footer>
+  </main>
+  <script src="../js/hu_ai_config.js"></script>
+  <script src="../js/hu_ai_assistant.js"></script>
+</body>
+</html>

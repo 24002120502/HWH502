@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-04 | 大模型：Copilot SDK（具体型号未向会话提供） -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>和平营地 - 资讯详情</title>
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_entry.css">
+</head>
+<body>
+  <main class="hu_detail_screen">
+    <header class="hu_detail_header">
+      <button class="hu_detail_back" type="button" aria-label="返回资讯页">‹</button>
+      <h1>资讯详情</h1>
+      <button class="hu_detail_more" type="button" aria-label="更多">···</button>
+    </header>
+    <section class="hu_detail_cover">
+      <h2>正在加载资讯...</h2>
+    </section>
+    <article class="hu_detail_body">
+      <div class="hu_detail_meta"></div>
+      <div class="hu_detail_content"></div>
+    </article>
+  </main>
+  <script src="../js/hu_app_interactions.js"></script>
+  <script src="../js/hu_news_data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const hu_params = new URLSearchParams(window.location.search);
+      const hu_id = hu_params.get('id');
+      const hu_cover = document.querySelector('.hu_detail_cover');
+      const hu_cover_title = hu_cover.querySelector('h2');
+      const hu_meta = document.querySelector('.hu_detail_meta');
+      const hu_content = document.querySelector('.hu_detail_content');
+      const hu_back = document.querySelector('.hu_detail_back');
+      const hu_more = document.querySelector('.hu_detail_more');
+
+      hu_back.addEventListener('click', () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = 'hu_news_page.html';
+        }
+      });
+
+      hu_more.addEventListener('click', () => {
+        const hu_action = window.prompt('更多操作：输入 1 收藏，输入 2 举报', '1');
+        if (hu_action === '1') window.hu_app_notify('已加入本地收藏（演示）');
+        if (hu_action === '2') window.hu_app_notify('已收到反馈（演示）');
+      });
+
+      window.hu_news_data.load()
+        .then(hu_items => {
+          if (!hu_id) throw new Error('缺少资讯 ID 参数');
+          const hu_item = hu_items.find(item => item.id === hu_id);
+          if (!hu_item) throw new Error('未找到指定资讯');
+          hu_cover_title.textContent = hu_item.title;
+          const hu_category = document.createElement('span');
+          hu_category.className = 'hu_detail_tag';
+          hu_category.textContent = hu_item.category;
+          const hu_author = document.createElement('span');
+          hu_author.textContent = hu_item.author;
+          const hu_date = document.createElement('span');
+          hu_date.textContent = hu_item.publishedAt;
+          hu_meta.replaceChildren(hu_category, hu_author, hu_date);
+          hu_content.innerHTML = '';
+          const hu_summary = document.createElement('h3');
+          hu_summary.textContent = hu_item.summary;
+          hu_content.appendChild(hu_summary);
+          hu_item.content.forEach(text => {
+            const hu_paragraph = document.createElement('p');
+            hu_paragraph.textContent = text;
+            hu_content.appendChild(hu_paragraph);
+          });
+          const hu_action = document.createElement('div');
+          hu_action.className = 'hu_detail_action';
+          hu_action.innerHTML = '<button type="button" data-detail-action="like">点赞</button><button type="button" data-detail-action="comment">评论</button><button type="button" data-detail-action="share">分享</button>';
+          hu_content.appendChild(hu_action);
+          hu_action.addEventListener('click', event => {
+            const hu_button = event.target.closest('[data-detail-action]');
+            if (!hu_button) return;
+            if (hu_button.dataset.detailAction === 'like') {
+              const hu_liked = hu_button.classList.toggle('hu_detail_liked');
+              hu_button.textContent = hu_liked ? '已点赞' : '点赞';
+            } else if (hu_button.dataset.detailAction === 'comment') {
+              const hu_comment = window.prompt('写下你的评论（仅本次页面演示）');
+              if (hu_comment && hu_comment.trim()) {
+                const hu_comment_item = document.createElement('p');
+                hu_comment_item.textContent = '我：' + hu_comment.trim();
+                hu_content.insertBefore(hu_comment_item, hu_action);
+                window.hu_app_notify('评论已添加到当前页面');
+              }
+            } else {
+              window.hu_app_copy(window.location.href, '资讯链接已复制');
+            }
+          });
+        })
+        .catch(error => {
+          console.error('资讯详情加载失败。', error);
+          hu_cover_title.textContent = '资讯加载失败';
+          hu_content.textContent = error.message;
+        });
+    })();
+  </script>
+</body>
+</html>

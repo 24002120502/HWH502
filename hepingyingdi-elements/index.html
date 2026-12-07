@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>24002120502 胡文豪 - 和平营地网页元素设计汇总</title>
+  <!--
+    学号：24002120502
+    姓名：胡文豪
+    班级：电商 24005
+    项目选题：和平营地
+    说明：本页用于汇总预览项目页面，分别打开 elements/ 下的独立文件也可单独查看。
+  -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { overscroll-behavior-y: none; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      padding: 32px 20px;
+      min-height: 100vh;
+    }
+    .hu_info {
+      max-width: 1200px;
+      margin: 0 auto 32px;
+      text-align: center;
+    }
+    .hu_info h1 { font-size: 22px; margin-bottom: 8px; }
+    .hu_info p { color: #8e8e93; font-size: 14px; }
+    .hu_grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .hu_item {
+      background: #1c1c1e;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #2c2c2e;
+    }
+    .hu_item_header {
+      padding: 12px 16px;
+      border-bottom: 1px solid #2c2c2e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hu_item_title { font-size: 15px; font-weight: 600; }
+    .hu_item_link {
+      font-size: 12px;
+      color: #ff9f0a;
+      text-decoration: none;
+    }
+    .hu_item_frame {
+      width: 100%;
+      height: 700px;
+      border: none;
+      display: block;
+      background: #0d0d0d;
+    }
+    @media (max-width: 600px) {
+      body { padding: 0; overflow: hidden; }
+      .hu_info,
+      .hu_item_header { display: none; }
+      .hu_grid { display: block; width: 100%; height: 100vh; height: 100dvh; }
+      .hu_item { display: none; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
+      .hu_item.hu_item_active { display: block; }
+      .hu_item_frame { width: 100%; height: 100vh; height: 100dvh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hu_info">
+    <h1>和平营地 · 网页元素设计</h1>
+    <p>学号：24002120502 &nbsp;|&nbsp; 姓名：胡文豪 &nbsp;|&nbsp; 班级：电商 24005</p>
+  </div>
+
+  <div class="hu_grid">
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">APP 启动画面</span>
+        <a class="hu_item_link" href="elements/hu_splash_page.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_splash_page.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">登录方式</span>
+        <a class="hu_item_link" href="elements/hu_login_page.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_login_page.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">账号注册</span>
+        <a class="hu_item_link" href="elements/hu_register_page.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_register_page.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">统一搜索页</span>
+        <a class="hu_item_link" href="elements/hu_search_page.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_search_page.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">元素一：消息/联系人列表项</span>
+        <a class="hu_item_link" href="elements/hu_msg_item.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_msg_item.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">元素二：社区帖子卡</span>
+        <a class="hu_item_link" href="elements/hu_post_card.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_post_card.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">元素三：资讯推荐页</span>
+        <a class="hu_item_link" href="elements/hu_news_page.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_news_page.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">内容详情页（URL 参数加载）</span>
+        <a class="hu_item_link" href="elements/hu_detail_page.html?id=gun-test" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_detail_page.html?id=gun-test"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">元素四：个人中心与游戏名片</span>
+        <a class="hu_item_link" href="elements/hu_profile_grid.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_profile_grid.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">账号设置</span>
+        <a class="hu_item_link" href="elements/hu_settings_page.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_settings_page.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">元素五：战绩与地铁战利品</span>
+        <a class="hu_item_link" href="elements/hu_bottom_nav.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_bottom_nav.html"></iframe>
+    </div>
+
+    <div class="hu_item">
+      <div class="hu_item_header">
+        <span class="hu_item_title">AI 助手</span>
+        <a class="hu_item_link" href="elements/hu_ai_assistant.html" target="_blank">单独打开</a>
+      </div>
+      <iframe class="hu_item_frame" src="elements/hu_ai_assistant.html"></iframe>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const hu_pages = {
+        splash: 'hu_splash_page.html',
+        login: 'hu_login_page.html',
+        register: 'hu_register_page.html',
+        news: 'hu_news_page.html',
+        search: 'hu_search_page.html',
+        friend: 'hu_msg_item.html',
+        community: 'hu_post_card.html',
+        record: 'hu_bottom_nav.html',
+        me: 'hu_profile_grid.html',
+        settings: 'hu_settings_page.html',
+        ai: 'hu_ai_assistant.html'
+      };
+      const hu_items = Array.from(document.querySelectorAll('.hu_item'));
+      let hu_active_page_key = 'news';
+      let hu_search_return_key = null;
+      const hu_select_page = key => {
+        const hu_filename = hu_pages[key];
+        if (!hu_filename) return false;
+        const hu_item = hu_items.find(item => {
+          const hu_frame = item.querySelector('.hu_item_frame');
+          return hu_frame && new URL(hu_frame.src).pathname.endsWith('/' + hu_filename);
+        });
+        if (!hu_item) return false;
+        hu_items.forEach(item => item.classList.toggle('hu_item_active', item === hu_item));
+        hu_active_page_key = key;
+        return true;
+      };
+      const hu_send_shell_mode = () => {
+        const hu_mobile = window.matchMedia('(max-width: 600px)').matches;
+        hu_items.forEach(item => {
+          const hu_frame = item.querySelector('.hu_item_frame');
+          hu_frame?.contentWindow?.postMessage({ type: 'hu_app_shell', mobile: hu_mobile }, '*');
+        });
+      };
+
+      hu_select_page('news');
+      hu_items.forEach(item => item.querySelector('.hu_item_frame').addEventListener('load', hu_send_shell_mode));
+      window.addEventListener('resize', hu_send_shell_mode);
+      hu_send_shell_mode();
+      window.addEventListener('message', event => {
+        const hu_is_project_frame = hu_items.some(item => item.querySelector('.hu_item_frame')?.contentWindow === event.source);
+        if (!hu_is_project_frame) return;
+        if (event.data?.type === 'hu_app_navigate') {
+          if (event.data.key === 'search') {
+            hu_search_return_key = hu_active_page_key;
+          } else {
+            hu_search_return_key = null;
+          }
+          hu_select_page(event.data.key);
+          return;
+        }
+        if (event.data?.type === 'hu_app_back') {
+          const hu_fallback_key = hu_pages[event.data.fallbackKey] ? event.data.fallbackKey : 'news';
+          const hu_return_key = hu_active_page_key === 'search' && hu_search_return_key
+            ? hu_search_return_key
+            : hu_fallback_key;
+          hu_search_return_key = null;
+          hu_select_page(hu_return_key);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

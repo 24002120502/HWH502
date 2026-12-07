@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    if (new URLSearchParams(window.location.search).has('hu_transition')) {
+      document.documentElement.classList.add('hu_page_entering');
+      window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => document.documentElement.classList.remove('hu_page_entering'));
+      }, { once: true });
+    }
+  </script>
+  <title>24002120502 胡文豪 - 元素二：社区帖子卡</title>
+  <!--
+    学号：24002120502
+    姓名：胡文豪
+    班级：电商 24005
+    项目选题：和平营地
+  -->
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_chrome.css">
+  <link rel="stylesheet" href="../font/iconfont.css">
+  <style>
+    /* ===== 元素二：社区帖子卡 专属样式 ===== */
+    .hu_post_page {
+      background: var(--hu-bg);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .hu_post_card {
+      background: var(--hu-surface);
+      border-radius: var(--hu-radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: hu_fade_in 0.4s ease-out forwards;
+    }
+
+    .hu_post_header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .hu_post_avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff9f0a, #ff3b30);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .hu_post_avatar img,
+    .hu_post_avatar svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hu_post_meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hu_post_name_row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hu_post_name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--hu-text);
+    }
+
+    .hu_post_tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .hu_post_tag_official {
+      background: rgba(255, 159, 10, 0.15);
+      color: var(--hu-gold);
+    }
+
+    .hu_post_tag_team {
+      background: rgba(255, 59, 48, 0.15);
+      color: var(--hu-red);
+    }
+
+    .hu_post_status {
+      font-size: 12px;
+      color: var(--hu-text-secondary);
+    }
+
+    .hu_post_follow {
+      padding: 5px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--hu-gold);
+      background: transparent;
+      color: var(--hu-gold);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .hu_post_follow:hover {
+      background: rgba(255, 159, 10, 0.1);
+    }
+
+    .hu_post_follow_active {
+      background: var(--hu-surface-2);
+      border-color: var(--hu-border);
+      color: var(--hu-text-secondary);
+    }
+
+    .hu_post_title {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      color: var(--hu-text);
+    }
+
+    .hu_post_topic {
+      display: inline-block;
+      background: rgba(10, 132, 255, 0.15);
+      color: var(--hu-blue);
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .hu_post_content {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--hu-text-secondary);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      line-clamp: 3;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .hu_post_content_expanded {
+      -webkit-line-clamp: unset;
+      line-clamp: none;
+      display: block;
+      color: var(--hu-text);
+    }
+
+    .hu_post_more {
+      color: var(--hu-blue);
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 4px;
+      white-space: nowrap;
+    }
+
+    .hu_post_media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--hu-radius-sm);
+      overflow: hidden;
+      background: linear-gradient(135deg, #1c1c1e, #2c2c2e);
+      margin-bottom: 12px;
+    }
+
+    .hu_post_media_img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hu_post_play {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .hu_post_play:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    .hu_post_play svg {
+      width: 20px;
+      height: 20px;
+      margin-left: 2px;
+    }
+
+    .hu_post_footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid var(--hu-border);
+    }
+
+    .hu_post_date {
+      font-size: 12px;
+      color: var(--hu-text-secondary);
+    }
+
+    .hu_post_actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hu_post_action {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--hu-text-secondary);
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    .hu_post_action svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s;
+    }
+
+    .hu_post_action:hover {
+      color: var(--hu-text);
+    }
+
+    .hu_post_action:active svg {
+      transform: scale(0.85);
+    }
+
+    .hu_post_like_active {
+      color: var(--hu-red);
+    }
+
+    .hu_post_like_active svg {
+      fill: currentColor;
+    }
+
+    /* 关注按钮缩放反馈 */
+    .hu_post_follow.pressed {
+      transform: scale(0.95);
+    }
+
+    .hu_post_page { padding: 0; background: #f4f9fc; }
+    .hu_community_tabs { height: 52px; padding: 0 15px; display: flex; align-items: center; gap: 14px; overflow: hidden; white-space: nowrap; background: #f4f9fc; }
+    .hu_community_tabs span { position: relative; color: #424950; font-size: 15px; }
+    .hu_community_tabs .active { color: #252b30; font-size: 19px; font-weight: 700; }
+    .hu_community_tabs .active::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 18px; height: 3px; transform: translateX(-50%); background: #f3b400; }
+    .hu_community_search { margin-left: auto; font-size: 21px !important; color: #384047 !important; }
+    .hu_post_card { padding: 13px 17px 11px; margin: 0; border-radius: 0; border-bottom: 1px solid #e7ecef; background: #f7fafc; opacity: 1; animation: none; }
+    .hu_post_header { gap: 10px; margin-bottom: 12px; }
+    .hu_post_avatar { width: 40px; height: 40px; background: linear-gradient(135deg,#d9c48b,#7c6a37); color: #3b3320; }
+    .hu_post_name { font-size: 15px; }
+    .hu_post_status { font-size: 12px; }
+    .hu_post_follow { min-width: 53px; padding: 5px 10px; border: 0; border-radius: 2px; background: #fff2cc; color: #e8b533; font-size: 13px; }
+    .hu_post_follow_active { background: #edf0f2; color: #969ca1; }
+    .hu_post_title { margin: 4px 0 8px; color: #4a6279; font-size: 17px; line-height: 1.45; }
+    .hu_post_topic { margin: 0 0 8px; padding: 3px 6px; border-radius: 2px; background: #edf1f3; color: #707980; font-size: 13px; }
+    .hu_post_content { margin-bottom: 8px; color: #353b40; font-size: 14px; line-clamp: 2; -webkit-line-clamp: 2; }
+    .hu_post_more { color: #91989e; font-size: 13px; }
+    .hu_post_media { width: min(62%, 235px); aspect-ratio: .61; margin: 12px 0 10px; border-radius: 0; background: linear-gradient(160deg,#f36c18 0 18%,#282521 18% 62%,#ee7519 62% 100%); }
+    .hu_post_play { width: 40px; height: 40px; }
+    .hu_post_footer { padding-top: 5px; border: 0; }
+    .hu_post_date { color: #969da3; font-size: 13px; }
+    .hu_post_actions { gap: 12px; }
+    .hu_post_action { gap: 3px; color: #646d74; font-size: 12px; white-space: nowrap; }
+    .hu_post_action svg { width: 17px; height: 17px; }
+    .hu_post_card:nth-of-type(2) .hu_post_content { display: none; }
+    .hu_post_card:nth-of-type(2) .hu_post_follow { display: none; }
+
+    .hu_post_page { padding-bottom: 12px; background: #f4f9fc; }
+    .hu_square_header { height: 67px; padding: 8px 18px 12px; display: flex; align-items: center; justify-content: space-between; }
+    .hu_square_header h1 { font-size: 21px; font-weight: 700; }
+    .hu_square_search { width: 132px; height: 31px; border-radius: 18px; padding: 0 11px; display: flex; align-items: center; gap: 7px; color: #8c9399; background: #edf1f4; font-size: 13px; }
+    .hu_square_search svg { width: 16px; height: 16px; flex: 0 0 16px; }
+    .hu_square_banner_stack { position: relative; height: 172px; margin: 4px 17px 19px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .hu_square_banner { position: absolute; inset: 0 17px 0 0; overflow: hidden; border-radius: 8px; color: #fff; transition: transform .42s ease,opacity .42s ease; touch-action: pan-y; }
+    .hu_square_banner[data-position="0"] { z-index: 3; opacity: 1; transform: translateX(0); }
+    .hu_square_banner[data-position="1"] { z-index: 2; opacity: .92; transform: translateX(17px) scaleY(.86); }
+    .hu_square_banner[data-position="2"] { z-index: 1; opacity: .72; transform: translateX(27px) scaleY(.72); }
+    .hu_square_banner[data-position="leaving-left"] { z-index: 4; opacity: 0; transform: translateX(-105%) scaleY(.92); }
+    .hu_square_banner[data-position="leaving-right"] { z-index: 4; opacity: 0; transform: translateX(105%) scaleY(.92); }
+    .hu_square_banner--boss { background: linear-gradient(180deg,rgba(12,21,30,.02) 15%,rgba(12,21,30,.76) 100%),radial-gradient(ellipse at 70% 30%,#aaa8a0 0%,transparent 38%),linear-gradient(125deg,#30424b,#101b26 52%,#8a6c45); }
+    .hu_square_banner--tomb { background: linear-gradient(180deg,rgba(28,18,8,.04) 15%,rgba(23,18,12,.78) 100%),radial-gradient(ellipse at 45% 28%,#d1a85d 0%,transparent 36%),linear-gradient(125deg,#766344,#293634 55%,#a27e40); }
+    .hu_square_banner--fishing { background: linear-gradient(180deg,rgba(8,27,34,.02) 15%,rgba(8,27,34,.74) 100%),radial-gradient(ellipse at 70% 28%,#a8d1c0 0%,transparent 36%),linear-gradient(125deg,#357b79,#193945 55%,#86a48b); }
+    .hu_square_banner::before { content: ""; position: absolute; inset: 10px 15% 28px 15%; border: 2px solid rgba(255,255,255,.68); background: linear-gradient(180deg,rgba(20,115,153,.28),rgba(12,65,95,.48)); box-shadow: inset 0 0 20px rgba(255,255,255,.18); }
+    .hu_square_banner::after { content: "✦　✦　✦"; position: absolute; left: 21%; top: 39px; color: rgba(235,244,227,.84); font-size: 27px; letter-spacing: 12px; text-shadow: 0 2px 6px rgba(0,0,0,.4); }
+    .hu_square_banner--tomb::after { content: "◇　◆　◇"; color: rgba(255,224,153,.86); }
+    .hu_square_banner--fishing::after { content: "♧　♧　♧"; color: rgba(206,239,211,.84); }
+    .hu_square_banner_copy { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2; color: #fff; }
+    .hu_square_banner_copy strong { display: block; overflow: hidden; font-size: 18px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+    .hu_square_banner_copy span { display: block; margin-top: 2px; padding-right: 86px; color: rgba(255,255,255,.84); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hu_square_banner_count { position: absolute; right: 12px; bottom: 10px; z-index: 3; color: #f5c13c; font-size: 13px; }
+    .hu_square_rankings { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9px; row-gap: 8px; padding: 4px 22px 18px; border-bottom: 5px solid #eaf0f3; }
+    .hu_square_rank { min-width: 0; display: flex; align-items: center; gap: 6px; color: #6b747b; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hu_square_rank b { width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; border-radius: 3px; background: #cfd5d9; color: #fff; font-size: 13px; }
+    .hu_square_rank:nth-child(1) b { background: #f4bb18; }
+    .hu_square_rank:nth-child(3) b { background: #90a4ad; }
+    .hu_square_rank:nth-child(5) b { background: #b6a19b; }
+    .hu_square_rank_more { color: #92999f; }
+    .hu_square_filters { min-height: 59px; padding: 10px 17px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #edf1f3; }
+    .hu_square_categories { min-width: 0; flex: 1; display: flex; justify-content: space-between; gap: 7px; white-space: nowrap; }
+    .hu_square_categories span { position: relative; color: #686f76; font-size: 14px; }
+    .hu_square_categories .active { color: #2e3439; font-weight: 700; }
+    .hu_square_categories .active::after { content: ""; position: absolute; width: 18px; height: 3px; left: 50%; bottom: -7px; transform: translateX(-50%); background: #f4b600; }
+    .hu_square_sort { flex: 0 0 auto; display: flex; padding: 2px; border-radius: 3px; background: #edf1f3; color: #737b82; font-size: 12px; }
+    .hu_square_sort span { padding: 4px 6px; }
+    .hu_square_sort .active { background: #fff; color: #282e33; box-shadow: 0 1px 3px rgba(35,50,60,.12); }
+    .hu_community_post { padding: 12px 18px 18px; background: #f4f9fc; border: 0; }
+    .hu_community_post .hu_post_header { margin-bottom: 17px; }
+    .hu_community_post .hu_post_avatar { width: 47px; height: 47px; background: linear-gradient(145deg,#f1d4df,#27313c 55%,#e3b2c5); }
+    .hu_community_author { font-size: 14px; color: #394047; }
+    .hu_community_subtitle { margin-top: 4px; color: #8c949a; font-size: 12px; }
+    .hu_community_post .hu_post_follow { margin-left: auto; }
+    .hu_community_hashtag { margin: 0 0 18px; color: #4c6886; font-size: 18px; font-weight: 500; }
+    .hu_community_post .hu_post_content { display: block; margin: 0 25px 20px; color: #30363b; text-align: center; font-size: 16px; line-height: 1.55; }
+    .hu_community_post .hu_post_more { display: none; }
+    .hu_community_gallery { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+    .hu_community_photo { aspect-ratio: 1.08; border-radius: 2px; background: linear-gradient(160deg,#476a6a,#1e3949 55%,#8a6e78); position: relative; overflow: hidden; }
+    .hu_community_photo:nth-child(2) { background: linear-gradient(160deg,#637c81,#293a45 58%,#b0948d); }
+    .hu_community_photo:nth-child(3) { background: linear-gradient(160deg,#778d7b,#31474c 55%,#5f7772); }
+    .hu_community_photo::before { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(180deg,transparent,#172631); }
+    .hu_community_photo::after { content: ""; position: absolute; left: 18%; bottom: 12%; width: 34%; height: 55%; border-radius: 45% 45% 10% 10%; background: linear-gradient(135deg,#d9b2c6,#785f83 58%,#e8c1a8); box-shadow: 24px -8px 0 -12px #f4d36a; }
+    .hu_community_post .hu_post_footer { margin-top: 12px; }
+    .hu_square_compose { position: fixed; right: max(calc((100vw - 430px) / 2 + 22px),22px); bottom: 78px; z-index: 45; width: 58px; height: 58px; display: grid; place-items: center; border: 0; border-radius: 50%; background: #ffb900; color: #fff; box-shadow: 0 4px 12px rgba(212,149,0,.25); }
+    .hu_square_compose svg { width: 27px; height: 27px; }
+    .hu_post_page > .hu_post_card:not(.hu_community_post) { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+    .hu_square_banner { transition: none; }
+    }
+  </style>
+</head>
+<body data-active-tab="community">
+  <div class="hu_phone">
+    <section class="hu_post_page">
+      <header class="hu_square_header">
+        <h1>广场</h1>
+        <div class="hu_square_search" role="button" tabindex="0" data-hu-navigate="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>极限追猎</div>
+      </header>
+      <section class="hu_square_banner_stack" aria-label="社区热门话题轮播" aria-roledescription="轮播" tabindex="0">
+        <article class="hu_square_banner hu_square_banner--boss" data-topic-slide data-position="0" aria-hidden="false">
+          <div class="hu_square_banner_copy"><strong>地铁BOSS速刷，谁是战蛛克星</strong><span>#地铁BOSS速刷，谁是战蛛克星# 冰封列车战术攻略</span></div>
+          <span class="hu_square_banner_count">1177人参与</span>
+        </article>
+        <article class="hu_square_banner hu_square_banner--tomb" data-topic-slide data-position="1" aria-hidden="true">
+          <div class="hu_square_banner_copy"><strong>价值一个亿的古墓收藏馆</strong><span>#古墓藏宝图# 一起来看看谁能满载而归</span></div>
+          <span class="hu_square_banner_count">2486人参与</span>
+        </article>
+        <article class="hu_square_banner hu_square_banner--fishing" data-topic-slide data-position="2" aria-hidden="true">
+          <div class="hu_square_banner_copy"><strong>和平钓鱼佬永不空军</strong><span>#绿洲垂钓# 今天的好运和锦鲤都收到了</span></div>
+          <span class="hu_square_banner_count">3898人参与</span>
+        </article>
+      </section>
+      <section class="hu_square_rankings">
+        <div class="hu_square_rank"><b>1</b><span>地铁BOSS速刷，谁是战蛛克星</span></div>
+        <div class="hu_square_rank"><b>4</b><span>长夜巨凯霸气对决</span></div>
+        <div class="hu_square_rank"><b>2</b><span>价值一个亿的古墓收藏馆</span></div>
+        <div class="hu_square_rank"><b>5</b><span>我在和平拼大金</span></div>
+        <div class="hu_square_rank"><b>3</b><span>和平钓鱼佬永不空军</span></div>
+        <div class="hu_square_rank hu_square_rank_more"><span>查看更多 ›</span></div>
+      </section>
+      <nav class="hu_square_filters">
+        <div class="hu_square_categories"><span class="active">全部</span><span>名人堂</span><span>赛事</span><span>开黑</span><span>小视频</span></div>
+        <div class="hu_square_sort"><span class="active">热门</span><span>最新</span></div>
+      </nav>
+      <article class="hu_post_card hu_community_post" data-post-id="103">
+        <div class="hu_post_header">
+          <div class="hu_post_avatar">娟</div>
+          <div class="hu_post_meta">
+            <div class="hu_community_author">娟娟　☹ · 离线</div>
+            <div class="hu_community_subtitle">媚媚　超级王牌</div>
+          </div>
+          <button class="hu_post_follow" data-follow>关注</button>
+        </div>
+        <h2 class="hu_community_hashtag">#和平钓鱼佬绝不空军#</h2>
+        <p class="hu_post_content" data-content>🌿绿洲湖畔垂钓，喜提漂亮锦鲤🎣<br>粼粼水波伴着绚烂烟花，氛围感拉满✨<br>一袭粉裙赴水边，接住这份好运与欢喜<br>💫钓鱼佬出击，今日稳稳不空军🐟<span class="hu_post_more" data-more>全文</span></p>
+        <div class="hu_community_gallery"><div class="hu_community_photo"></div><div class="hu_community_photo"></div><div class="hu_community_photo"></div></div>
+        <div class="hu_post_footer">
+          <span class="hu_post_date">刚刚</span>
+          <div class="hu_post_actions">
+            <div class="hu_post_action" data-share><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="m16 6-4-4-4 4M12 2v13"></path></svg><span>分享</span></div>
+            <div class="hu_post_action" data-comment><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>评论</span></div>
+            <div class="hu_post_action" data-like><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35 10.55 20C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3C19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"></path></svg><span>点赞</span></div>
+            <div class="hu_post_action" data-more-action><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg></div>
+          </div>
+        </div>
+      </article>
+      <button class="hu_square_compose" type="button" aria-label="发布动态"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path></svg></button>
+      <!-- 帖子卡片 1：官方账号 -->
+      <article class="hu_post_card" data-post-id="101">
+        <div class="hu_post_header">
+          <div class="hu_post_avatar">星</div>
+          <div class="hu_post_meta">
+            <div class="hu_post_name_row">
+              <span class="hu_post_name">星火燎燎</span>
+              <span class="hu_post_status">· 离线</span>
+            </div>
+          </div>
+          <button class="hu_post_follow" data-follow>关注</button>
+        </div>
+
+        <h3 class="hu_post_title">##地铁暴富选对枪，比什么都强##</h3>
+        <div class="hu_post_topic">🧱 地铁暴富选对枪，比什么都强</div>
+        <p class="hu_post_content" data-content>
+          地铁暴富选对枪，比什么都强。你们最喜欢用哪一把？
+          <span class="hu_post_more" data-more>全文</span>
+        </p>
+
+        <div class="hu_post_footer">
+          <span class="hu_post_date">03-14</span>
+          <div class="hu_post_actions">
+            <div class="hu_post_action" data-share>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+              <span>155</span>
+            </div>
+            <div class="hu_post_action" data-comment>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5a8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>42</span>
+            </div>
+            <div class="hu_post_action" data-like>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>点赞</span>
+            </div>
+            <div class="hu_post_action" data-more-action>
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 帖子卡片 2：战队账号 -->
+      <article class="hu_post_card" data-post-id="102">
+        <div class="hu_post_header">
+          <div class="hu_post_avatar" style="background:#111;font-size:10px;font-weight:700;">4AM</div>
+          <div class="hu_post_meta">
+            <div class="hu_post_name_row">
+              <span class="hu_post_name">4AM战队</span>
+              <span class="hu_post_tag hu_post_tag_team">战队</span>
+              <span class="hu_post_status">· 离线</span>
+            </div>
+          </div>
+          <button class="hu_post_follow" data-follow>关注</button>
+        </div>
+
+        <h3 class="hu_post_title">明导猫三语OB世界杯｜你们说这把鸡香不香~</h3>
+        <div class="hu_post_topic">赛事　明导猫三语OB世界杯</div>
+        <p class="hu_post_content" data-content>
+          明导猫三语OB世界杯｜你们说这把鸡香不香~ 更多精彩赛事解读尽在和平营地，快来一起围观！
+          <span class="hu_post_more" data-more>全文</span>
+        </p>
+
+        <div class="hu_post_media">
+          <div style="width:100%;height:100%;background:linear-gradient(160deg,#f36c18 0 19%,#24211f 19% 73%,#e96817 73% 100%);display:flex;align-items:center;justify-content:center;color:#f6d4a0;font-size:13px;">赛事海报占位</div>
+          <div class="hu_post_play">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+        </div>
+
+        <div class="hu_post_footer">
+          <span class="hu_post_date">2025-07-31</span>
+          <div class="hu_post_actions">
+            <div class="hu_post_action" data-share>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+              <span>155</span>
+            </div>
+            <div class="hu_post_action" data-comment>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5a8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>42</span>
+            </div>
+            <div class="hu_post_action" data-like>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>1.7万</span>
+            </div>
+            <div class="hu_post_action" data-more-action>
+              <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script>
+    /*
+      学号：24002120502
+      姓名：胡文豪
+      班级：电商 24005
+    */
+    (function () {
+      'use strict';
+
+      // 处理所有帖子卡
+      document.querySelectorAll('.hu_post_card').forEach(card => {
+        // 关注按钮切换
+        const followBtn = card.querySelector('[data-follow]');
+        followBtn.addEventListener('click', () => {
+          const isActive = followBtn.classList.toggle('hu_post_follow_active');
+          followBtn.textContent = isActive ? '已关注' : '关注';
+          followBtn.setAttribute('aria-pressed', String(isActive));
+          followBtn.style.transform = 'scale(0.92)';
+          setTimeout(() => followBtn.style.transform = '', 150);
+        });
+
+        // 全文 / 收起
+        const content = card.querySelector('[data-content]');
+        const moreBtn = card.querySelector('[data-more]');
+        let expanded = false;
+        moreBtn.addEventListener('click', () => {
+          expanded = !expanded;
+          content.classList.toggle('hu_post_content_expanded', expanded);
+          moreBtn.textContent = expanded ? '收起' : '全文';
+        });
+
+        // 点赞交互
+        const likeAction = card.querySelector('[data-like]');
+        const likeIcon = likeAction.querySelector('svg');
+        const likeCount = likeAction.querySelector('span');
+        let liked = false;
+        const hu_original_like_text = likeCount.textContent;
+        likeAction.addEventListener('click', () => {
+          liked = !liked;
+          likeAction.classList.toggle('hu_post_like_active', liked);
+          likeAction.setAttribute('aria-pressed', String(liked));
+          likeIcon.classList.remove('hu_like_anim');
+          void likeIcon.offsetWidth; // 强制重绘
+          if (liked) {
+            likeIcon.classList.add('hu_like_anim');
+            likeCount.textContent = hu_original_like_text === '点赞' ? '已点赞' : hu_original_like_text + '+1';
+          } else {
+            likeCount.textContent = hu_original_like_text;
+          }
+        });
+
+        const hu_share_action = card.querySelector('[data-share]');
+        hu_share_action.addEventListener('click', () => window.hu_app_copy(window.location.href + '#post-' + card.dataset.postId, '帖子链接已复制'));
+
+        const hu_comment_action = card.querySelector('[data-comment]');
+        hu_comment_action.addEventListener('click', () => {
+          const hu_comment = window.prompt('写下评论（仅保存在当前页面）');
+          if (!hu_comment || !hu_comment.trim()) return;
+          let hu_comment_list = card.querySelector('.hu_post_comments');
+          if (!hu_comment_list) {
+            hu_comment_list = document.createElement('div');
+            hu_comment_list.className = 'hu_post_comments';
+            card.appendChild(hu_comment_list);
+          }
+          const hu_comment_item = document.createElement('p');
+          hu_comment_item.textContent = '我：' + hu_comment.trim();
+          hu_comment_list.appendChild(hu_comment_item);
+          window.hu_app_notify('评论已添加到当前页面');
+        });
+
+        const hu_more_action = card.querySelector('[data-more-action]');
+        hu_more_action.tabIndex = 0;
+        hu_more_action.setAttribute('role', 'button');
+        hu_more_action.setAttribute('aria-label', '更多帖子操作');
+        hu_more_action.addEventListener('click', () => {
+          const hu_choice = window.prompt('更多操作：输入 1 收藏，输入 2 举报', '1');
+          if (hu_choice === '1') window.hu_app_notify('已收藏该帖子（演示）');
+          if (hu_choice === '2') window.hu_app_notify('已收到举报反馈（演示）');
+        });
+
+        [hu_share_action, hu_comment_action, hu_more_action, likeAction].forEach(action => {
+          action.tabIndex = 0;
+          if (!action.hasAttribute('role')) action.setAttribute('role', 'button');
+          action.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              action.click();
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.hu_post_play').forEach(player => {
+        player.tabIndex = 0;
+        player.setAttribute('role', 'button');
+        player.setAttribute('aria-label', '播放视频');
+        player.addEventListener('click', () => window.hu_app_notify('该视频为海报占位，暂未提供实际播放内容'));
+      });
+
+      const hu_compose = document.querySelector('.hu_square_compose');
+      hu_compose.addEventListener('click', () => {
+        const hu_text = window.prompt('输入动态内容（仅本地页面演示）');
+        if (!hu_text || !hu_text.trim()) return;
+        const hu_post = document.createElement('article');
+        hu_post.className = 'hu_post_card hu_community_post';
+        hu_post.dataset.postId = 'local-' + Date.now();
+        const hu_header = document.createElement('div');
+        hu_header.className = 'hu_post_header';
+        const hu_avatar = document.createElement('div');
+        hu_avatar.className = 'hu_post_avatar';
+        hu_avatar.textContent = '我';
+        const hu_author = document.createElement('div');
+        hu_author.className = 'hu_community_author';
+        hu_author.textContent = '我 · 刚刚';
+        const hu_content = document.createElement('p');
+        hu_content.className = 'hu_post_content';
+        hu_content.textContent = hu_text.trim();
+        hu_header.append(hu_avatar, hu_author);
+        hu_post.append(hu_header, hu_content);
+        document.querySelector('.hu_square_compose').after(hu_post);
+        window.hu_app_notify('动态已添加到当前页面（未上传）');
+      });
+
+      const hu_topic_carousel = document.querySelector('.hu_square_banner_stack');
+      if (hu_topic_carousel) {
+        const hu_topic_slides = [...hu_topic_carousel.querySelectorAll('[data-topic-slide]')];
+        const hu_reduced_motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let hu_active_topic = 0;
+        let hu_autoplay_timer = 0;
+        let hu_pointer_start_x = null;
+        let hu_topic_animating = false;
+        let hu_topic_animation_timeout = 0;
+
+        function hu_render_topic_carousel(hu_leaving_slide, hu_direction) {
+          hu_topic_slides.forEach((slide, index) => {
+            const hu_position = (index - hu_active_topic + hu_topic_slides.length) % hu_topic_slides.length;
+            if (slide === hu_leaving_slide) {
+              slide.dataset.position = hu_direction > 0 ? 'leaving-left' : 'leaving-right';
+            } else {
+              slide.dataset.position = String(hu_position);
+            }
+            slide.setAttribute('aria-hidden', String(slide === hu_leaving_slide || hu_position !== 0));
+            slide.setAttribute('aria-label', (index + 1) + ' / ' + hu_topic_slides.length + '：' + slide.querySelector('strong').textContent);
+          });
+        }
+
+        function hu_move_topic_carousel(direction) {
+          if (hu_topic_animating) return;
+          const hu_leaving_slide = hu_topic_slides[hu_active_topic];
+          hu_active_topic = (hu_active_topic + direction + hu_topic_slides.length) % hu_topic_slides.length;
+          if (hu_reduced_motion) {
+            hu_render_topic_carousel();
+            return;
+          }
+
+          hu_topic_animating = true;
+          hu_render_topic_carousel(hu_leaving_slide, direction);
+
+          function hu_finish_topic_transition(event) {
+            if (event && (event.target !== hu_leaving_slide || event.propertyName !== 'transform')) return;
+            if (!hu_topic_animating) return;
+
+            window.clearTimeout(hu_topic_animation_timeout);
+            hu_leaving_slide.removeEventListener('transitionend', hu_finish_topic_transition);
+            hu_leaving_slide.style.transition = 'none';
+            hu_leaving_slide.dataset.position = String((hu_topic_slides.indexOf(hu_leaving_slide) - hu_active_topic + hu_topic_slides.length) % hu_topic_slides.length);
+            void hu_leaving_slide.offsetWidth;
+            window.requestAnimationFrame(() => {
+              hu_leaving_slide.style.removeProperty('transition');
+              hu_topic_animating = false;
+            });
+          }
+
+          hu_leaving_slide.addEventListener('transitionend', hu_finish_topic_transition);
+          hu_topic_animation_timeout = window.setTimeout(() => hu_finish_topic_transition(), 500);
+        }
+
+        function hu_stop_topic_autoplay() {
+          window.clearInterval(hu_autoplay_timer);
+          hu_autoplay_timer = 0;
+        }
+
+        function hu_start_topic_autoplay() {
+          if (hu_reduced_motion || document.hidden || hu_autoplay_timer) return;
+          hu_autoplay_timer = window.setInterval(() => hu_move_topic_carousel(1), 5200);
+        }
+
+        hu_topic_carousel.setAttribute('role', 'group');
+        hu_topic_carousel.setAttribute('aria-roledescription', '轮播');
+        hu_topic_slides.forEach(slide => slide.setAttribute('role', 'group'));
+        hu_render_topic_carousel();
+        hu_topic_carousel.addEventListener('keydown', event => {
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            hu_move_topic_carousel(1);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            hu_move_topic_carousel(-1);
+          }
+        });
+        hu_topic_carousel.addEventListener('pointerdown', event => {
+          if (!event.isPrimary) return;
+          hu_pointer_start_x = event.clientX;
+          hu_stop_topic_autoplay();
+        });
+        hu_topic_carousel.addEventListener('pointerup', event => {
+          if (hu_pointer_start_x === null) return;
+          const hu_distance = event.clientX - hu_pointer_start_x;
+          hu_pointer_start_x = null;
+          if (Math.abs(hu_distance) > 36) hu_move_topic_carousel(hu_distance < 0 ? 1 : -1);
+          hu_start_topic_autoplay();
+        });
+        hu_topic_carousel.addEventListener('pointercancel', () => {
+          hu_pointer_start_x = null;
+          hu_start_topic_autoplay();
+        });
+        hu_topic_carousel.addEventListener('pointerenter', hu_stop_topic_autoplay);
+        hu_topic_carousel.addEventListener('pointerleave', hu_start_topic_autoplay);
+        hu_topic_carousel.addEventListener('focusin', hu_stop_topic_autoplay);
+        hu_topic_carousel.addEventListener('focusout', event => {
+          if (!hu_topic_carousel.contains(event.relatedTarget)) hu_start_topic_autoplay();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) hu_stop_topic_autoplay();
+          else hu_start_topic_autoplay();
+        });
+        hu_start_topic_autoplay();
+      }
+
+      document.querySelectorAll('.hu_square_categories span').forEach((category, index) => {
+        category.tabIndex = 0;
+        category.setAttribute('role', 'button');
+        category.addEventListener('click', () => {
+          document.querySelectorAll('.hu_square_categories span').forEach(item => item.classList.toggle('active', item === category));
+          window.hu_app_notify(index === 0 ? '正在展示全部动态' : category.textContent + '暂无本地动态');
+        });
+      });
+      document.querySelectorAll('.hu_square_sort span').forEach(sort => {
+        sort.tabIndex = 0;
+        sort.setAttribute('role', 'button');
+        sort.addEventListener('click', () => {
+          document.querySelectorAll('.hu_square_sort span').forEach(item => item.classList.toggle('active', item === sort));
+          window.hu_app_notify('已切换为' + sort.textContent + '排序（本地演示）');
+        });
+      });
+      document.querySelectorAll('.hu_square_rank').forEach(rank => {
+        rank.tabIndex = 0;
+        rank.setAttribute('role', 'button');
+        rank.addEventListener('click', () => window.hu_app_notify('话题详情服务尚未接入'));
+      });
+    })();
+  </script>
+  <script src="../js/hu_app_interactions.js"></script>
+  <script src="../js/hu_app_chrome.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+</body>
+</html>

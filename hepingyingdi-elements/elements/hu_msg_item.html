@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    if (new URLSearchParams(window.location.search).has('hu_transition')) {
+      document.documentElement.classList.add('hu_page_entering');
+      window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => document.documentElement.classList.remove('hu_page_entering'));
+      }, { once: true });
+    }
+  </script>
+  <title>24002120502 胡文豪 - 元素一：消息/联系人列表项</title>
+  <!--
+    学号：24002120502
+    姓名：胡文豪
+    班级：电商 24005
+    项目选题：和平营地
+  -->
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_chrome.css">
+  <link rel="stylesheet" href="../font/iconfont.css">
+  <style>
+    /* ===== 元素一：消息/联系人列表项 专属样式 ===== */
+    .hu_msg_page {
+      background: var(--hu-bg);
+      min-height: 100vh;
+    }
+
+    .hu_msg_header {
+      padding: 48px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hu_msg_header_title {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .hu_msg_header_actions {
+      display: flex;
+      gap: 16px;
+      color: var(--hu-text-secondary);
+    }
+    .hu_msg_header_actions button { padding: 0; border: 0; background: transparent; color: inherit; }
+
+    .hu_msg_header_btn {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .hu_msg_header_btn:hover {
+      color: var(--hu-gold);
+    }
+
+    .hu_msg_tabs {
+      display: flex;
+      padding: 0 16px 12px;
+      gap: 20px;
+      border-bottom: 1px solid var(--hu-border);
+    }
+
+    .hu_msg_tab {
+      font-size: 16px;
+      color: var(--hu-text-secondary);
+      padding-bottom: 8px;
+      border: 0;
+      background: transparent;
+      font-family: inherit;
+      position: relative;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .hu_msg_tab_active {
+      color: var(--hu-text);
+      font-weight: 600;
+    }
+
+    .hu_msg_tab_active::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 3px;
+      background: var(--hu-gold);
+      border-radius: 2px;
+    }
+
+    .hu_msg_quick {
+      display: flex;
+      justify-content: space-around;
+      padding: 20px 8px;
+    }
+
+    .hu_quick_item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s;
+    }
+
+    .hu_quick_item:active {
+      transform: scale(0.92);
+    }
+
+    .hu_quick_icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--hu-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      position: relative;
+    }
+
+    .hu_quick_icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .hu_quick_badge {
+      position: absolute;
+      top: -2px;
+      right: -6px;
+    }
+
+    .hu_quick_label {
+      font-size: 12px;
+      color: var(--hu-text-secondary);
+    }
+
+    .hu_msg_list {
+      padding: 8px 16px;
+    }
+
+    .hu_msg_item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hu-border);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      transition: background 0.2s;
+    }
+
+    .hu_msg_item:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .hu_msg_item:last-child {
+      border-bottom: none;
+    }
+
+    .hu_msg_avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hu_msg_avatar img,
+    .hu_msg_avatar svg {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .hu_msg_avatar_system {
+      background: var(--hu-gold);
+      color: #000;
+    }
+
+    .hu_msg_avatar_battle {
+      background: #3a3a3c;
+      color: var(--hu-gold);
+    }
+
+    .hu_msg_content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hu_msg_title_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hu_msg_title {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hu_msg_tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 10px;
+      margin-left: 6px;
+      font-weight: 500;
+    }
+
+    .hu_msg_tag_official {
+      background: rgba(255, 159, 10, 0.15);
+      color: var(--hu-gold);
+    }
+
+    .hu_msg_tag_ai {
+      background: linear-gradient(90deg, #0a84ff, #30d158);
+      color: #fff;
+    }
+
+    .hu_msg_time {
+      font-size: 12px;
+      color: var(--hu-text-secondary);
+      white-space: nowrap;
+    }
+
+    .hu_msg_desc_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hu_msg_desc {
+      font-size: 13px;
+      color: var(--hu-text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hu_msg_badge {
+      flex-shrink: 0;
+    }
+
+    /* 未读态高亮 */
+    .hu_msg_item_unread .hu_msg_title,
+    .hu_msg_item_unread .hu_msg_desc {
+      color: var(--hu-text);
+    }
+
+    /* 新消息滑入动画 */
+    @keyframes hu_slide_down {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hu_slide_down {
+      animation: hu_slide_down 0.4s ease-out forwards;
+    }
+
+    /* 点击涟漪 */
+    .hu_ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      transform: scale(0);
+      animation: hu_ripple 0.5s linear forwards;
+      pointer-events: none;
+    }
+
+    .hu_msg_page { background: #f4f9fc; }
+    .hu_msg_header { height: 54px; padding: 0 12px; gap: 10px; }
+    .hu_msg_header_title { display: none; }
+    .hu_msg_header_actions { gap: 10px; color: #30363c; }
+    .hu_msg_header_btn { width: 23px; height: 23px; flex: 0 0 23px; }
+    .hu_msg_tabs { flex: 1; min-width: 0; padding: 0; gap: 12px; border: 0; overflow: hidden; }
+    .hu_msg_tab { padding: 0 0 7px; font-size: 16px; color: #444b52; white-space: nowrap; }
+    .hu_msg_tab_active { color: #22282d; font-size: 20px; font-weight: 700; }
+    .hu_msg_tab_active::after { bottom: 0; width: 20px; height: 3px; }
+    .hu_msg_search { height: 36px; margin: 0 17px 7px; padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 7px; border-radius: 5px; background: #edf1f4; color: #a7adb3; font-size: 14px; }
+    .hu_msg_search svg { width: 16px; height: 16px; }
+    .hu_msg_quick { justify-content: space-around; padding: 10px 6px 16px; }
+    .hu_quick_item { gap: 4px; min-width: 68px; }
+    .hu_quick_icon { width: 34px; height: 34px; border-radius: 0; background: transparent; color: #f2b500; }
+    .hu_quick_icon svg { width: 25px; height: 25px; }
+    .hu_quick_label { font-size: 13px; color: #30363c; }
+    .hu_quick_badge { top: -1px; right: -7px; }
+    .hu_badge { background: #ed7028; color: #fff; }
+    .hu_msg_list { padding: 0 18px; }
+    .hu_msg_item { min-height: 85px; gap: 14px; padding: 17px 0; border-bottom: 0; }
+    .hu_msg_avatar { width: 49px; height: 49px; }
+    .hu_msg_avatar_system { background: #f1b800; color: #30302a; }
+    .hu_msg_avatar_battle { background: #f1b800; color: #38342a; }
+    .hu_msg_avatar svg { padding: 12px; }
+    .hu_msg_content { gap: 4px; }
+    .hu_msg_title { color: #41474d; font-size: 15px; font-weight: 600; }
+    .hu_msg_time { color: #afb4b8; font-size: 13px; }
+    .hu_msg_desc { color: #969da3; font-size: 13px; }
+    .hu_msg_item_unread .hu_msg_title,
+    .hu_msg_item_unread .hu_msg_desc { color: #41474d; }
+    .hu_msg_item_unread .hu_msg_desc { color: #969da3; }
+    .hu_msg_tag_official { display: none; }
+    .hu_msg_tag_ai { background: #e4f3f5; color: #4aa9b1; }
+    .hu_msg_badge { min-width: 15px; height: 15px; padding: 0 3px; border-radius: 3px; font-size: 10px; }
+  </style>
+</head>
+<body data-active-tab="friend">
+  <div class="hu_phone">
+    <section class="hu_msg_page">
+      <header class="hu_msg_header">
+        <nav class="hu_msg_tabs">
+          <button type="button" class="hu_msg_tab hu_msg_tab_active" data-message-tab="消息">消息</button>
+          <button type="button" class="hu_msg_tab" data-message-tab="联系人">联系人</button>
+          <button type="button" class="hu_msg_tab" data-message-tab="找搭子">找搭子</button>
+          <button type="button" class="hu_msg_tab" data-message-tab="群广场">群广场</button>
+        </nav>
+        <div class="hu_msg_header_actions">
+          <!-- 联系人图标 -->
+          <button type="button" class="hu_msg_header_action" aria-label="联系人"><svg class="hu_msg_header_btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg></button>
+          <!-- 更多图标 -->
+          <button type="button" class="hu_msg_header_action" aria-label="更多"><svg class="hu_msg_header_btn" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"></circle>
+            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="19" r="2"></circle>
+          </svg></button>
+        </div>
+      </header>
+
+      <div class="hu_msg_search" role="button" tabindex="0" data-hu-navigate="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>搜索联系人/聊天记录</div>
+
+      <div class="hu_msg_quick">
+        <div class="hu_quick_item" data-action="at">
+          <div class="hu_quick_icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+            <span class="hu_badge hu_quick_badge">3</span>
+          </div>
+          <span class="hu_quick_label">@我的</span>
+        </div>
+        <div class="hu_quick_item" data-action="comment">
+          <div class="hu_quick_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7A8.38 8.38 0 0 1 4 11.5a8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <span class="hu_quick_label">评论</span>
+        </div>
+        <div class="hu_quick_item" data-action="like">
+          <div class="hu_quick_icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span class="hu_badge hu_quick_badge">18</span>
+          </div>
+          <span class="hu_quick_label">点赞我的</span>
+        </div>
+        <div class="hu_quick_item" data-action="gift">
+          <div class="hu_quick_icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v12"></path><path d="M7 8v12"></path><path d="M17 8v12"></path><path d="M20 8h-4a2 2 0 0 0-2-2 2 2 0 0 0-2 2H8a2 2 0 0 0-2 2"></path></svg>
+          </div>
+          <span class="hu_quick_label">礼物中心</span>
+        </div>
+      </div>
+
+      <div class="hu_msg_list" id="hu_msg_list">
+        <!-- JS 会填充列表 -->
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /*
+      学号：24002120502
+      姓名：胡文豪
+      班级：电商 24005
+    */
+    (function () {
+      'use strict';
+
+      // 初始消息数据
+      const hu_messages = [
+        {
+          id: 1,
+          type: 'system',
+          title: '系统消息',
+          desc: '发现潜在好友，快来看看',
+          time: '10:01',
+          badge: 8,
+          unread: true
+        },
+        {
+          id: 2,
+          type: 'battle',
+          title: '我的战报',
+          desc: '请查收你的地铁周报！',
+          time: '10:01',
+          badge: 7,
+          unread: true
+        },
+        {
+          id: 3,
+          type: 'ai',
+          title: '和平营地小秘书',
+          desc: '《和平营地》小调查，共建和谐营地！',
+          time: '10-03',
+          badge: 1,
+          unread: true,
+          tag: '官方'
+        },
+        {
+          id: 4,
+          type: 'ai',
+          title: '吉莉',
+          desc: '你看过哪些动漫呀？给我推荐一下？',
+          time: '07-06',
+          badge: 0,
+          unread: false,
+          tag: 'AI 数字好友'
+        }
+      ];
+
+      const hu_listEl = document.getElementById('hu_msg_list');
+      let hu_active_tab = '消息';
+
+      // 渲染单个消息项
+      function hu_renderItem(msg) {
+        const hu_item = document.createElement('div');
+        hu_item.className = 'hu_msg_item' + (msg.unread ? ' hu_msg_item_unread' : '');
+        hu_item.setAttribute('role', 'button');
+        hu_item.tabIndex = 0;
+        hu_item.dataset.id = msg.id;
+
+        let avatarHtml = '';
+        if (msg.type === 'system') {
+          avatarHtml = `<div class="hu_msg_avatar hu_msg_avatar_system"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></div>`;
+        } else if (msg.type === 'battle') {
+          avatarHtml = `<div class="hu_msg_avatar hu_msg_avatar_battle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>`;
+        } else {
+          avatarHtml = `<div class="hu_msg_avatar"><div style="width:100%;height:100%;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;"></div></div>`;
+        }
+
+        const tagHtml = msg.tag ? `<span class="hu_msg_tag ${msg.tag === 'AI 数字好友' ? 'hu_msg_tag_ai' : 'hu_msg_tag_official'}">${msg.tag}</span>` : '';
+        const badgeHtml = msg.badge > 0 ? `<span class="hu_badge hu_msg_badge ${msg.type === 'battle' ? 'hu_badge_gold' : ''} hu_breath">${msg.badge}</span>` : '';
+
+        hu_item.innerHTML = `
+          ${avatarHtml}
+          <div class="hu_msg_content">
+            <div class="hu_msg_title_row">
+              <div class="hu_msg_title">${msg.title}${tagHtml}</div>
+              <span class="hu_msg_time">${msg.time}</span>
+            </div>
+            <div class="hu_msg_desc_row">
+              <p class="hu_msg_desc">${msg.desc}</p>
+              ${badgeHtml}
+            </div>
+          </div>
+        `;
+
+        // 点击已读效果
+        hu_item.addEventListener('click', function (e) {
+          hu_createRipple(e, hu_item);
+          if (msg.unread || msg.badge > 0) {
+            msg.unread = false;
+            msg.badge = 0;
+            hu_item.classList.remove('hu_msg_item_unread');
+            const badge = hu_item.querySelector('.hu_msg_badge');
+            if (badge) badge.remove();
+          }
+          window.hu_app_notify(msg.title + '：' + msg.desc);
+        });
+        return hu_item;
+      }
+
+      // 涟漪效果
+      function hu_createRipple(e, container) {
+        const rect = container.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const x = e.clientX - rect.left - size / 2;
+        const y = e.clientY - rect.top - size / 2;
+        const ripple = document.createElement('span');
+        ripple.className = 'hu_ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = x + 'px';
+        ripple.style.top = y + 'px';
+        container.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 500);
+      }
+
+      // 初始化渲染
+      function hu_initList() {
+        hu_listEl.innerHTML = '';
+        const hu_visible_messages = hu_messages.filter(msg => {
+          if (hu_active_tab === '联系人') return msg.type === 'ai';
+          if (hu_active_tab === '消息') return true;
+          return false;
+        });
+        hu_visible_messages.forEach(msg => hu_listEl.appendChild(hu_renderItem(msg)));
+        if (!hu_visible_messages.length) {
+          const hu_empty = document.createElement('p');
+          hu_empty.className = 'hu_msg_empty';
+          hu_empty.textContent = hu_active_tab + '功能为本地演示，暂无内容';
+          hu_listEl.appendChild(hu_empty);
+        }
+      }
+
+      hu_initList();
+      document.querySelectorAll('[data-message-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          hu_active_tab = tab.dataset.messageTab;
+          document.querySelectorAll('[data-message-tab]').forEach(item => item.classList.toggle('hu_msg_tab_active', item === tab));
+          hu_initList();
+        });
+      });
+      document.querySelector('[aria-label="联系人"]').addEventListener('click', () => {
+        document.querySelector('[data-message-tab="联系人"]').click();
+      });
+      document.querySelector('[aria-label="更多"]').addEventListener('click', () => {
+        window.hu_app_notify('消息设置和新建会话服务尚未接入');
+      });
+
+      // 模拟 3 秒后收到新消息
+      setTimeout(() => {
+        const newMsg = {
+          id: Date.now(),
+          type: 'ai',
+          title: '绿洲启元',
+          desc: '你预约的新玩法已上线，快来体验！',
+          time: '刚刚',
+          badge: 1,
+          unread: true,
+          tag: '官方'
+        };
+        hu_messages.unshift(newMsg);
+        if (hu_active_tab === '消息') {
+          const first = hu_renderItem(newMsg);
+          first.classList.add('hu_slide_down');
+          hu_listEl.insertBefore(first, hu_listEl.firstChild);
+        }
+      }, 3000);
+
+      // 顶部快捷入口点击反馈
+      document.querySelectorAll('.hu_quick_item').forEach(item => {
+        item.tabIndex = 0;
+        item.setAttribute('role', 'button');
+        item.addEventListener('click', (e) => {
+          hu_createRipple(e, item.querySelector('.hu_quick_icon'));
+          const action = item.dataset.action;
+          item.style.transform = 'scale(0.92)';
+          setTimeout(() => item.style.transform = '', 150);
+          const hu_action_messages = {
+            at: '你有 3 条提及我的通知（演示）',
+            comment: '你有新的评论通知（演示）',
+            like: '你有 18 条点赞通知（演示）',
+            gift: '礼物中心暂未接入服务'
+          };
+          window.hu_app_notify(hu_action_messages[action] || '该功能暂未接入');
+        });
+      });
+    })();
+  </script>
+  <script src="../js/hu_app_interactions.js"></script>
+  <script src="../js/hu_app_chrome.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+</body>
+</html>

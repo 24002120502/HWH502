@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    if (new URLSearchParams(window.location.search).has('hu_transition')) {
+      document.documentElement.classList.add('hu_page_entering');
+      window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => document.documentElement.classList.remove('hu_page_entering'));
+      }, { once: true });
+    }
+  </script>
+  <title>24002120502 胡文豪 - 和平营地资讯推荐</title>
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_chrome.css">
+  <link rel="stylesheet" href="../font/iconfont.css">
+  <style>
+    .hu_news_page { min-height: 100vh; padding: 0 0 12px; background: #f4f9fc; }
+    .hu_news_top_tabs { height: 54px; padding: 0 15px; display: flex; align-items: center; gap: 13px; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; }
+    .hu_news_top_tabs::-webkit-scrollbar { display: none; }
+    .hu_news_top_tabs button { flex: 0 0 auto; position: relative; padding: 0; border: 0; background: transparent; color: #525960; font: inherit; font-size: 15px; cursor: pointer; }
+    .hu_news_top_tabs .active { color: #282e33; font-size: 19px; font-weight: 700; }
+    .hu_news_top_tabs .active::after { content: ""; position: absolute; width: 18px; height: 3px; left: 50%; bottom: -8px; transform: translateX(-50%); background: #f2b500; }
+    .hu_news_top_tabs .dot { position: relative; }
+    .hu_news_top_tabs .dot::before { content: ""; position: absolute; width: 8px; height: 8px; top: -4px; right: -2px; border-radius: 50%; background: #f36b22; }
+    .hu_news_search { position: sticky !important; right: 0; margin-left: auto; padding-left: 10px; background: #f4f9fc; font-size: 22px !important; color: #343a40 !important; }
+    .hu_news_banner { height: 154px; margin: 8px 17px 17px; position: relative; overflow: hidden; border-radius: 3px; background: linear-gradient(115deg,#5fd2e8 0%,#81daf0 46%,#f6d84e 100%); }
+    .hu_news_banner::before { content: ""; position: absolute; inset: 0; opacity: .48; background: repeating-linear-gradient(165deg,transparent 0 11px,rgba(255,255,255,.55) 12px 14px),linear-gradient(90deg,rgba(14,101,168,.36),transparent 55%); }
+    .hu_news_banner_figures { position: absolute; left: 9px; bottom: 10px; height: 116px; width: 47%; display: flex; align-items: flex-end; gap: 4px; }
+    .hu_news_banner_figures i { display: block; flex: 1; height: 72%; border: 2px solid rgba(255,255,255,.78); border-radius: 8px 8px 2px 2px; background: linear-gradient(150deg,#f6d7ef 0 25%,#ec90bf 26% 48%,#594e85 49% 100%); box-shadow: 0 2px 5px rgba(34,75,111,.25); }
+    .hu_news_banner_figures i:nth-child(2) { height: 96%; background: linear-gradient(150deg,#fff1ce 0 22%,#eb9bc4 23% 48%,#4c597a 49% 100%); }
+    .hu_news_banner_figures i:nth-child(3) { height: 86%; background: linear-gradient(150deg,#d9f9ff 0 23%,#f3bddb 24% 48%,#554b79 49% 100%); }
+    .hu_news_banner_figures i:nth-child(4) { height: 78%; background: linear-gradient(150deg,#fff0d9 0 22%,#f6ca7f 23% 48%,#765d6d 49% 100%); }
+    .hu_news_banner_copy { position: absolute; top: 17px; right: 12px; width: 50%; text-align: center; color: #eb6495; text-shadow: 0 1px rgba(255,255,255,.7); }
+    .hu_news_banner_copy strong { display: block; font-size: 20px; line-height: 1.15; font-weight: 800; }
+    .hu_news_banner_copy b { display: block; margin-top: 3px; color: #ffce35; font-size: 18px; line-height: 1.15; text-shadow: 0 1px rgba(112,91,36,.25); }
+    .hu_news_banner_copy small { display: block; margin-top: 5px; padding: 2px 4px; border-radius: 10px; color: #fff; background: rgba(233,98,143,.62); font-size: 8px; }
+    .hu_news_banner_button { display: inline-block; margin-top: 5px; padding: 3px 15px; border: 0; border-radius: 10px; color: #795a12; background: linear-gradient(#ffe483,#ffbc28); font: inherit; font-size: 11px; font-weight: 700; box-shadow: 0 2px 0 rgba(198,133,19,.4); cursor: pointer; }
+    .hu_news_banner_pips { position: absolute; right: 8px; bottom: 6px; display: flex; gap: 4px; }
+    .hu_news_banner_pips button { width: 7px; height: 5px; padding: 0; border: 0; background: rgba(255,255,255,.55); cursor: pointer; }
+    .hu_news_banner_pips .active { background: #fff; }
+    .hu_ai_entry { display: flex; align-items: center; gap: 12px; margin: 0 17px 15px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.7); border-radius: 10px; background: linear-gradient(110deg,#253a68,#7355b7 58%,#b77ad8); color: #fff; text-decoration: none; box-shadow: 0 5px 14px rgba(89,78,157,.18); }
+    .hu_ai_entry_icon { width: 39px; height: 39px; flex: 0 0 39px; display: grid; place-items: center; border-radius: 12px; background: rgba(255,255,255,.18); font-size: 23px; }
+    .hu_ai_entry_copy { flex: 1; min-width: 0; }
+    .hu_ai_entry_copy strong { display: block; font-size: 15px; }
+    .hu_ai_entry_copy span { display: block; margin-top: 2px; color: rgba(255,255,255,.78); font-size: 11px; }
+    .hu_ai_entry_arrow { font-size: 22px; color: rgba(255,255,255,.8); }
+    .hu_news_tools { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 2px 8px 17px; border-bottom: 4px solid #eaf0f3; }
+    .hu_news_tool { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 0; border: 0; background: transparent; color: #3b4147; font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; transition: transform .16s ease; }
+    .hu_news_tool.hu_news_tool_tapped { transform: scale(.92); }
+    .hu_news_tool_icon { height: 31px; position: relative; color: #f2b600; font-size: 25px; line-height: 31px; font-weight: 700; }
+    .hu_news_tool_badge { position: absolute; top: -3px; right: -18px; padding: 0 3px; border-radius: 2px; background: #e96727; color: #fff; font-size: 9px; line-height: 15px; }
+    .hu_news_empty { padding: 24px 12px; color: #90969d; text-align: center; font-size: 13px; }
+    .hu_news_topics { display: flex; gap: 7px; overflow-x: auto; padding: 9px 17px 10px; scrollbar-width: none; }
+    .hu_news_topics::-webkit-scrollbar { display: none; }
+    .hu_news_topics button { flex: 0 0 auto; padding: 5px 9px; border: 0; background: #edf1f3; color: #81888e; font: inherit; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .hu_news_topics .active { color: #41474c; font-weight: 700; }
+    .hu_news_grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; padding: 0 11px 18px; }
+    .hu_news_card { min-width: 0; display: block; overflow: hidden; border-radius: 3px; background: #fff; color: inherit; text-decoration: none; }
+    .hu_news_card:focus-visible { outline: 2px solid #f2b500; outline-offset: 2px; }
+    .hu_news_thumb { aspect-ratio: .72; position: relative; overflow: hidden; background: linear-gradient(165deg,#51c7ed,#2868af 48%,#121e46); }
+    .hu_news_thumb::before { content: ""; position: absolute; inset: 38% 0 0; background: linear-gradient(180deg,transparent,rgba(6,15,39,.8)); }
+    .hu_news_thumb::after { content: ""; position: absolute; left: 12%; bottom: 13%; width: 34%; height: 48%; border-radius: 45% 45% 8% 8%; background: linear-gradient(145deg,#ee625c,#222d59 60%,#171c34); transform: rotate(-8deg); box-shadow: 30px -13px 0 -18px #f6d84e; }
+    .hu_news_card:nth-child(2) .hu_news_thumb { background: linear-gradient(160deg,#14181d 0 52%,#cf311e 52% 72%,#15191d 72%); }
+    .hu_news_card:nth-child(2) .hu_news_thumb::after { left: 36%; width: 32%; height: 67%; bottom: 9%; border-radius: 40% 40% 8% 8%; background: linear-gradient(90deg,#1765a1,#e8e9e9 45%,#1d4e78); transform: none; box-shadow: none; }
+    .hu_news_card:nth-child(3) .hu_news_thumb { background: linear-gradient(160deg,#4c111b,#ad202d 54%,#121723); }
+    .hu_news_card:nth-child(3) .hu_news_thumb::after { left: 10%; width: 80%; height: 43%; border-radius: 8px; background: linear-gradient(90deg,#28252d,#c44951,#28252d); transform: none; box-shadow: none; }
+    .hu_news_card:nth-child(4) .hu_news_thumb { background: linear-gradient(160deg,#ee9c2c,#22252a 46%,#171c23); }
+    .hu_news_card:nth-child(4) .hu_news_thumb::after { left: 5%; width: 90%; height: 28%; bottom: 34%; border-radius: 3px; background: linear-gradient(90deg,#f4c52e,#e34328,#f3c42b); transform: none; box-shadow: none; }
+    .hu_news_read { position: absolute; top: 7px; left: 6px; z-index: 2; padding: 3px 7px; border-radius: 13px; color: #fff; background: #f15c36; font-size: 13px; font-weight: 700; }
+    .hu_news_play { position: absolute; top: 7px; right: 7px; z-index: 2; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(12,21,34,.72); font-size: 12px; }
+    .hu_news_thumb_text { position: absolute; z-index: 1; left: 10px; right: 8px; bottom: 11px; color: #ffe439; font-size: 13px; font-weight: 800; text-shadow: 0 1px 3px #162033; }
+    .hu_news_card_body { padding: 8px 9px 9px; }
+    .hu_news_title { min-height: 42px; color: #292f34; font-size: 14px; line-height: 1.45; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .hu_news_meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; color: #969da3; font-size: 11px; white-space: nowrap; }
+    .hu_news_tag { padding: 2px 4px; background: #e0f0e2; color: #6ea477; }
+    .hu_news_load_more { min-height: 32px; color: #90969d; text-align: center; font-size: 12px; }
+  </style>
+</head>
+<body data-active-tab="news">
+  <div class="hu_phone">
+    <main class="hu_news_page">
+      <nav class="hu_news_top_tabs" aria-label="资讯频道">
+        <button type="button" data-feed="follow">关注</button><button type="button" class="active" data-feed="recommend">推荐</button><button type="button" data-feed="events">赛事</button><button type="button" class="dot" data-feed="official">官方</button><button type="button" class="dot" data-feed="oasis">绿洲</button><button type="button" data-feed="video">放映中</button><button type="button" class="hu_news_search" aria-label="搜索" data-hu-navigate="search">⌕</button>
+      </nav>
+      <section class="hu_news_banner">
+        <div class="hu_news_banner_figures"><i></i><i></i><i></i><i></i></div>
+        <div class="hu_news_banner_copy"><strong>秀创意穿搭</strong><b>萌趣套装免费赢！</b><small>活动时间：11月17日-12月31日</small><button class="hu_news_banner_button" type="button">立即前往</button></div>
+        <div class="hu_news_banner_pips"><button class="active" type="button" aria-label="活动 1"></button><button type="button" aria-label="活动 2"></button><button type="button" aria-label="活动 3"></button><button type="button" aria-label="活动 4"></button></div>
+      </section>
+      <a class="hu_ai_entry" href="hu_ai_assistant.html" aria-label="进入 AI 助手">
+        <span class="hu_ai_entry_icon" aria-hidden="true">✦</span>
+        <span class="hu_ai_entry_copy"><strong>AI 助手</strong><span>战术分析、地图攻略，随时为你解答</span></span>
+        <span class="hu_ai_entry_arrow" aria-hidden="true">›</span>
+      </a>
+      <section class="hu_news_tools">
+        <button class="hu_news_tool" type="button" data-tool="福利中心"><span class="hu_news_tool_icon">▤<b class="hu_news_tool_badge">NEW</b></span>福利中心</button>
+        <button class="hu_news_tool" type="button" data-tool="营地工具"><span class="hu_news_tool_icon">ϟ</span>营地工具</button>
+        <button class="hu_news_tool" type="button" data-tool="游戏日历"><span class="hu_news_tool_icon">▦</span>游戏日历</button>
+        <button class="hu_news_tool" type="button" data-tool="热门榜单"><span class="hu_news_tool_icon">♜</span>热门榜单</button>
+        <button class="hu_news_tool" type="button" data-tool="攻略专区"><span class="hu_news_tool_icon">▣</span>攻略专区</button>
+      </section>
+      <nav class="hu_news_topics" aria-label="资讯话题"><button class="active" type="button" data-topic="all">综合</button><button type="button" data-topic="ice">冰雪阿勒泰</button><button type="button" data-topic="metro">地铁逃生</button><button type="button" data-topic="tomb">古墓迷途</button><button type="button" data-topic="super">超体对抗</button></nav>
+      <section class="hu_news_grid" aria-live="polite" aria-busy="true"></section>
+      <div class="hu_news_load_more" aria-live="polite">正在加载资讯…</div>
+    </main>
+  </div>
+  <script src="../js/hu_app_interactions.js"></script>
+  <script src="../js/hu_app_chrome.js"></script>
+  <script src="../js/hu_news_data.js"></script>
+  <script src="../js/hu_news_page.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+</body>
+</html>

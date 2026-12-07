@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    if (new URLSearchParams(window.location.search).has('hu_transition')) {
+      document.documentElement.classList.add('hu_page_entering');
+      window.addEventListener('DOMContentLoaded', () => {
+        requestAnimationFrame(() => document.documentElement.classList.remove('hu_page_entering'));
+      }, { once: true });
+    }
+  </script>
+  <title>24002120502 胡文豪 - 元素三：个人中心九宫格入口区</title>
+  <!--
+    学号：24002120502
+    姓名：胡文豪
+    班级：电商 24005
+    项目选题：和平营地
+  -->
+  <link rel="stylesheet" href="../css/hu_global.css">
+  <link rel="stylesheet" href="../css/hu_app_chrome.css">
+  <link rel="stylesheet" href="../font/iconfont.css">
+  <style>
+    /* ===== 元素三：个人中心九宫格入口区 专属样式 ===== */
+    .hu_profile_page {
+      background: var(--hu-bg);
+      min-height: 100vh;
+    }
+
+    .hu_profile_header {
+      position: relative;
+      height: 180px;
+      background: linear-gradient(135deg, #1c3a4a 0%, #0d0d0d 100%);
+    }
+
+    .hu_profile_header_actions {
+      position: absolute;
+      top: 48px;
+      right: 16px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .hu_profile_header_btn {
+      width: 28px;
+      height: 28px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .hu_profile_user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      margin-top: -32px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hu_profile_avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 3px solid var(--hu-bg);
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      overflow: hidden;
+    }
+
+    .hu_profile_name_row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 24px;
+    }
+
+    .hu_profile_name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .hu_profile_like {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .hu_profile_like svg {
+      width: 14px;
+      height: 14px;
+      fill: var(--hu-red);
+    }
+
+    .hu_profile_stats {
+      display: flex;
+      gap: 16px;
+      padding: 12px 16px 4px;
+      font-size: 13px;
+      color: var(--hu-text-secondary);
+    }
+
+    .hu_profile_stats span {
+      color: var(--hu-text);
+      font-weight: 600;
+      margin-right: 2px;
+    }
+
+    .hu_profile_intro {
+      padding: 4px 16px 16px;
+      font-size: 13px;
+      color: var(--hu-text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hu_profile_grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      padding: 16px;
+      background: var(--hu-surface);
+      margin: 0 16px 16px;
+      border-radius: var(--hu-radius);
+    }
+
+    .hu_profile_page { background: var(--hu-bg); padding-bottom: 12px; }
+    .hu_profile_logged_out { min-height: calc(100vh - 60px); padding: 32px 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .hu_profile_logged_out[hidden] { display: none; }
+    .hu_profile_logged_out_mark { width: 68px; height: 68px; margin-bottom: 18px; display: grid; place-items: center; border-radius: 22px; background: linear-gradient(145deg,#d9ba84,#456176 62%,#172c3c); color: #fff; font-size: 30px; font-weight: 700; }
+    .hu_profile_logged_out h1 { color: #30373d; font-size: 20px; }
+    .hu_profile_logged_out p { max-width: 270px; margin: 8px 0 20px; color: #858e95; font-size: 13px; }
+    .hu_profile_login { min-width: 150px; padding: 10px 24px; border: 0; border-radius: 22px; background: #f2b500; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+    .hu_profile_header {
+      height: 300px;
+      margin-top: 0;
+      padding-top: 0;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(10, 25, 37, .08) 8%, rgba(12, 24, 31, .26) 43%, rgba(12, 22, 28, .94) 100%),
+        radial-gradient(ellipse at 70% 20%, #d7c8a6 0, #9e9a80 18%, #526673 42%, #253b4c 72%, #17232d 100%);
+    }
+    .hu_profile_header.hu_profile_header_expanded { height: 320px; }
+    .hu_profile_header::after {
+      content: "";
+      position: absolute;
+      inset: 44px 0 0;
+      opacity: .3;
+      background: linear-gradient(147deg, transparent 30%, rgba(15, 28, 37, .9) 30.5% 38%, transparent 38.5%), linear-gradient(25deg, transparent 52%, rgba(30, 43, 45, .8) 52.5% 65%, transparent 65.5%);
+      pointer-events: none;
+    }
+    .hu_profile_header_actions { top: 48px; right: 16px; z-index: 1; }
+    .hu_profile_header_btn { width: 25px; height: 25px; }
+    .hu_profile_cover_user { position: absolute; left: 17px; right: 18px; top: 126px; display: flex; align-items: center; gap: 12px; z-index: 1; }
+    .hu_profile_avatar { width: 52px; height: 52px; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 22px; font-weight: 700; background: linear-gradient(145deg, #bba47a, #456176 62%, #172c3c); }
+    .hu_profile_name_row { margin: 0; gap: 5px; }
+    .hu_profile_name { color: #fff; font-size: 19px; }
+    .hu_profile_gender { width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; background: #4a9be3; color: #fff; font-size: 11px; }
+    .hu_profile_like { background: #e85c69; color: #fff; padding: 3px 7px; border-radius: 14px; }
+    .hu_profile_like svg { fill: #fff; }
+    .hu_profile_level { position: absolute; left: 20px; top: 198px; z-index: 2; padding: 3px 8px; border-radius: 3px; background: rgba(255,255,255,.92); color: #515960; font-size: 12px; font-weight: 700; }
+    .hu_profile_level::after { content: "›"; margin-left: 9px; font-size: 17px; vertical-align: -1px; }
+    .hu_profile_hero_like { position: absolute; right: 14px; top: 196px; z-index: 2; color: #fff; font-size: 15px; font-weight: 700; }
+    .hu_profile_hero_like::before { content: "♥"; color: #ffbf00; font-size: 22px; margin-right: 5px; }
+    .hu_profile_intro { position: absolute; left: 17px; right: 16px; top: 235px; padding: 0; margin: 0; color: #f3f5f6; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+    .hu_profile_header_expanded .hu_profile_intro { white-space: normal; }
+    .hu_profile_stats { position: absolute; left: 17px; right: 16px; bottom: 17px; padding: 0; gap: 12px; color: #fff; font-size: 13px; }
+    .hu_profile_stats span { color: #fff; font-size: 16px; }
+    .hu_profile_expand { margin-left: auto; color: #e6e9eb; font-size: 12px; }
+    .hu_profile_grid { position: relative; z-index: 2; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 0; padding: 16px 8px 12px; margin: -1px 0 5px; border-radius: 12px 12px 0 0; }
+    .hu_grid_item { gap: 5px; padding: 2px 0; border-radius: 0; }
+    .hu_grid_icon { width: 24px; height: 24px; }
+    .hu_grid_label { font-size: 13px; color: #343a40; }
+    .hu_grid_badge { top: -4px; right: 4px; background: #ed7028; }
+    .hu_game_profile { padding: 14px 17px 0; background: #f7fafc; border-top: 5px solid #edf2f5; }
+    .hu_game_demo_notice { margin: 0 0 10px; color: #94702e; font-size: 11px; line-height: 1.5; }
+    .hu_game_title_row { display: flex; align-items: center; gap: 8px; min-height: 34px; }
+    .hu_game_title { font-size: 18px; font-weight: 700; }
+    .hu_game_account { padding: 3px 6px; background: #edf0f2; color: #9ba1a6; font-size: 12px; }
+    .hu_game_switch { display: flex; margin-left: auto; padding: 2px; background: #edf0f2; font-size: 13px; }
+    .hu_game_switch span { padding: 3px 7px; color: #6d747a; }
+    .hu_game_switch .active { background: #fff; color: #2b3035; box-shadow: 0 1px 3px #dce1e5; }
+    .hu_game_mode { margin: 16px 0 26px; display: inline-flex; gap: 8px; padding: 4px 7px; background: #edf0f2; color: #888f96; font-size: 13px; }
+    .hu_game_mode strong { padding: 0 4px; background: #fff; color: #3a4046; font-weight: 500; }
+    .hu_game_rank { display: grid; grid-template-columns: 76px 1fr; align-items: center; gap: 9px; min-height: 78px; }
+    .hu_rank_badge { height: 43px; border: 2px solid #8a7950; border-radius: 12px 4px 12px 4px; background: linear-gradient(135deg,#d2bf83,#716344 58%,#b7a56e); color: #352f22; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+    .hu_rank_name { grid-column: 2; font-size: 17px; font-weight: 700; }
+    .hu_rank_stats { grid-column: 2; display: grid; grid-template-columns: .7fr .6fr 1.3fr 1.2fr; gap: 4px; margin-top: -5px; text-align: center; }
+    .hu_rank_stats strong { display: block; font-size: 15px; font-weight: 700; }
+    .hu_rank_stats small { display: block; margin-top: 2px; color: #9ba1a6; font-size: 10px; white-space: nowrap; }
+    .hu_profile_settings { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 15px 0; border-top: 1px solid #e6ebef; color: #555d64; font-size: 15px; }
+    .hu_profile_settings::before { content: "⚙"; color: #f4b400; margin-right: 8px; }
+    .hu_profile_settings span:last-child { margin-left: auto; color: #a4a9ad; font-size: 13px; }
+    .hu_profile_feed { border-top: 5px solid #edf2f5; padding: 12px 17px 20px; background: #f7fafc; }
+    .hu_profile_feed_tabs { display: flex; gap: 20px; font-size: 17px; }
+    .hu_profile_feed_tabs strong { position: relative; }
+    .hu_profile_feed_tabs strong::after { content: ""; position: absolute; width: 20px; height: 3px; bottom: -7px; left: 0; background: var(--hu-gold); }
+    .hu_profile_feed_filter { display: flex; gap: 22px; margin-top: 27px; color: #697078; font-size: 14px; }
+    .hu_profile_feed_filter strong { padding: 3px 8px; background: #edf0f2; color: #30363c; }
+    .hu_profile_account_actions { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 14px; color: #92999f; font-size: 12px; }
+    .hu_profile_logout { padding: 5px 10px; border: 1px solid #dfe5e9; border-radius: 5px; background: #fff; color: #687178; font: inherit; cursor: pointer; }
+
+    .hu_grid_item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 4px;
+      border-radius: var(--hu-radius-sm);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, background 0.2s;
+      user-select: none;
+    }
+
+    .hu_grid_item:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hu_grid_item:active {
+      transform: scale(0.92);
+    }
+
+    .hu_grid_icon {
+      width: 32px;
+      height: 32px;
+      color: var(--hu-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s;
+    }
+
+    .hu_grid_item:hover .hu_grid_icon {
+      transform: scale(1.15) translateY(-2px);
+    }
+
+    .hu_grid_icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .hu_grid_label {
+      font-size: 12px;
+      color: var(--hu-text-secondary);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .hu_grid_badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--hu-red);
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .hu_grid_badge_shine {
+      animation: hu_shine 1.4s ease-in-out infinite;
+    }
+
+    /* 点击涟漪 */
+    .hu_grid_ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 159, 10, 0.25);
+      transform: scale(0);
+      animation: hu_ripple 0.5s linear forwards;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body data-active-tab="me" data-status-overlay="true">
+  <div class="hu_phone">
+    <section class="hu_profile_page">
+      <div class="hu_profile_logged_out" hidden>
+        <div class="hu_profile_logged_out_mark" aria-hidden="true">和</div>
+        <h1>登录后查看个人中心</h1>
+        <p>登录后才能加载个人资料、游戏名片和动态</p>
+        <button class="hu_profile_login" type="button" data-hu-navigate="login">前往登录</button>
+      </div>
+      <div class="hu_profile_authenticated" hidden>
+      <header class="hu_profile_header">
+        <div class="hu_profile_header_actions">
+          <svg class="hu_profile_header_btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          <svg class="hu_profile_header_btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </div>
+        <div class="hu_profile_cover_user">
+          <div class="hu_profile_avatar" role="img" aria-label="可以的头像">可</div>
+          <div class="hu_profile_name_row">
+            <span class="hu_profile_name">可以</span>
+            <span class="hu_profile_gender">♂</span>
+            <span class="hu_profile_like"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+          </div>
+        </div>
+        <span class="hu_profile_level">Lv.19</span>
+        <span class="hu_profile_hero_like">20</span>
+        <p class="hu_profile_intro">像我这样的特种兵，是不会轻易透露自己的资料der</p>
+        <div class="hu_profile_stats">
+          <div><span>1</span>关注</div><div><span>3</span>粉丝</div><div><span>7</span>访客</div>
+          <span class="hu_profile_expand">展开⌄</span>
+        </div>
+      </header>
+      <div class="hu_profile_grid" id="hu_profile_grid">
+        <!-- JS 填充 -->
+      </div>
+      <section class="hu_game_profile">
+        <p class="hu_game_demo_notice">以下为当前登录账号对应的演示样例，不关联真实游戏账号。</p>
+        <div class="hu_game_title_row">
+          <h2 class="hu_game_title">游戏名片</h2>
+          <span class="hu_game_account">帝凌维风(微信安卓)</span>
+          <div class="hu_game_switch"><span class="active">当前</span><span>累计</span></div>
+        </div>
+        <div class="hu_game_mode">最近模式 <strong>地铁-全部⌄</strong></div>
+        <div class="hu_game_rank">
+          <div class="hu_rank_badge">小目标</div>
+          <strong class="hu_rank_name">追猎者V</strong>
+          <div class="hu_rank_stats">
+            <div><strong>123</strong><small>场数</small></div>
+            <div><strong>1.39</strong><small>K/D</small></div>
+            <div><strong>601.9万</strong><small>单局最高收益</small></div>
+            <div><strong>1.0264亿</strong><small>赛季总收益</small></div>
+          </div>
+        </div>
+        <div class="hu_profile_settings"><span>我的设置方案</span><span>查看 ›</span></div>
+        <div class="hu_profile_account_actions"><span>本机演示账户</span><button class="hu_profile_logout" type="button">退出登录</button></div>
+      </section>
+      <section class="hu_profile_feed">
+        <div class="hu_profile_feed_tabs"><strong>动态</strong><span>精彩时刻</span></div>
+        <div class="hu_profile_feed_filter"><strong>全部</strong><span>动态相册</span></div>
+      </section>
+      </div>
+    </section>
+  </div>
+
+  <script src="../js/hu_app_auth.js"></script>
+  <script src="../js/hu_demo_game_data.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
+  <script>
+    /*
+      学号：24002120502
+      姓名：胡文豪
+      班级：电商 24005
+    */
+    (function () {
+      'use strict';
+      window.addEventListener('storage', event => {
+        if (event.key === 'hu_app_demo_login_provider' || event.key === 'hu_app_auth_session') window.location.reload();
+      });
+      const hu_user = window.hu_app_auth.getUser();
+      const hu_authenticated = document.querySelector('.hu_profile_authenticated');
+      const hu_logged_out = document.querySelector('.hu_profile_logged_out');
+      if (!hu_user) {
+        hu_authenticated.hidden = true;
+        hu_logged_out.hidden = false;
+        return;
+      }
+      hu_authenticated.hidden = false;
+      const hu_demo_data = window.hu_demo_game_data.hu_for_user(hu_user);
+      document.querySelector('.hu_profile_name').textContent = hu_user.displayName;
+      document.querySelector('.hu_profile_account_actions span').textContent = hu_user.isDemo ? '本机演示账户' : '手机号登录账户';
+      const hu_avatar = document.querySelector('.hu_profile_avatar');
+      hu_avatar.textContent = hu_user.displayName.slice(0, 1);
+      hu_avatar.setAttribute('aria-label', hu_user.displayName + '的头像');
+      document.querySelector('.hu_profile_level').textContent = 'Lv.' + hu_demo_data.profile.level;
+      document.querySelector('.hu_profile_stats div:nth-child(1) span').textContent = String(hu_demo_data.profile.following);
+      document.querySelector('.hu_profile_stats div:nth-child(2) span').textContent = String(hu_demo_data.profile.followers);
+      document.querySelector('.hu_profile_stats div:nth-child(3) span').textContent = String(hu_demo_data.profile.visitors);
+      document.querySelector('.hu_profile_hero_like').textContent = String(hu_demo_data.profile.likes);
+      document.querySelector('.hu_game_account').textContent = hu_user.displayName + '（演示）';
+      document.querySelector('.hu_rank_badge').textContent = '本季演示';
+      document.querySelector('.hu_rank_name').textContent = hu_demo_data.rank;
+      let hu_profile_like_total = hu_demo_data.profile.likes;
+      const hu_game_stats = Array.from(document.querySelectorAll('.hu_rank_stats strong'));
+      const hu_stats_modes = [hu_demo_data.currentStats, hu_demo_data.cumulativeStats];
+      hu_game_stats.forEach((stat, stat_index) => {
+        stat.textContent = hu_stats_modes[0][stat_index];
+      });
+
+      // 图标 SVG 路径（使用原生 SVG，本地资源）
+      const hu_icons = {
+        fav: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
+        history: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`,
+        verify: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>`,
+        wallet: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4z"></path><path d="M19 8h-3a2 2 0 0 0-2 2v0a2 2 0 0 0 2 2h3"></path></svg>`,
+        bag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`,
+        shop: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>`,
+        order: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
+        asset: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>`,
+        recharge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+        decorate: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>`
+      };
+
+      // 入口数据
+      const hu_gridData = [
+        { key: 'fav', label: '赞与收藏', icon: 'fav' },
+        { key: 'history', label: '最近浏览', icon: 'history' },
+        { key: 'verify', label: '身份认证', icon: 'verify' },
+        { key: 'wallet', label: '钱包', icon: 'wallet' },
+        { key: 'bag', label: '背包', icon: 'bag' },
+        { key: 'shop', label: '游戏商城', icon: 'shop' },
+        { key: 'order', label: '我的订单', icon: 'order' },
+        { key: 'asset', label: '游戏资产', icon: 'asset' },
+        { key: 'recharge', label: '点券充值', icon: 'recharge' },
+        { key: 'decorate', label: '装饰中心', icon: 'decorate', badge: 'NEW', shine: true }
+      ];
+
+      const hu_gridEl = document.getElementById('hu_profile_grid');
+
+      // 渲染入口
+      hu_gridData.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'hu_grid_item';
+        div.dataset.key = item.key;
+        div.setAttribute('role', 'button');
+        div.tabIndex = 0;
+        div.setAttribute('aria-label', item.label);
+
+        const badgeHtml = item.badge
+          ? `<span class="hu_grid_badge ${item.shine ? 'hu_grid_badge_shine' : ''}">${item.badge}</span>`
+          : '';
+
+        div.innerHTML = `
+          <div class="hu_grid_icon">${hu_icons[item.icon]}</div>
+          <span class="hu_grid_label">${item.label}</span>
+          ${badgeHtml}
+        `;
+
+        // 点击涟漪 + 反馈
+        div.addEventListener('click', function (e) {
+          const rect = div.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const ripple = document.createElement('span');
+          ripple.className = 'hu_grid_ripple';
+          ripple.style.width = ripple.style.height = size + 'px';
+          ripple.style.left = (e.clientX - rect.left - size / 2) + 'px';
+          ripple.style.top = (e.clientY - rect.top - size / 2) + 'px';
+          div.appendChild(ripple);
+          setTimeout(() => ripple.remove(), 500);
+
+          // 图标弹跳
+          const icon = div.querySelector('.hu_grid_icon');
+          icon.style.transform = 'scale(1.3)';
+          setTimeout(() => icon.style.transform = '', 200);
+          window.hu_app_notify(item.label + '暂未接入服务，当前为界面演示');
+        });
+        div.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            div.click();
+          }
+        });
+
+        hu_gridEl.appendChild(div);
+      });
+
+      const hu_header_actions = document.querySelectorAll('.hu_profile_header_btn');
+      hu_header_actions.forEach((action, index) => {
+        action.setAttribute('role', 'button');
+        action.tabIndex = 0;
+        action.setAttribute('aria-label', index === 0 ? '编辑个人资料' : '个人设置');
+        action.addEventListener('click', () => {
+          if (index === 1) {
+            window.hu_app_navigate('settings');
+            return;
+          }
+          window.hu_app_notify('个人资料编辑功能暂未接入');
+        });
+        action.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            action.click();
+          }
+        });
+      });
+
+      const hu_profile_expand = document.querySelector('.hu_profile_expand');
+      const hu_profile_intro = document.querySelector('.hu_profile_intro');
+      const hu_profile_header = document.querySelector('.hu_profile_header');
+      hu_profile_expand.tabIndex = 0;
+      hu_profile_expand.setAttribute('role', 'button');
+      hu_profile_expand.addEventListener('click', () => {
+        const hu_expanded = hu_profile_header.classList.toggle('hu_profile_header_expanded');
+        hu_profile_expand.textContent = hu_expanded ? '收起⌃' : '展开⌄';
+      });
+      hu_profile_expand.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          hu_profile_expand.click();
+        }
+      });
+
+      const hu_profile_like = document.querySelector('.hu_profile_like');
+      const hu_profile_hero_like = document.querySelector('.hu_profile_hero_like');
+      let hu_profile_liked = false;
+      [hu_profile_like, hu_profile_hero_like].forEach(button => {
+        button.tabIndex = 0;
+        button.setAttribute('role', 'button');
+        button.setAttribute('aria-pressed', 'false');
+      });
+      hu_profile_like.addEventListener('click', () => {
+        const hu_like_count = document.querySelector('.hu_profile_hero_like');
+        hu_profile_liked = !hu_profile_liked;
+        hu_like_count.textContent = String(hu_profile_like_total + (hu_profile_liked ? 1 : 0));
+        hu_profile_like.setAttribute('aria-pressed', String(hu_profile_liked));
+        hu_profile_hero_like.setAttribute('aria-pressed', String(hu_profile_liked));
+        window.hu_app_notify(hu_profile_liked ? '已为该玩家点赞' : '已取消点赞');
+      });
+      hu_profile_hero_like.addEventListener('click', () => {
+        hu_profile_like.click();
+      });
+
+      const hu_game_switch = document.querySelector('.hu_game_switch');
+      hu_game_switch.querySelectorAll('span').forEach((option, index) => {
+        option.setAttribute('role', 'button');
+        option.tabIndex = 0;
+        option.addEventListener('click', () => {
+          hu_game_switch.querySelectorAll('span').forEach(item => item.classList.toggle('active', item === option));
+          hu_game_stats.forEach((stat, stat_index) => {
+            stat.textContent = hu_stats_modes[index][stat_index];
+          });
+        });
+      });
+      const hu_game_mode = document.querySelector('.hu_game_mode strong');
+      hu_game_mode.tabIndex = 0;
+      hu_game_mode.setAttribute('role', 'button');
+      hu_game_mode.addEventListener('click', () => {
+        const hu_mode = window.prompt('选择最近模式：输入 1 地铁-全部，输入 2 经典-全部', '1');
+        if (hu_mode === '1') hu_game_mode.textContent = '地铁-全部⌄';
+        if (hu_mode === '2') hu_game_mode.textContent = '经典-全部⌄';
+      });
+      const hu_profile_settings = document.querySelector('.hu_profile_settings');
+      hu_profile_settings.tabIndex = 0;
+      hu_profile_settings.setAttribute('role', 'button');
+      hu_profile_settings.addEventListener('click', () => window.hu_app_notify('我的设置方案暂未接入服务'));
+      document.querySelector('.hu_profile_logout').addEventListener('click', () => {
+        if (!window.confirm('退出登录后将隐藏个人数据，确定退出？')) return;
+        window.hu_app_auth.logout();
+        window.location.reload();
+      });
+
+      const hu_feed_tabs = document.querySelectorAll('.hu_profile_feed_tabs > *');
+      hu_feed_tabs.forEach((tab, index) => {
+        tab.tabIndex = 0;
+        tab.setAttribute('role', 'button');
+        tab.addEventListener('click', () => {
+          hu_feed_tabs.forEach(item => item.style.fontWeight = item === tab ? '700' : '400');
+          window.hu_app_notify(index === 0 ? '当前展示全部动态' : '精彩时刻暂无内容');
+        });
+      });
+      document.querySelectorAll('.hu_profile_feed_filter > *').forEach((filter, index) => {
+        filter.tabIndex = 0;
+        filter.setAttribute('role', 'button');
+        filter.addEventListener('click', () => {
+          document.querySelectorAll('.hu_profile_feed_filter > *').forEach(item => item.style.fontWeight = item === filter ? '700' : '400');
+          window.hu_app_notify(index === 0 ? '当前展示全部动态' : '动态相册暂无内容');
+        });
+      });
+    })();
+  </script>
+  <script src="../js/hu_app_interactions.js"></script>
+    <script src="../js/hu_app_chrome.js"></script>
+</body>
+</html>
