@@ -234,7 +234,7 @@
     hu_search_results.classList.add('hu_search_results_visible');
     hu_search_input.blur();
     try {
-      hu_search_items = await window.hu_news_data.load();
+      hu_search_items = await window.hu_news_data.search(hu_query);
       hu_render_results(hu_query);
     } catch (hu_error) {
       console.error('搜索资讯数据加载失败。', hu_error);
