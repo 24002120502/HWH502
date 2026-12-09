@@ -13,62 +13,8 @@
   </script>
   <title>24002120502 胡文豪 - 和平营地战绩页</title>
   <link rel="stylesheet" href="../css/huwenhao.css?v=20261209b">
-  <style>
-    .hu_record_page { background: var(--hu-bg); padding-bottom: 8px; }
-    .hu_record_hero { height: 212px; position: relative; overflow: hidden; padding: 0 12px; color: #fff; background: linear-gradient(180deg,rgba(8,15,20,.08) 0%,rgba(9,14,18,.2) 32%,rgba(8,12,16,.91) 100%), radial-gradient(ellipse at 70% 40%,#817d6e 0,#47505a 26%,#26323c 57%,#151c22 100%); }
-    .hu_record_hero::before { content: ""; position: absolute; inset: 42px 0 0; opacity: .48; background: linear-gradient(130deg,transparent 36%,#171d20 36.5% 47%,transparent 47.5%),linear-gradient(35deg,transparent 47%,#353b38 47.5% 58%,transparent 58.5%); }
-    .hu_record_user { position: absolute; top: 116px; left: 10px; z-index: 1; }
-    .hu_record_name { font-size: 15px; font-weight: 700; }
-    .hu_record_account { margin-top: 3px; font-size: 12px; color: #b7c1c8; }
-    .hu_record_account strong { color: #338fd8; font-weight: 500; }
-    .hu_record_share { position: absolute; top: 49px; right: 16px; font-size: 24px; color: #fff; z-index: 1; }
-    .hu_record_season { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 1; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-    .hu_record_season span { padding: 5px 8px; background: rgba(15,18,21,.78); }
-    .hu_record_season strong { padding: 5px 8px; background: rgba(245,248,250,.94); color: #32383e; font-weight: 500; }
-    .hu_record_summary { margin: -1px 8px 0; padding: 12px 8px 10px; background: #171b1e; color: #f4f5f6; }
-    .hu_record_rankline { display: grid; grid-template-columns: 112px 1fr; gap: 8px; align-items: center; }
-    .hu_record_emblem { height: 52px; border: 2px solid #aa9560; border-radius: 12px 4px; background: linear-gradient(135deg,#d9c58a,#5f573f 56%,#b5a16b); color: #302b1f; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
-    .hu_record_grade { font-size: 18px; font-weight: 700; }
-    .hu_record_points { float: right; color: #edb51c; font-size: 14px; }
-    .hu_record_progress { height: 4px; margin-top: 5px; background: #43484c; }
-    .hu_record_progress::before { content: ""; display: block; width: 48%; height: 100%; background: #efb61b; }
-    .hu_record_numbers { display: grid; grid-template-columns: repeat(4,1fr); gap: 4px; margin-top: 12px; text-align: center; }
-    .hu_record_numbers div { padding: 6px 1px; background: #252a2e; }
-    .hu_record_numbers strong { display: block; font-size: 15px; }
-    .hu_record_numbers small { display: block; margin-top: 4px; color: #92999f; font-size: 10px; white-space: nowrap; }
-    .hu_record_quick { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; padding: 12px 5px 10px; background: #fff; border-radius: 12px 12px 0 0; }
-    .hu_record_quick_item { min-width: 0; text-align: center; color: #30363c; font-size: 12px; }
-    .hu_record_quick_icon { height: 30px; display: grid; place-items: center; color: #f4b400; font-size: 23px; }
-    .hu_record_loot { padding: 5px 17px 12px; background: #fff; }
-    .hu_record_section_head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 10px; font-size: 16px; font-weight: 700; }
-    .hu_record_more { color: #9da3a8; font-size: 12px; font-weight: 400; }
-    .hu_loot_row { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px; }
-    .hu_loot_item { min-width: 0; aspect-ratio: .78; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; padding: 5px 4px; border-radius: 0; background: linear-gradient(160deg,#332a25,#171514 72%,#cb7627); color: #ece5dc; font-size: 9px; text-align: center; }
-    .hu_loot_item::before { content: "CH.14"; text-align: left; font-size: 8px; }
-    .hu_record_table { margin-top: 5px; padding: 11px 17px 8px; border-top: 5px solid #edf2f5; background: #fff; }
-    .hu_record_table_head { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
-    .hu_record_table_head strong { font-size: 16px; white-space: nowrap; }
-    .hu_record_table_head span { color: #9ba1a6; font-size: 12px; white-space: nowrap; }
-    .hu_record_table_head .hu_record_more { margin-left: auto; }
-    .hu_record_columns,.hu_record_match { display: grid; grid-template-columns: .55fr 1.1fr .75fr .75fr 1.1fr .4fr; align-items: center; gap: 3px; }
-    .hu_record_columns { padding: 5px 3px; background: #f1f5f7; color: #8e969c; font-size: 10px; }
-    .hu_record_match { min-height: 76px; border-bottom: 1px solid #e8edf0; color: #3a4045; }
-    .hu_record_match strong { font-size: 16px; }
-    .hu_record_match span { font-size: 12px; }
-    .hu_record_match small { display: block; margin-top: 3px; color: #9aa1a6; font-size: 9px; }
-    .hu_record_match .hu_match_score { color: #333a40; font-size: 17px; font-weight: 700; }
-    .hu_match_rank { color: #edaa19 !important; }
-    .hu_match_replay { color: #687178; font-size: 20px !important; }
-    .hu_record_logged_out { min-height: calc(100dvh - 90px); align-content: center; justify-items: center; gap: 12px; padding: 32px 24px; background: #fff; text-align: center; }
-    .hu_record_logged_out:not([hidden]) { display: grid; }
-    .hu_record_logged_out_mark { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 18px; background: #fff3dc; color: #f0a000; font-size: 28px; font-weight: 700; }
-    .hu_record_logged_out h1 { margin: 0; color: #252a2e; font-size: 19px; }
-    .hu_record_logged_out p { margin: 0; color: #858d93; font-size: 13px; line-height: 1.6; }
-    .hu_record_login { margin-top: 8px; padding: 10px 28px; border: 0; border-radius: 22px; background: #ffb31a; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
-    .hu_record_demo_notice { margin: 0 8px; padding: 9px 12px; background: #fff7e8; color: #88621d; font-size: 12px; line-height: 1.5; }
-  </style>
 </head>
-<body data-active-tab="record" data-status-overlay="true">
+<body class="hu_page_record" data-active-tab="record" data-status-overlay="true">
   <div class="hu_phone">
     <main class="hu_record_page">
       <section class="hu_record_logged_out" hidden>

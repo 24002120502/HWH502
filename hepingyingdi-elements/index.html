@@ -12,69 +12,8 @@
     项目选题：和平营地
     说明：本页用于汇总预览项目页面，分别打开 elements/ 下的独立文件也可单独查看。
   -->
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { overscroll-behavior-y: none; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: #0d0d0d;
-      color: #fff;
-      padding: 32px 20px;
-      min-height: 100vh;
-    }
-    .hu_info {
-      max-width: 1200px;
-      margin: 0 auto 32px;
-      text-align: center;
-    }
-    .hu_info h1 { font-size: 22px; margin-bottom: 8px; }
-    .hu_info p { color: #8e8e93; font-size: 14px; }
-    .hu_grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-      align-items: start;
-    }
-    .hu_item {
-      background: #1c1c1e;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid #2c2c2e;
-    }
-    .hu_item_header {
-      padding: 12px 16px;
-      border-bottom: 1px solid #2c2c2e;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .hu_item_title { font-size: 15px; font-weight: 600; }
-    .hu_item_link {
-      font-size: 12px;
-      color: #ff9f0a;
-      text-decoration: none;
-    }
-    .hu_item_frame {
-      width: 100%;
-      height: 700px;
-      border: none;
-      display: block;
-      background: #0d0d0d;
-    }
-    @media (max-width: 600px) {
-      body { padding: 0; overflow: hidden; }
-      .hu_info,
-      .hu_item_header { display: none; }
-      .hu_grid { display: block; width: 100%; height: 100vh; height: 100dvh; }
-      .hu_item { display: none; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; }
-      .hu_item.hu_item_active { display: block; }
-      .hu_item_frame { width: 100%; height: 100vh; height: 100dvh; }
-    }
-  </style>
 </head>
-<body>
+<body class="hu_page_index">
   <div class="hu_info">
     <h1>和平营地 · 网页元素设计</h1>
     <p>学号：24002120502 &nbsp;|&nbsp; 姓名：胡文豪 &nbsp;|&nbsp; 班级：电商 24005</p>

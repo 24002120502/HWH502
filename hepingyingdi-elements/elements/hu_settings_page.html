@@ -6,65 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>和平营地 - 设置</title>
   <link rel="stylesheet" href="../css/huwenhao.css?v=20261209b">
-  <style>
-    body { background: #f3f8fc; }
-    .hu_settings_phone { min-height: 100vh; min-height: 100dvh; max-width: 430px; margin: 0 auto; padding-bottom: env(safe-area-inset-bottom); background: #f3f8fc; }
-    .hu_settings_phone[data-dark="true"] { background: #171b1e; color: #eef1f3; }
-    .hu_settings_phone [hidden] { display: none !important; }
-    .hu_settings_header { height: 62px; display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; padding: 0 8px; background: #f3f8fc; }
-    .hu_settings_phone[data-dark="true"] .hu_settings_header { background: #171b1e; }
-    .hu_settings_back { border: 0; background: transparent; color: inherit; font: inherit; font-size: 30px; text-align: left; cursor: pointer; }
-    .hu_settings_header h1 { margin: 0; font-size: 20px; font-weight: 600; text-align: center; }
-    .hu_settings_account { margin: 6px 16px 14px; padding: 0 0 12px; border: 1px solid #f4d45f; border-radius: 14px; background: #fff; overflow: hidden; }
-    .hu_settings_phone[data-dark="true"] .hu_settings_account,
-    .hu_settings_phone[data-dark="true"] .hu_settings_group { background: #242a2f; }
-    .hu_settings_account_banner { display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: 8px 14px; background: linear-gradient(110deg,#ffd23f,#ffae12 62%,#ffe47a); color: #63420a; font-size: 14px; font-weight: 600; }
-    .hu_settings_account_banner button { border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-    .hu_settings_bind_promo { font-size: 12px; }
-    .hu_settings_account_body { padding: 13px 14px 0; }
-    .hu_settings_identity { display: grid; grid-template-columns: 48px 1fr; gap: 10px; align-items: center; min-height: 58px; }
-    .hu_settings_avatar { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(135deg,#d9e3eb,#8ea0ac); color: #fff; font-size: 20px; font-weight: 700; }
-    .hu_settings_nickname { font-size: 16px; font-weight: 700; }
-    .hu_settings_provider { margin-left: 5px; color: #969da3; font-size: 12px; font-weight: 400; }
-    .hu_settings_account_id { margin-top: 2px; color: #9aa1a6; font-size: 12px; }
-    .hu_settings_subrow { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 10px; background: #f8f9fa; color: #4b5258; font-size: 13px; }
-    .hu_settings_phone[data-dark="true"] .hu_settings_subrow { background: #30373d; color: #e3e7ea; }
-    .hu_settings_subrow button { border: 0; background: transparent; color: #8c9399; font: inherit; cursor: pointer; }
-    .hu_settings_character { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 15px 3px 11px; border-bottom: 1px solid #eceff1; }
-    .hu_settings_character strong { width: 100%; color: #363c42; font-size: 14px; }
-    .hu_settings_phone[data-dark="true"] .hu_settings_character strong { color: #edf0f2; }
-    .hu_settings_character span { color: #899198; font-size: 12px; }
-    .hu_settings_modes { padding-top: 12px; }
-    .hu_settings_modes > strong { display: block; margin-bottom: 8px; color: #3a4045; font-size: 13px; }
-    .hu_settings_phone[data-dark="true"] .hu_settings_modes > strong { color: #edf0f2; }
-    .hu_settings_mode_buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .hu_settings_mode_buttons button { min-height: 40px; border: 1px solid #dfe3e6; border-radius: 5px; background: #fff; color: #42494f; font: inherit; font-size: 13px; cursor: pointer; }
-    .hu_settings_mode_buttons button[aria-pressed="true"] { border: 2px solid #efb816; background: #fffdf6; }
-    .hu_settings_switch_account { width: calc(100% - 32px); min-height: 48px; margin: 0 16px 14px; border: 1px solid #d9dee2; border-radius: 7px; background: #fff; color: #30363c; font: inherit; font-size: 16px; cursor: pointer; }
-    .hu_settings_group { margin-top: 10px; padding: 0 18px; background: #fff; }
-    .hu_settings_row { width: 100%; min-height: 60px; display: flex; justify-content: space-between; align-items: center; gap: 14px; border: 0; border-bottom: 1px solid #f0f2f4; background: transparent; color: inherit; font: inherit; font-size: 16px; text-align: left; cursor: pointer; }
-    .hu_settings_row:last-child { border-bottom: 0; }
-    .hu_settings_row small { display: block; margin-top: 2px; color: #92999f; font-size: 12px; }
-    .hu_settings_row_value { color: #969da3; font-size: 13px; }
-    .hu_settings_arrow { color: #aab0b5; font-size: 23px; font-weight: 300; }
-    .hu_settings_toggle { width: 44px; height: 25px; position: relative; flex: 0 0 44px; }
-    .hu_settings_toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    .hu_settings_toggle_track { position: absolute; inset: 0; border-radius: 16px; background: #c8cdd1; transition: background .18s ease; }
-    .hu_settings_toggle_track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; transition: transform .18s ease; }
-    .hu_settings_toggle input:checked + .hu_settings_toggle_track { background: #f1ae17; }
-    .hu_settings_toggle input:checked + .hu_settings_toggle_track::after { transform: translateX(19px); }
-    .hu_settings_footer { margin-top: 10px; padding: 14px 16px 24px; border-top: 5px solid #e8edf0; background: #fff; text-align: center; }
-    .hu_settings_footer button { min-height: 52px; border: 0; background: transparent; color: #252b30; font: inherit; font-size: 17px; cursor: pointer; }
-    .hu_settings_phone[data-dark="true"] .hu_settings_footer { background: #242a2f; }
-    .hu_settings_phone[data-dark="true"] .hu_settings_footer button { color: #eef1f3; }
-    .hu_settings_toast { position: fixed; left: 50%; bottom: 28px; z-index: 20; max-width: 86vw; padding: 10px 14px; border-radius: 9px; background: rgba(35,39,44,.92); color: #fff; font-size: 13px; text-align: center; transform: translateX(-50%); }
-    @media (max-width: 360px) {
-      .hu_settings_header h1 { font-size: 18px; }
-      .hu_settings_row { min-height: 56px; font-size: 15px; }
-    }
-  </style>
 </head>
-<body>
+<body class="hu_page_settings">
   <div class="hu_settings_phone">
     <header class="hu_settings_header">
       <button class="hu_settings_back" type="button" aria-label="返回个人中心" data-hu-back="me">‹</button>
