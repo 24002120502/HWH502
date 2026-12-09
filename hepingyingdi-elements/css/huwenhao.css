@@ -1,3 +1,346 @@
+﻿/*
+ * 姓名：胡文豪 | 学号：24002120502
+ * 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：项目统一外部样式：全局变量与公共样式、应用外壳、页面样式、本地 iconfont
+ */
+
+/*
+ * 全局样式表
+ * 学号：24002120502
+ * 姓名：胡文豪
+ * 班级：电商 24005
+ * 项目选题：和平营地（网页元素设计）
+ * 命名约定：所有类名均以 hu_ 开头
+ */
+
+:root {
+  --hu-bg: #f3f8fc;
+  --hu-surface: #ffffff;
+  --hu-surface-2: #eef2f5;
+  --hu-text: #282d32;
+  --hu-text-secondary: #999fa5;
+  --hu-border: #e7ebee;
+  --hu-gold: #f5b900;
+  --hu-gold-light: #ffd43b;
+  --hu-red: #ff3b30;
+  --hu-green: #34c759;
+  --hu-blue: #0a84ff;
+  --hu-radius: 12px;
+  --hu-radius-sm: 8px;
+  --hu-space: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--hu-bg);
+  color: var(--hu-text);
+  line-height: 1.5;
+  opacity: 1;
+  transition: opacity .16s ease;
+}
+
+body.hu_page_leaving,
+html.hu_page_entering body {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body { transition-duration: 0s; }
+}
+
+/* 手机模拟容器 */
+.hu_phone {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--hu-bg);
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 32px;
+}
+
+/* 元素展示区域 */
+.hu_section {
+  padding: 24px var(--hu-space);
+  border-bottom: 1px solid var(--hu-border);
+}
+
+.hu_section_title {
+  font-size: 14px;
+  color: var(--hu-text-secondary);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* 通用卡片 */
+.hu_card {
+  background: var(--hu-surface);
+  border-radius: var(--hu-radius);
+  overflow: hidden;
+}
+
+.hu_flex {
+  display: flex;
+}
+
+.hu_flex_between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hu_flex_center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 头像占位 */
+.hu_avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4a4a4c, #6e6e73);
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.hu_avatar_small {
+  width: 40px;
+  height: 40px;
+}
+
+.hu_avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), transparent 60%);
+}
+
+/* 角标 */
+.hu_badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--hu-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hu_badge_gold {
+  background: var(--hu-gold);
+  color: #000;
+}
+
+/* 通用按钮 */
+.hu_btn {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* 动画关键帧 */
+@keyframes hu_breath {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.15); opacity: 0.85; }
+}
+
+@keyframes hu_like {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.4); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+@keyframes hu_ripple {
+  to { transform: scale(2.5); opacity: 0; }
+}
+
+@keyframes hu_fade_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hu_shine {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.hu_breath {
+  animation: hu_breath 1.6s ease-in-out infinite;
+}
+
+.hu_like_anim {
+  animation: hu_like 0.35s ease-out;
+}
+
+.hu_fade_in {
+  animation: hu_fade_in 0.35s ease-out forwards;
+}
+
+/* 页脚 */
+.hu_footer {
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  color: #9aa4aa;
+  background: transparent;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.hu_footer_dark {
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #8e8e93;
+  background: #0d0d0d;
+}
+
+.hu_app_nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: min(100%, 390px);
+  min-height: 62px;
+  display: flex;
+  align-items: stretch;
+  padding: 5px 0 max(3px, env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -3px 12px rgba(39, 54, 68, .035);
+}
+
+.hu_app_nav_item {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #4a5058;
+  font-family: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hu_app_nav_icon { height: 26px; display: flex; align-items: center; justify-content: center; position: relative; }
+.hu_app_nav_icon .hu_iconfont { font-size: 23px; line-height: 1; }
+.hu_app_nav_label { font-size: 11px; line-height: 16px; color: #90969d; }
+.hu_app_nav_item_active .hu_iconfont,
+.hu_app_nav_item_active .hu_app_nav_label { color: #f3a900; }
+.hu_app_nav_badge { position: absolute; top: -4px; right: -12px; min-width: 15px; height: 16px; padding: 0 3px; border-radius: 3px; background: #ed7028; color: #fff; font-size: 10px; line-height: 16px; font-weight: 700; }
+
+.hu_phone.hu_phone_has_nav { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+
+.hu_app_refresh {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-100%);
+  transition: transform .25s ease;
+  pointer-events: none;
+}
+
+.hu_phone_news .hu_app_refresh {
+  position: relative;
+  top: auto;
+  margin-top: 54px;
+  height: 0;
+  overflow: hidden;
+  transform: none;
+  transition: height .25s ease;
+}
+
+.hu_phone_news_refreshing .hu_app_refresh {
+  height: 48px;
+}
+
+.hu_phone_news .hu_news_top_tabs {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: min(100%, 390px);
+  transform: translateX(-50%);
+  z-index: 50;
+  background: rgba(244, 249, 252, .72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+
+.hu_phone_news .hu_news_top_tabs.hu_news_scrolled {
+  background: rgba(244, 249, 252, .96);
+  box-shadow: 0 2px 10px rgba(39, 54, 68, .08);
+}
+
+.hu_app_refresh_spinner {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 3px solid #e1e5e8;
+  border-top-color: #f3b400;
+  border-right-color: #f3b400;
+  border-radius: 50%;
+  color: #8e969d;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.hu_phone > :not(.hu_app_nav):not(.hu_app_refresh) {
+  transition: transform .25s ease;
+}
+
+.hu_phone_refreshing .hu_app_refresh {
+  transform: translateY(0);
+}
+
+.hu_phone_refreshing .hu_app_refresh_spinner {
+  animation: hu_app_refresh_spin .7s linear infinite;
+}
+
+.hu_phone_refreshing > :not(.hu_app_nav):not(.hu_app_refresh):not(.hu_news_top_tabs):not(.hu_news_page) {
+  transform: translateY(48px);
+}
+
+@keyframes hu_app_refresh_spin {
+  to { transform: rotate(360deg); }
+}
+
 /*
  * 姓名：胡文豪 | 学号：24002120502
  * 时间：2026-12-04 | 大模型：Copilot SDK（具体型号未向会话提供）
@@ -168,3 +511,116 @@ body.hu_entry_body { min-height: 100vh; background: #101923; }
 @media (max-width: 340px) {
   .hu_search_discovery { grid-template-columns: minmax(0,1fr); }
 }
+
+/* 视频类资讯详情：全屏竖屏播放器 */
+body.hu_video_detail { overflow: hidden; background: #000; }
+body.hu_video_detail .hu_detail_screen { min-height: 100vh; background: #000; }
+.hu_video_stage { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #000; color: #fff; }
+.hu_video_stage[hidden] { display: none; }
+.hu_video_player { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; object-fit: contain; }
+.hu_video_top { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: max(11px,env(safe-area-inset-top)) 12px 8px; background: linear-gradient(rgba(0,0,0,.45),transparent); }
+.hu_video_back,
+.hu_video_mute { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; background: transparent; cursor: pointer; }
+.hu_video_back svg,
+.hu_video_mute svg { width: 24px; height: 24px; }
+.hu_video_mute_off { display: none; }
+.hu_video_mute[aria-pressed="true"] .hu_video_mute_on { display: none; }
+.hu_video_mute[aria-pressed="true"] .hu_video_mute_off { display: block; }
+.hu_video_center { position: absolute; left: 50%; top: 50%; z-index: 2; width: 66px; height: 66px; display: grid; place-items: center; padding-left: 4px; transform: translate(-50%,-50%); border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; font-size: 26px; pointer-events: none; }
+.hu_video_center[hidden] { display: none; }
+.hu_video_rail { position: absolute; right: 9px; bottom: calc(158px + env(safe-area-inset-bottom)); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.hu_video_user { position: relative; margin-bottom: 2px; }
+.hu_video_avatar { width: 44px; height: 44px; display: grid; place-items: center; border: 1.5px solid #fff; border-radius: 50%; background: linear-gradient(145deg,#bba47a,#456176 62%,#172c3c); color: #fff; font-size: 16px; font-weight: 700; }
+.hu_video_follow { position: absolute; left: 50%; bottom: -9px; width: 20px; height: 20px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #ff2d55; color: #fff; font-size: 14px; line-height: 1; cursor: pointer; transform: translateX(-50%); }
+.hu_video_follow_active { background: #2f3542; }
+.hu_video_act { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0; border: 0; background: transparent; color: #fff; font: inherit; font-size: 11px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+.hu_video_act svg { width: 27px; height: 27px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.hu_video_act_active[data-video-like] { color: #ff4d6d; }
+.hu_video_act_active[data-video-favorite] { color: #ffd166; }
+.hu_video_bottom { position: absolute; left: 0; right: 0; bottom: calc(56px + env(safe-area-inset-bottom)); z-index: 2; padding: 34px 96px 0 15px; background: linear-gradient(transparent,rgba(0,0,0,.72)); }
+.hu_video_author { display: flex; align-items: center; gap: 3px; margin: 0; color: #fff; font-size: 14px; }
+.hu_video_at { color: rgba(255,255,255,.8); }
+.hu_video_author_name { font-weight: 700; }
+.hu_video_verified { width: 15px; height: 15px; display: grid; place-items: center; border-radius: 50%; background: #ffb800; color: #4a3200; font-size: 9px; font-weight: 700; }
+.hu_video_tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 7px; }
+.hu_video_tags span { padding: 3px 7px; border-radius: 3px; background: rgba(255,255,255,.18); color: rgba(255,255,255,.92); font-size: 11px; }
+.hu_video_title { margin: 0; color: #fff; font-size: 15px; font-weight: 500; line-height: 1.4; }
+.hu_video_comment { position: absolute; left: 14px; right: 14px; bottom: max(10px,env(safe-area-inset-bottom)); z-index: 3; height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: rgba(255,255,255,.16); color: rgba(255,255,255,.78); font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+
+/* 社区帖子详情 */
+.hu_post_detail { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(62px + env(safe-area-inset-bottom)); background: #fff; }
+.hu_pd_header { height: 48px; display: flex; align-items: center; justify-content: space-between; padding: max(8px,env(safe-area-inset-top)) 10px 0; }
+.hu_pd_back,
+.hu_pd_more { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 0; background: transparent; color: #30373d; cursor: pointer; }
+.hu_pd_back { font-size: 26px; }
+.hu_pd_more { font-size: 20px; }
+.hu_pd_author { display: flex; align-items: center; gap: 10px; padding: 8px 14px 10px; }
+.hu_pd_avatar { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; border-radius: 50%; background: linear-gradient(145deg,#f1d4df,#27313c 55%,#e3b2c5); color: #fff; font-size: 16px; font-weight: 700; }
+.hu_pd_author_meta { flex: 1; min-width: 0; }
+.hu_pd_name_row { display: flex; align-items: center; gap: 5px; margin: 0; }
+.hu_pd_name { color: #2b3237; font-size: 15px; }
+.hu_pd_offline { color: #9aa4aa; font-size: 11px; }
+.hu_pd_level { margin: 3px 0 0; color: #8b969c; font-size: 11px; }
+.hu_pd_follow { flex: 0 0 auto; padding: 6px 16px; border: 1px solid #f0c14b; border-radius: 4px; background: #fff7e0; color: #c08a12; font: inherit; font-size: 12px; cursor: pointer; }
+.hu_pd_follow_active { border-color: #e3e8ea; background: #f0f2f3; color: #8b969c; }
+.hu_pd_body { padding: 0 14px 10px; }
+.hu_pd_text { margin: 0 0 10px; color: #30373d; font-size: 14px; line-height: 1.7; }
+.hu_pd_grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; margin-bottom: 10px; }
+.hu_pd_tile { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 2px; background: #1c2126; }
+.hu_pd_tile span { position: absolute; left: 5px; bottom: 5px; padding: 1px 4px; border-radius: 2px; background: rgba(0,0,0,.45); color: rgba(255,255,255,.88); font-size: 9px; }
+.hu_pd_tile[data-tile="0"] { background: linear-gradient(150deg,#3b2f22,#15181d 55%,#c39b3a); }
+.hu_pd_tile[data-tile="1"] { background: linear-gradient(145deg,#2a3a44,#0e1216 62%,#4d6b7a); }
+.hu_pd_tile[data-tile="2"] { background: linear-gradient(160deg,#26323a,#101820 58%,#7a4b32); }
+.hu_pd_tile[data-tile="3"] { background: linear-gradient(150deg,#2d3b44,#12202a 60%,#3f6a55); }
+.hu_pd_tile[data-tile="4"] { background: linear-gradient(145deg,#3a2d2a,#171210 58%,#a5683b); }
+.hu_pd_tile[data-tile="5"] { background: linear-gradient(155deg,#1f3328,#0e1512 60%,#4c7a5e); }
+.hu_pd_tile[data-tile="6"] { background: linear-gradient(150deg,#33262e,#131015 58%,#7d4f63); }
+.hu_pd_tile[data-tile="7"] { background: linear-gradient(160deg,#2a3036,#12161a 60%,#51708a); }
+.hu_pd_tile[data-tile="8"] { background: linear-gradient(150deg,#3d2a1e,#17110c 58%,#b07a3c); }
+.hu_pd_topic { display: flex; align-items: center; gap: 5px; margin: 9px 0 0; color: #4f7a62; font-size: 12px; }
+.hu_pd_topic_icon { font-size: 11px; }
+.hu_pd_meta { margin: 8px 0 0; color: #a0a9ae; font-size: 11px; }
+.hu_pd_reactions { display: flex; gap: 8px; margin: 12px 0 14px; }
+.hu_pd_reaction { padding: 5px 12px; border: 0; border-radius: 14px; background: #f5f7f8; color: #6b757b; font: inherit; font-size: 12px; cursor: pointer; }
+.hu_pd_reaction_active { background: #fff3d6; color: #b07d12; }
+.hu_pd_stats { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-top: 1px solid #f0f2f3; border-bottom: 1px solid #f0f2f3; }
+.hu_pd_counts { display: flex; gap: 12px; color: #7b858b; font-size: 12px; }
+.hu_pd_counts b { color: #3a4247; font-weight: 600; }
+.hu_pd_tabs { display: flex; gap: 12px; }
+.hu_pd_tabs button { padding: 0 0 3px; border: 0; background: transparent; color: #9aa4aa; font: inherit; font-size: 12px; cursor: pointer; }
+.hu_pd_tabs button.active { border-bottom: 2px solid #f2b500; color: #30373d; font-weight: 600; }
+.hu_pd_bar { position: fixed; left: 50%; bottom: 0; z-index: 5; width: 100%; max-width: 390px; display: flex; align-items: center; gap: 10px; padding: 8px 12px max(8px,env(safe-area-inset-bottom)); border-top: 1px solid #edf1f2; background: #fff; transform: translateX(-50%); }
+.hu_pd_comment_input { flex: 1; min-width: 0; height: 34px; padding: 0 12px; border: 0; border-radius: 17px; background: #f2f4f5; color: #a3abb0; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.hu_pd_bar_action { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 0; border: 0; background: transparent; color: #6b757b; font: inherit; font-size: 9px; cursor: pointer; }
+.hu_pd_bar_action svg { width: 20px; height: 20px; }
+.hu_pd_bar_action_active { color: #e45f62; }
+
+/*
+ * iconfont 字体图标样式
+ * 学号：24002120502  姓名：胡文豪
+ * 图标来源：https://www.iconfont.cn/（图标 id 见 font/README.md）
+ */
+@font-face {
+  font-family: "huiconfont";
+  src: url("../font/iconfont.woff2") format("woff2"),
+       url("../font/iconfont.woff") format("woff"),
+       url("../font/iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.hu_iconfont {
+  font-family: "huiconfont" !important;
+  font-size: 26px;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.hu_zixun:before { content: "\e600"; }
+.hu_haoyou:before { content: "\e601"; }
+.hu_shequ:before { content: "\e602"; }
+.hu_zhanji:before { content: "\e603"; }
+.hu_wode:before { content: "\e604"; }
+

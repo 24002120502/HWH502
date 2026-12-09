@@ -11,6 +11,7 @@
     register: 'hu_register_page.html',
     news: 'hu_news_page.html',
     search: 'hu_search_page.html',
+    community: 'hu_post_card.html',
     settings: 'hu_settings_page.html'
   };
   let hu_mobile_shell = false;

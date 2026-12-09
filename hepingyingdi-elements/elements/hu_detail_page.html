@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-04 | 大模型：Copilot SDK（具体型号未向会话提供） -->
+  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>和平营地 - 资讯详情</title>
-  <link rel="stylesheet" href="../css/hu_global.css">
-  <link rel="stylesheet" href="../css/hu_app_entry.css">
+  <link rel="stylesheet" href="../css/huwenhao.css?v=20261209b">
 </head>
 <body>
   <main class="hu_detail_screen">
     <header class="hu_detail_header">
-      <button class="hu_detail_back" type="button" aria-label="返回资讯页">‹</button>
+      <button class="hu_detail_back" type="button" aria-label="返回资讯页" data-hu-back="news">‹</button>
       <h1>资讯详情</h1>
       <button class="hu_detail_more" type="button" aria-label="更多">···</button>
     </header>
@@ -22,28 +21,87 @@
       <div class="hu_detail_meta"></div>
       <div class="hu_detail_content"></div>
     </article>
+
+    <!-- 视频类资讯：全屏竖屏播放器 -->
+    <section class="hu_video_stage" aria-label="视频详情" hidden>
+      <video class="hu_video_player" playsinline muted loop preload="auto"></video>
+
+      <div class="hu_video_top">
+        <button class="hu_video_back" type="button" aria-label="返回" data-hu-back="news">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="hu_video_mute" type="button" aria-label="开启声音" aria-pressed="true">
+          <svg class="hu_video_mute_on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="hu_video_mute_off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z"/><line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/></svg>
+        </button>
+      </div>
+
+      <div class="hu_video_center" aria-hidden="true">▶</div>
+
+      <aside class="hu_video_rail" aria-label="互动操作">
+        <div class="hu_video_user">
+          <span class="hu_video_avatar">营</span>
+          <button class="hu_video_follow" type="button" aria-label="关注作者" aria-pressed="false">+</button>
+        </div>
+        <button class="hu_video_act" type="button" data-video-like aria-label="点赞" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span class="hu_video_count">64</span>
+        </button>
+        <button class="hu_video_act" type="button" data-video-comment aria-label="评论">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <span class="hu_video_count">13</span>
+        </button>
+        <button class="hu_video_act" type="button" data-video-share aria-label="分享">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          <span class="hu_video_count">544</span>
+        </button>
+        <button class="hu_video_act" type="button" data-video-favorite aria-label="收藏" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.8 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3z"/></svg>
+          <span class="hu_video_count">126</span>
+        </button>
+        <button class="hu_video_act" type="button" data-video-repost aria-label="转发">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+          <span class="hu_video_count">91</span>
+        </button>
+      </aside>
+
+      <div class="hu_video_bottom">
+        <p class="hu_video_author"><span class="hu_video_at">@</span><strong class="hu_video_author_name"></strong><span class="hu_video_verified" aria-label="官方认证">✓</span></p>
+        <div class="hu_video_tags"></div>
+        <h1 class="hu_video_title"></h1>
+      </div>
+
+      <button class="hu_video_comment" type="button">通过礼仪考试再来发表吧~</button>
+    </section>
   </main>
+  <footer class="hu_footer">和平营地 · 胡文豪 24002120502 · 网页元素设计演示</footer>
   <script src="../js/hu_app_interactions.js"></script>
+  <script src="../js/hu_api_config.js"></script>
   <script src="../js/hu_news_data.js"></script>
+  <script src="../js/hu_app_pages.js"></script>
   <script>
     (function () {
       'use strict';
       const hu_params = new URLSearchParams(window.location.search);
       const hu_id = hu_params.get('id');
+      const hu_header = document.querySelector('.hu_detail_header');
       const hu_cover = document.querySelector('.hu_detail_cover');
       const hu_cover_title = hu_cover.querySelector('h2');
+      const hu_body = document.querySelector('.hu_detail_body');
       const hu_meta = document.querySelector('.hu_detail_meta');
       const hu_content = document.querySelector('.hu_detail_content');
-      const hu_back = document.querySelector('.hu_detail_back');
       const hu_more = document.querySelector('.hu_detail_more');
 
-      hu_back.addEventListener('click', () => {
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.href = 'hu_news_page.html';
-        }
-      });
+      const hu_video_stage = document.querySelector('.hu_video_stage');
+      const hu_video = document.querySelector('.hu_video_player');
+      const hu_video_mute = document.querySelector('.hu_video_mute');
+      const hu_video_center = document.querySelector('.hu_video_center');
+      const hu_video_title = document.querySelector('.hu_video_title');
+      const hu_video_author = document.querySelector('.hu_video_author_name');
+      const hu_video_avatar = document.querySelector('.hu_video_avatar');
+      const hu_video_tags = document.querySelector('.hu_video_tags');
+      const hu_video_follow = document.querySelector('.hu_video_follow');
+      const hu_topic_labels = { super: '超体对抗', metro: '地铁逃生', ice: '冰雪阿勒泰', tomb: '古墓迷途' };
 
       hu_more.addEventListener('click', () => {
         const hu_action = window.prompt('更多操作：输入 1 收藏，输入 2 举报', '1');
@@ -51,54 +109,179 @@
         if (hu_action === '2') window.hu_app_notify('已收到反馈（演示）');
       });
 
+      function hu_render_article(hu_item) {
+        hu_cover_title.textContent = hu_item.title;
+        const hu_category = document.createElement('span');
+        hu_category.className = 'hu_detail_tag';
+        hu_category.textContent = hu_item.category;
+        const hu_author = document.createElement('span');
+        hu_author.textContent = hu_item.author;
+        const hu_date = document.createElement('span');
+        hu_date.textContent = hu_item.publishedAt;
+        hu_meta.replaceChildren(hu_category, hu_author, hu_date);
+        hu_content.innerHTML = '';
+        const hu_summary = document.createElement('h3');
+        hu_summary.textContent = hu_item.summary;
+        hu_content.appendChild(hu_summary);
+        hu_item.content.forEach(text => {
+          const hu_paragraph = document.createElement('p');
+          hu_paragraph.textContent = text;
+          hu_content.appendChild(hu_paragraph);
+        });
+        const hu_action = document.createElement('div');
+        hu_action.className = 'hu_detail_action';
+        hu_action.innerHTML = '<button type="button" data-detail-action="like">点赞</button><button type="button" data-detail-action="comment">评论</button><button type="button" data-detail-action="share">分享</button>';
+        hu_content.appendChild(hu_action);
+        hu_action.addEventListener('click', event => {
+          const hu_button = event.target.closest('[data-detail-action]');
+          if (!hu_button) return;
+          if (hu_button.dataset.detailAction === 'like') {
+            const hu_liked = hu_button.classList.toggle('hu_detail_liked');
+            hu_button.textContent = hu_liked ? '已点赞' : '点赞';
+          } else if (hu_button.dataset.detailAction === 'comment') {
+            const hu_comment = window.prompt('写下你的评论（仅本次页面演示）');
+            if (hu_comment && hu_comment.trim()) {
+              const hu_comment_item = document.createElement('p');
+              hu_comment_item.textContent = '我：' + hu_comment.trim();
+              hu_content.insertBefore(hu_comment_item, hu_action);
+              window.hu_app_notify('评论已添加到当前页面');
+            }
+          } else {
+            window.hu_app_copy(window.location.href, '资讯链接已复制');
+          }
+        });
+      }
+
+      function hu_show_article() {
+        document.body.classList.remove('hu_video_detail');
+        hu_header.hidden = false;
+        hu_cover.hidden = false;
+        hu_body.hidden = false;
+        hu_video_stage.hidden = true;
+      }
+
+      function hu_show_video(hu_item) {
+        document.body.classList.add('hu_video_detail');
+        hu_header.hidden = true;
+        hu_cover.hidden = true;
+        hu_body.hidden = true;
+        hu_video_stage.hidden = false;
+
+        hu_video_title.textContent = hu_item.title;
+        hu_video_author.textContent = hu_item.author || '和平营地';
+        hu_video_avatar.textContent = (hu_item.author || '营').slice(0, 1);
+        const hu_tags = [hu_item.category].concat(
+          (hu_item.topics || []).map(hu_topic => hu_topic_labels[hu_topic]).filter(Boolean)
+        );
+        hu_video_tags.replaceChildren();
+        hu_tags.forEach(hu_label => {
+          const hu_tag = document.createElement('span');
+          hu_tag.textContent = hu_label;
+          hu_video_tags.appendChild(hu_tag);
+        });
+      }
+
+      function hu_resolve_video_url() {
+        if (!window.hu_api_config || !window.hu_api_config.base_url) {
+          return Promise.reject(new Error('接口配置缺失'));
+        }
+        return window.fetch(window.hu_api_config.base_url + '/api/videos?scope=public&page=1&pageSize=1')
+          .then(response => {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          })
+          .then(payload => {
+            const hu_first = payload && payload.code === 0 && payload.data && Array.isArray(payload.data.list)
+              ? payload.data.list[0]
+              : null;
+            if (!hu_first || !hu_first.url) throw new Error('暂无可用视频');
+            return hu_first.url;
+          });
+      }
+
+      hu_video.addEventListener('click', () => {
+        if (hu_video.paused) {
+          const hu_play = hu_video.play();
+          if (hu_play && typeof hu_play.catch === 'function') hu_play.catch(() => {});
+        } else {
+          hu_video.pause();
+        }
+      });
+      hu_video.addEventListener('play', () => {
+        hu_video_center.hidden = true;
+      });
+      hu_video.addEventListener('pause', () => {
+        hu_video_center.hidden = false;
+      });
+
+      hu_video_mute.addEventListener('click', () => {
+        hu_video.muted = !hu_video.muted;
+        hu_video_mute.setAttribute('aria-pressed', String(hu_video.muted));
+        hu_video_mute.setAttribute('aria-label', hu_video.muted ? '开启声音' : '关闭声音');
+      });
+
+      hu_video_follow.addEventListener('click', () => {
+        const hu_active = hu_video_follow.classList.toggle('hu_video_follow_active');
+        hu_video_follow.textContent = hu_active ? '✓' : '+';
+        hu_video_follow.setAttribute('aria-pressed', String(hu_active));
+      });
+
+      const hu_like = document.querySelector('[data-video-like]');
+      hu_like.addEventListener('click', () => {
+        const hu_active = hu_like.classList.toggle('hu_video_act_active');
+        hu_like.setAttribute('aria-pressed', String(hu_active));
+        hu_like.querySelector('.hu_video_count').textContent = String(hu_active ? 65 : 64);
+      });
+
+      const hu_favorite = document.querySelector('[data-video-favorite]');
+      hu_favorite.addEventListener('click', () => {
+        const hu_active = hu_favorite.classList.toggle('hu_video_act_active');
+        hu_favorite.setAttribute('aria-pressed', String(hu_active));
+        hu_favorite.querySelector('.hu_video_count').textContent = String(hu_active ? 127 : 126);
+      });
+
+      document.querySelector('[data-video-comment]').addEventListener('click', () => {
+        window.hu_app_notify('评论功能为页面演示');
+      });
+      document.querySelector('[data-video-share]').addEventListener('click', () => {
+        window.hu_app_copy(window.location.href, '视频链接已复制');
+      });
+      document.querySelector('[data-video-repost]').addEventListener('click', () => {
+        window.hu_app_notify('转发功能为页面演示');
+      });
+      document.querySelector('.hu_video_comment').addEventListener('click', () => {
+        window.hu_app_notify('评论功能为页面演示');
+      });
+
       window.hu_news_data.load()
         .then(hu_items => {
           if (!hu_id) throw new Error('缺少资讯 ID 参数');
           const hu_item = hu_items.find(item => item.id === hu_id);
           if (!hu_item) throw new Error('未找到指定资讯');
-          hu_cover_title.textContent = hu_item.title;
-          const hu_category = document.createElement('span');
-          hu_category.className = 'hu_detail_tag';
-          hu_category.textContent = hu_item.category;
-          const hu_author = document.createElement('span');
-          hu_author.textContent = hu_item.author;
-          const hu_date = document.createElement('span');
-          hu_date.textContent = hu_item.publishedAt;
-          hu_meta.replaceChildren(hu_category, hu_author, hu_date);
-          hu_content.innerHTML = '';
-          const hu_summary = document.createElement('h3');
-          hu_summary.textContent = hu_item.summary;
-          hu_content.appendChild(hu_summary);
-          hu_item.content.forEach(text => {
-            const hu_paragraph = document.createElement('p');
-            hu_paragraph.textContent = text;
-            hu_content.appendChild(hu_paragraph);
-          });
-          const hu_action = document.createElement('div');
-          hu_action.className = 'hu_detail_action';
-          hu_action.innerHTML = '<button type="button" data-detail-action="like">点赞</button><button type="button" data-detail-action="comment">评论</button><button type="button" data-detail-action="share">分享</button>';
-          hu_content.appendChild(hu_action);
-          hu_action.addEventListener('click', event => {
-            const hu_button = event.target.closest('[data-detail-action]');
-            if (!hu_button) return;
-            if (hu_button.dataset.detailAction === 'like') {
-              const hu_liked = hu_button.classList.toggle('hu_detail_liked');
-              hu_button.textContent = hu_liked ? '已点赞' : '点赞';
-            } else if (hu_button.dataset.detailAction === 'comment') {
-              const hu_comment = window.prompt('写下你的评论（仅本次页面演示）');
-              if (hu_comment && hu_comment.trim()) {
-                const hu_comment_item = document.createElement('p');
-                hu_comment_item.textContent = '我：' + hu_comment.trim();
-                hu_content.insertBefore(hu_comment_item, hu_action);
-                window.hu_app_notify('评论已添加到当前页面');
-              }
-            } else {
-              window.hu_app_copy(window.location.href, '资讯链接已复制');
-            }
-          });
+
+          const hu_is_video = (hu_item.feeds || []).includes('video');
+          if (!hu_is_video) {
+            hu_render_article(hu_item);
+            return null;
+          }
+
+          hu_show_video(hu_item);
+          return hu_resolve_video_url()
+            .then(hu_url => {
+              hu_video.src = hu_url;
+              const hu_play = hu_video.play();
+              if (hu_play && typeof hu_play.catch === 'function') hu_play.catch(() => {});
+            })
+            .catch(hu_error => {
+              console.warn('视频加载失败，回退图文详情。', hu_error);
+              hu_show_article();
+              hu_render_article(hu_item);
+              window.hu_app_notify('视频服务未连接，已显示图文内容');
+            });
         })
         .catch(error => {
           console.error('资讯详情加载失败。', error);
+          hu_show_article();
           hu_cover_title.textContent = '资讯加载失败';
           hu_content.textContent = error.message;
         });

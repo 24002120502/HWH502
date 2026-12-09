@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>24002120502 胡文豪 - 和平营地网页元素设计汇总</title>
+  <link rel="stylesheet" href="css/huwenhao.css?v=20261209b">
   <!--
     学号：24002120502
     姓名：胡文豪
@@ -176,6 +177,7 @@
       <iframe class="hu_item_frame" src="elements/hu_ai_assistant.html"></iframe>
     </div>
   </div>
+  <footer class="hu_footer hu_footer_dark">和平营地 · 胡文豪 24002120502 · 网页元素设计汇总</footer>
   <script>
     (() => {
       const hu_pages = {
@@ -192,7 +194,7 @@
         ai: 'hu_ai_assistant.html'
       };
       const hu_items = Array.from(document.querySelectorAll('.hu_item'));
-      let hu_active_page_key = 'news';
+      let hu_active_page_key = 'splash';
       let hu_search_return_key = null;
       const hu_select_page = key => {
         const hu_filename = hu_pages[key];
@@ -214,7 +216,7 @@
         });
       };
 
-      hu_select_page('news');
+      hu_select_page('splash');
       hu_items.forEach(item => item.querySelector('.hu_item_frame').addEventListener('load', hu_send_shell_mode));
       window.addEventListener('resize', hu_send_shell_mode);
       hu_send_shell_mode();

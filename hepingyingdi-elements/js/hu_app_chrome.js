@@ -22,7 +22,7 @@
     { key: 'record', label: '战绩', icon: 'hu_zhanji', href: 'hu_bottom_nav.html' },
     { key: 'me', label: '我', icon: 'hu_wode', href: 'hu_profile_grid.html' }
   ];
-  const hu_nav = document.createElement('nav');
+  const hu_nav = document.createElement('footer');
   hu_nav.className = 'hu_app_nav';
   hu_nav.setAttribute('aria-label', '主导航');
   const hu_active = hu_view;
@@ -94,5 +94,6 @@
     hu_nav.appendChild(hu_link);
   });
 
+  hu_phone.classList.add('hu_phone_has_nav');
   hu_phone.appendChild(hu_nav);
 })();

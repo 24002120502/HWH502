@@ -18,9 +18,7 @@
     班级：电商 24005
     项目选题：和平营地
   -->
-  <link rel="stylesheet" href="../css/hu_global.css">
-  <link rel="stylesheet" href="../css/hu_app_chrome.css">
-  <link rel="stylesheet" href="../font/iconfont.css">
+  <link rel="stylesheet" href="../css/huwenhao.css?v=20261209b">
   <style>
     /* ===== 元素二：社区帖子卡 专属样式 ===== */
     .hu_post_page {
@@ -225,6 +223,28 @@
       margin-left: 2px;
     }
 
+    .hu_post_media_cover,
+    .hu_post_play {
+      transition: opacity 0.25s ease;
+    }
+
+    .hu_post_media_playing .hu_post_media_cover,
+    .hu_post_media_playing .hu_post_play {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hu_post_video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .hu_post_video_portrait { object-fit: contain; }
+
     .hu_post_footer {
       display: flex;
       align-items: center;
@@ -406,15 +426,15 @@
       </nav>
       <article class="hu_post_card hu_community_post" data-post-id="103">
         <div class="hu_post_header">
-          <div class="hu_post_avatar">娟</div>
+          <div class="hu_post_avatar">之</div>
           <div class="hu_post_meta">
-            <div class="hu_community_author">娟娟　☹ · 离线</div>
-            <div class="hu_community_subtitle">媚媚　超级王牌</div>
+            <div class="hu_community_author">之遥 · 离线</div>
+            <div class="hu_community_subtitle">之茷　超级王牌2星</div>
           </div>
           <button class="hu_post_follow" data-follow>关注</button>
         </div>
-        <h2 class="hu_community_hashtag">#和平钓鱼佬绝不空军#</h2>
-        <p class="hu_post_content" data-content>🌿绿洲湖畔垂钓，喜提漂亮锦鲤🎣<br>粼粼水波伴着绚烂烟花，氛围感拉满✨<br>一袭粉裙赴水边，接住这份好运与欢喜<br>💫钓鱼佬出击，今日稳稳不空军🐟<span class="hu_post_more" data-more>全文</span></p>
+        <h2 class="hu_community_hashtag">#地铁BOSS速刷，谁是战蛛克星#</h2>
+        <p class="hu_post_content" data-content>战蛛克星必须是PKM，大弹量续航能打，不用频繁换弹。<br>持续火力走位输出，速刷强袭战蛛。<span class="hu_post_more" data-more>全文</span></p>
         <div class="hu_community_gallery"><div class="hu_community_photo"></div><div class="hu_community_photo"></div><div class="hu_community_photo"></div></div>
         <div class="hu_post_footer">
           <span class="hu_post_date">刚刚</span>
@@ -491,7 +511,7 @@
         </p>
 
         <div class="hu_post_media">
-          <div style="width:100%;height:100%;background:linear-gradient(160deg,#f36c18 0 19%,#24211f 19% 73%,#e96817 73% 100%);display:flex;align-items:center;justify-content:center;color:#f6d4a0;font-size:13px;">赛事海报占位</div>
+          <div class="hu_post_media_cover" style="width:100%;height:100%;background:linear-gradient(160deg,#f36c18 0 19%,#24211f 19% 73%,#e96817 73% 100%);display:flex;align-items:center;justify-content:center;color:#f6d4a0;font-size:13px;">赛事海报占位</div>
           <div class="hu_post_play">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </div>
@@ -521,6 +541,7 @@
     </section>
   </div>
 
+  <script src="../js/hu_api_config.js"></script>
   <script>
     /*
       学号：24002120502
@@ -613,11 +634,76 @@
         });
       });
 
+      let hu_post_video_url = '';
+      if (window.hu_api_config && window.hu_api_config.base_url) {
+        window.fetch(window.hu_api_config.base_url + '/api/videos?scope=public&page=1&pageSize=1')
+          .then(response => {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+          })
+          .then(payload => {
+            const hu_first = payload && payload.code === 0 && payload.data && Array.isArray(payload.data.list)
+              ? payload.data.list[0]
+              : null;
+            if (hu_first && hu_first.url) hu_post_video_url = hu_first.url;
+          })
+          .catch(error => {
+            console.warn('视频列表加载失败，帖子卡继续使用海报占位。', error);
+          });
+      }
+
+      document.querySelectorAll('.hu_post_card[data-post-id]').forEach(card => {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', event => {
+          if (event.target.closest('button, a, [data-follow], [data-more], [data-like], [data-share], [data-comment], [data-more-action], .hu_post_play, video')) return;
+          window.location.href = 'hu_post_detail.html?id=' + encodeURIComponent(card.dataset.postId);
+        });
+      });
+
       document.querySelectorAll('.hu_post_play').forEach(player => {
         player.tabIndex = 0;
         player.setAttribute('role', 'button');
         player.setAttribute('aria-label', '播放视频');
-        player.addEventListener('click', () => window.hu_app_notify('该视频为海报占位，暂未提供实际播放内容'));
+        const hu_media = player.closest('.hu_post_media');
+
+        const hu_open_video = () => {
+          if (!hu_post_video_url) {
+            window.hu_app_notify('视频服务未连接，当前为海报占位');
+            return;
+          }
+          if (!hu_media || hu_media.querySelector('video')) return;
+
+          const hu_video = document.createElement('video');
+          hu_video.className = 'hu_post_video';
+          hu_video.src = hu_post_video_url;
+          hu_video.controls = true;
+          hu_video.playsInline = true;
+          hu_video.setAttribute('playsinline', '');
+          hu_video.preload = 'auto';
+          hu_video.addEventListener('loadedmetadata', () => {
+            if (hu_video.videoHeight > hu_video.videoWidth) {
+              hu_video.classList.add('hu_post_video_portrait');
+            }
+          }, { once: true });
+          hu_video.addEventListener('error', () => {
+            hu_media.classList.remove('hu_post_media_playing');
+            hu_video.remove();
+            window.hu_app_notify('视频加载失败，请确认后端服务已启动');
+          }, { once: true });
+
+          hu_media.appendChild(hu_video);
+          hu_media.classList.add('hu_post_media_playing');
+          const hu_play = hu_video.play();
+          if (hu_play && typeof hu_play.catch === 'function') hu_play.catch(() => {});
+        };
+
+        player.addEventListener('click', hu_open_video);
+        player.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            hu_open_video();
+          }
+        });
       });
 
       const hu_compose = document.querySelector('.hu_square_compose');
@@ -774,7 +860,7 @@
     })();
   </script>
   <script src="../js/hu_app_interactions.js"></script>
-  <script src="../js/hu_app_chrome.js"></script>
+  <script src="../js/hu_app_chrome.js?v=20261209b"></script>
   <script src="../js/hu_app_pages.js"></script>
 </body>
 </html>

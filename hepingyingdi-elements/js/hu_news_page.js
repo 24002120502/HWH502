@@ -14,21 +14,294 @@
   hu_empty.textContent = '暂无相关资讯';
   hu_empty.hidden = true;
   hu_grid.after(hu_empty);
+  const hu_banner = hu_page.querySelector('.hu_news_banner');
+  let hu_banner_slides = Array.from(hu_banner.querySelectorAll('[data-banner-slide]'));
+  let hu_banner_pips = Array.from(hu_banner.querySelectorAll('[data-banner-index]'));
+  const hu_banner_toggle = hu_banner.querySelector('.hu_news_banner_toggle');
+  const hu_motion_query = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let hu_active_banner_index = 0;
+  let hu_banner_timer = 0;
+  let hu_banner_pointer_x = null;
+  let hu_banner_focus_paused = false;
+  let hu_banner_paused = false;
   let hu_cards = [];
   let hu_visible_cards = [];
-  const hu_banner_copy = hu_page.querySelector('.hu_news_banner_copy');
-  const hu_banner_slides = [
-    ['秀创意穿搭', '萌趣套装免费赢！', '活动时间：11月17日-12月31日'],
-    ['赛季福利上线', '登录领取专属奖励', '营地活动 · 本地演示'],
-    ['战术课堂开课', '和队友一起提升实力', '攻略专区 · 本地演示'],
-    ['赛事精彩回顾', '关注最新赛事资讯', '赛事中心 · 本地演示']
-  ];
   let hu_active_feed = 'recommend';
   let hu_active_topic = 'all';
   let hu_rendered_count = 0;
   const hu_page_size = 6;
   let hu_loading = false;
   let hu_observer;
+
+  function hu_show_banner_slide(index) {
+    hu_active_banner_index = (index + hu_banner_slides.length) % hu_banner_slides.length;
+    hu_banner_slides.forEach((slide, slide_index) => {
+      const hu_is_active = slide_index === hu_active_banner_index;
+      slide.classList.toggle('hu_news_banner_slide_active', hu_is_active);
+      slide.setAttribute('aria-hidden', String(!hu_is_active));
+      const hu_title = slide.querySelector('strong');
+      slide.setAttribute(
+        'aria-label',
+        '活动 ' + (slide_index + 1) + ' / ' + hu_banner_slides.length + '：' + (hu_title ? hu_title.textContent : '')
+      );
+      slide.toggleAttribute('inert', !hu_is_active);
+      const hu_action = slide.querySelector('[data-banner-action]');
+      if (hu_action) hu_action.tabIndex = hu_is_active ? 0 : -1;
+      const hu_video = slide.querySelector('video');
+      if (hu_video) {
+        if (hu_is_active && !hu_motion_query.matches && !document.hidden) {
+          const hu_play = hu_video.play();
+          if (hu_play && typeof hu_play.catch === 'function') hu_play.catch(() => {});
+        } else {
+          hu_video.pause();
+        }
+      }
+    });
+    hu_banner_pips.forEach((pip, pip_index) => {
+      pip.setAttribute('aria-current', String(pip_index === hu_active_banner_index));
+    });
+  }
+
+  function hu_stop_banner_autoplay() {
+    window.clearInterval(hu_banner_timer);
+    hu_banner_timer = 0;
+  }
+
+  function hu_start_banner_autoplay() {
+    if (
+      hu_banner_timer ||
+      hu_banner_paused ||
+      hu_motion_query.matches ||
+      document.hidden ||
+      hu_banner.matches(':hover') ||
+      hu_banner_focus_paused ||
+      hu_banner_pointer_x !== null
+    ) return;
+    hu_banner_timer = window.setInterval(() => {
+      hu_show_banner_slide(hu_active_banner_index + 1);
+    }, 5000);
+  }
+
+  function hu_update_banner_toggle() {
+    const hu_motion_disabled = hu_motion_query.matches;
+    const hu_is_paused = hu_banner_paused || hu_banner_focus_paused || hu_motion_disabled;
+    hu_banner_toggle.disabled = hu_motion_disabled;
+    hu_banner_toggle.textContent = hu_is_paused ? '▶' : 'Ⅱ';
+    hu_banner_toggle.setAttribute('aria-pressed', String(hu_is_paused));
+    hu_banner_toggle.setAttribute(
+      'aria-label',
+      hu_motion_disabled && !hu_banner_paused
+        ? '自动轮播已因减少动态效果关闭'
+        : hu_is_paused ? '启动自动轮播' : '暂停自动轮播'
+    );
+    hu_banner_toggle.title = hu_banner_toggle.getAttribute('aria-label');
+  }
+
+  // 用接口返回的轮播数据重建幻灯片与小圆点；失败时保留 HTML 中的本地演示轮播
+  function hu_render_banner(hu_items) {
+    if (!Array.isArray(hu_items) || !hu_items.length) return false;
+
+    hu_stop_banner_autoplay();
+    const hu_slide_fragment = document.createDocumentFragment();
+
+    hu_items.forEach((hu_item, hu_index) => {
+      const hu_slide = document.createElement('article');
+      hu_slide.className = 'hu_news_banner_slide' + (hu_index === 0 ? ' hu_news_banner_slide_active' : '');
+      hu_slide.dataset.bannerSlide = String(hu_index);
+      hu_slide.setAttribute('role', 'group');
+      hu_slide.setAttribute('aria-roledescription', '幻灯片');
+      hu_slide.setAttribute('aria-hidden', String(hu_index !== 0));
+      if (hu_index !== 0) hu_slide.setAttribute('inert', '');
+
+      if (hu_item.media_type === 'video' && hu_item.videoUrl) {
+        hu_slide.classList.add('hu_news_banner_slide_media');
+        const hu_video = document.createElement('video');
+        hu_video.className = 'hu_news_banner_media';
+        hu_video.src = hu_item.videoUrl;
+        hu_video.muted = true;
+        hu_video.loop = true;
+        hu_video.playsInline = true;
+        hu_video.setAttribute('playsinline', '');
+        hu_video.setAttribute('aria-hidden', 'true');
+        hu_video.preload = 'metadata';
+        hu_video.addEventListener('loadedmetadata', () => {
+          if (hu_video.videoHeight > hu_video.videoWidth) {
+            hu_slide.classList.add('hu_news_banner_slide_portrait');
+          }
+        }, { once: true });
+        hu_slide.appendChild(hu_video);
+      } else if (hu_item.imageUrl) {
+        hu_slide.classList.add('hu_news_banner_slide_media');
+        const hu_image = document.createElement('img');
+        hu_image.className = 'hu_news_banner_media';
+        hu_image.src = hu_item.imageUrl;
+        hu_image.alt = '';
+        hu_image.loading = hu_index === 0 ? 'eager' : 'lazy';
+        hu_slide.appendChild(hu_image);
+      } else {
+        const hu_figures = document.createElement('div');
+        hu_figures.className = 'hu_news_banner_figures';
+        hu_figures.setAttribute('aria-hidden', 'true');
+        hu_figures.innerHTML = '<i></i><i></i><i></i><i></i>';
+        hu_slide.appendChild(hu_figures);
+      }
+
+      const hu_copy = document.createElement('div');
+      hu_copy.className = 'hu_news_banner_copy';
+      const hu_strong = document.createElement('strong');
+      hu_strong.textContent = hu_item.title || '';
+      const hu_bold = document.createElement('b');
+      hu_bold.textContent = hu_item.subtitle || '';
+      const hu_small = document.createElement('small');
+      hu_small.textContent = hu_item.time_text || '';
+      const hu_button = document.createElement('button');
+      hu_button.className = 'hu_news_banner_button';
+      hu_button.type = 'button';
+      hu_button.dataset.bannerAction = '';
+      hu_button.textContent = hu_item.action_text || '了解详情';
+      if (hu_index !== 0) hu_button.tabIndex = -1;
+      hu_copy.append(hu_strong, hu_bold, hu_small, hu_button);
+      hu_slide.appendChild(hu_copy);
+      hu_slide_fragment.appendChild(hu_slide);
+    });
+
+    hu_banner.querySelectorAll('[data-banner-slide]').forEach(slide => slide.remove());
+    const hu_pips = hu_banner.querySelector('.hu_news_banner_pips');
+    hu_pips.querySelectorAll('[data-banner-index]').forEach(pip => pip.remove());
+    hu_banner.insertBefore(hu_slide_fragment, hu_pips);
+
+    hu_banner_slides = Array.from(hu_banner.querySelectorAll('[data-banner-slide]'));
+    hu_banner_pips = [];
+
+    const hu_pip_fragment = document.createDocumentFragment();
+    hu_banner_slides.forEach((slide, hu_index) => {
+      const hu_pip = document.createElement('button');
+      hu_pip.type = 'button';
+      hu_pip.dataset.bannerIndex = String(hu_index);
+      hu_pip.setAttribute('aria-label', '显示活动 ' + (hu_index + 1));
+      hu_pip.setAttribute('aria-current', String(hu_index === 0));
+      hu_pip.addEventListener('click', () => {
+        hu_show_banner_slide(hu_index);
+        hu_stop_banner_autoplay();
+        hu_start_banner_autoplay();
+      });
+      hu_banner_pips.push(hu_pip);
+      hu_pip_fragment.appendChild(hu_pip);
+    });
+    hu_pips.insertBefore(hu_pip_fragment, hu_banner_toggle);
+
+    hu_active_banner_index = 0;
+    hu_show_banner_slide(0);
+    hu_update_banner_toggle();
+    if (!hu_banner_paused && !hu_banner_focus_paused) hu_start_banner_autoplay();
+    return true;
+  }
+
+  function hu_load_banner() {
+    if (!window.hu_api_config || !window.hu_api_config.base_url) return;
+    window.fetch(window.hu_api_config.base_url + '/api/carousel?position=news_home&limit=5')
+      .then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.json();
+      })
+      .then(payload => {
+        if (!payload || payload.code !== 0 || !Array.isArray(payload.data)) throw new Error('轮播数据格式不正确');
+        if (!hu_render_banner(payload.data)) throw new Error('轮播数据为空');
+      })
+      .catch(error => {
+        console.warn('轮播接口加载失败，继续使用本地演示轮播。', error);
+      });
+  }
+
+  hu_show_banner_slide(0);
+  hu_update_banner_toggle();
+  hu_banner_pips.forEach((pip, index) => {
+    pip.addEventListener('click', () => {
+      hu_show_banner_slide(index);
+      hu_stop_banner_autoplay();
+      hu_start_banner_autoplay();
+    });
+  });
+  hu_banner_toggle.addEventListener('click', () => {
+    const hu_is_paused = hu_banner_paused || hu_banner_focus_paused || hu_motion_query.matches;
+    if (hu_motion_query.matches) return;
+    hu_banner_paused = !hu_is_paused;
+    if (!hu_banner_paused) hu_banner_focus_paused = false;
+    hu_update_banner_toggle();
+    if (hu_banner_paused) hu_stop_banner_autoplay();
+    else hu_start_banner_autoplay();
+  });
+  hu_banner.addEventListener('click', event => {
+    const hu_action = event.target.closest('[data-banner-action]');
+    if (!hu_action) return;
+    const hu_active_slide = hu_banner_slides[hu_active_banner_index];
+    const hu_title = hu_active_slide ? hu_active_slide.querySelector('strong') : null;
+    window.hu_app_notify((hu_title ? hu_title.textContent : '活动') + '：活动详情为本地页面演示，尚未接入活动服务');
+  });
+  hu_banner.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      hu_show_banner_slide(hu_active_banner_index + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  hu_banner.addEventListener('pointerenter', hu_stop_banner_autoplay);
+  hu_banner.addEventListener('pointerleave', () => {
+    if (hu_banner_pointer_x === null) hu_start_banner_autoplay();
+  });
+  hu_banner.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.target.closest('.hu_news_banner_pips, [data-banner-action]')) return;
+    hu_banner_pointer_x = event.clientX;
+    hu_stop_banner_autoplay();
+  });
+  hu_banner.addEventListener('pointerup', event => {
+    if (hu_banner_pointer_x === null) return;
+    const hu_distance = event.clientX - hu_banner_pointer_x;
+    hu_banner_pointer_x = null;
+    if (Math.abs(hu_distance) > 36) {
+      hu_show_banner_slide(hu_active_banner_index + (hu_distance < 0 ? 1 : -1));
+    }
+    hu_start_banner_autoplay();
+  });
+  hu_banner.addEventListener('pointercancel', () => {
+    hu_banner_pointer_x = null;
+    hu_start_banner_autoplay();
+  });
+  hu_banner.addEventListener('focusin', () => {
+    hu_banner_focus_paused = true;
+    hu_stop_banner_autoplay();
+    hu_update_banner_toggle();
+  });
+  hu_banner.addEventListener('focusout', event => {
+    if (!hu_banner.contains(event.relatedTarget)) {
+      hu_banner_focus_paused = false;
+      hu_update_banner_toggle();
+      hu_start_banner_autoplay();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      hu_stop_banner_autoplay();
+      const hu_video = hu_banner_slides[hu_active_banner_index]
+        ? hu_banner_slides[hu_active_banner_index].querySelector('video')
+        : null;
+      if (hu_video) hu_video.pause();
+    } else {
+      hu_start_banner_autoplay();
+      hu_show_banner_slide(hu_active_banner_index);
+    }
+  });
+  const hu_handle_motion_change = () => {
+    hu_update_banner_toggle();
+    if (hu_motion_query.matches) hu_stop_banner_autoplay();
+    else hu_start_banner_autoplay();
+  };
+  if (typeof hu_motion_query.addEventListener === 'function') {
+    hu_motion_query.addEventListener('change', hu_handle_motion_change);
+  } else {
+    hu_motion_query.addListener(hu_handle_motion_change);
+  }
+  hu_start_banner_autoplay();
+  hu_load_banner();
 
   hu_ai_entry.addEventListener('click', event => {
     if (window.parent === window) return;
@@ -157,19 +430,6 @@
       window.hu_app_notify(hu_tool_name + '暂未接入服务，当前为界面演示');
     };
     tool.addEventListener('click', hu_feedback);
-  });
-
-  hu_page.querySelectorAll('.hu_news_banner_pips button').forEach((hu_pip, hu_index) => {
-    hu_pip.addEventListener('click', () => {
-      const hu_slide = hu_banner_slides[hu_index];
-      hu_banner_copy.querySelector('strong').textContent = hu_slide[0];
-      hu_banner_copy.querySelector('b').textContent = hu_slide[1];
-      hu_banner_copy.querySelector('small').textContent = hu_slide[2];
-      hu_page.querySelectorAll('.hu_news_banner_pips button').forEach(button => button.classList.toggle('active', button === hu_pip));
-    });
-  });
-  hu_page.querySelector('.hu_news_banner_button').addEventListener('click', () => {
-    window.hu_app_notify('活动详情为本地页面演示，尚未接入活动服务');
   });
 
   function hu_load_next_page() {

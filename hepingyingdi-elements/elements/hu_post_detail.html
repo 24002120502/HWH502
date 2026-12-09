@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-09 | 大模型：DeepSeek-V4.1-Flash -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>和平营地 - 帖子详情</title>
+  <link rel="stylesheet" href="../css/huwenhao.css?v=20261209b">
+</head>
+<body>
+  <div class="hu_phone">
+    <main class="hu_post_detail">
+      <header class="hu_pd_header">
+        <button class="hu_pd_back" type="button" aria-label="返回社区">‹</button>
+        <button class="hu_pd_more" type="button" aria-label="更多操作">⋯</button>
+      </header>
+
+      <section class="hu_pd_author">
+        <div class="hu_pd_avatar">营</div>
+        <div class="hu_pd_author_meta">
+          <p class="hu_pd_name_row"><strong class="hu_pd_name">正在加载…</strong><span class="hu_pd_offline"></span></p>
+          <p class="hu_pd_level"></p>
+        </div>
+        <button class="hu_pd_follow" type="button" aria-pressed="false">关注</button>
+      </section>
+
+      <article class="hu_pd_body">
+        <p class="hu_pd_text"></p>
+        <div class="hu_pd_grid"></div>
+        <p class="hu_pd_topic" hidden><span class="hu_pd_topic_icon" aria-hidden="true">▣</span><span class="hu_pd_topic_text"></span></p>
+        <p class="hu_pd_meta"></p>
+        <div class="hu_pd_reactions"></div>
+      </article>
+
+      <section class="hu_pd_stats">
+        <div class="hu_pd_counts">
+          <span>转发 <b data-count="forward">0</b></span>
+          <span>评论 <b data-count="comment">0</b></span>
+          <span>点赞 <b data-count="like">0</b></span>
+        </div>
+        <div class="hu_pd_tabs">
+          <button class="active" type="button" data-tab="hot">热门</button>
+          <button type="button" data-tab="new">最新</button>
+        </div>
+      </section>
+
+      <footer class="hu_pd_bar">
+        <button class="hu_pd_comment_input" type="button">通过礼仪考试再来发表吧~</button>
+        <button class="hu_pd_bar_action" type="button" data-bar="forward">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+          <span>转发</span>
+        </button>
+        <button class="hu_pd_bar_action" type="button" data-bar="comment">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          <span data-count="comment">0</span>
+        </button>
+        <button class="hu_pd_bar_action" type="button" data-bar="like" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span data-count="like">0</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+  <script src="../js/hu_app_interactions.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const hu_params = new URLSearchParams(window.location.search);
+      const hu_id = hu_params.get('id');
+      const hu_avatar = document.querySelector('.hu_pd_avatar');
+      const hu_name = document.querySelector('.hu_pd_name');
+      const hu_offline = document.querySelector('.hu_pd_offline');
+      const hu_level = document.querySelector('.hu_pd_level');
+      const hu_text = document.querySelector('.hu_pd_text');
+      const hu_grid = document.querySelector('.hu_pd_grid');
+      const hu_topic = document.querySelector('.hu_pd_topic');
+      const hu_topic_text = document.querySelector('.hu_pd_topic_text');
+      const hu_meta = document.querySelector('.hu_pd_meta');
+      const hu_reactions = document.querySelector('.hu_pd_reactions');
+      const hu_follow = document.querySelector('.hu_pd_follow');
+      let hu_post = null;
+      let hu_liked = false;
+      let hu_like_count = 0;
+
+      function hu_set_count(name, value) {
+        document.querySelectorAll('[data-count="' + name + '"]').forEach(node => {
+          node.textContent = String(value);
+        });
+      }
+
+      function hu_render_text(content) {
+        hu_text.replaceChildren();
+        String(content || '').split('\n').forEach((line, index) => {
+          if (index) hu_text.appendChild(document.createElement('br'));
+          hu_text.appendChild(document.createTextNode(line));
+        });
+      }
+
+      function hu_render_grid(images) {
+        hu_grid.replaceChildren();
+        (images || []).forEach((image, index) => {
+          const tile = document.createElement('div');
+          tile.className = 'hu_pd_tile';
+          tile.dataset.tile = String(index % 9);
+          const label = document.createElement('span');
+          label.textContent = image.label || '对局画面';
+          tile.appendChild(label);
+          hu_grid.appendChild(tile);
+        });
+      }
+
+      function hu_render_post(post) {
+        hu_post = post;
+        hu_avatar.textContent = post.avatarText || (post.author || '营').slice(0, 1);
+        hu_name.textContent = post.author;
+        hu_offline.textContent = post.online ? '' : '· 离线';
+        hu_level.textContent = (post.clan ? post.clan + ' ' : '') + (post.level || '');
+        hu_render_text(post.content);
+        hu_render_grid(post.images);
+
+        hu_topic.hidden = !post.topic;
+        hu_topic_text.textContent = post.topic || '';
+        hu_meta.textContent = [post.date, post.location].filter(Boolean).join(' · ');
+
+        hu_like_count = (post.stats && post.stats.like) || 0;
+        hu_set_count('forward', (post.stats && post.stats.forward) || 0);
+        hu_set_count('comment', (post.stats && post.stats.comment) || 0);
+        hu_set_count('like', hu_like_count);
+
+        hu_reactions.replaceChildren();
+        (post.reactions || []).forEach(reaction => {
+          const button = document.createElement('button');
+          button.className = 'hu_pd_reaction';
+          button.type = 'button';
+          button.dataset.reaction = reaction.key;
+          button.dataset.base = String(reaction.count || 0);
+          button.textContent = reaction.label + ' ' + (reaction.count || 0);
+          button.addEventListener('click', () => {
+            const active = button.classList.toggle('hu_pd_reaction_active');
+            const base = parseInt(button.dataset.base, 10) || 0;
+            button.textContent = reaction.label + ' ' + (base + (active ? 1 : 0));
+          });
+          hu_reactions.appendChild(button);
+        });
+
+        document.title = post.author + ' - 和平营地帖子';
+      }
+
+      document.querySelector('.hu_pd_back').addEventListener('click', () => {
+        if (window.parent !== window) {
+          window.parent.postMessage({ type: 'hu_app_back', fallbackKey: 'community' }, '*');
+          return;
+        }
+        window.location.href = 'hu_post_card.html';
+      });
+
+      hu_follow.addEventListener('click', () => {
+        const active = hu_follow.classList.toggle('hu_pd_follow_active');
+        hu_follow.textContent = active ? '已关注' : '关注';
+        hu_follow.setAttribute('aria-pressed', String(active));
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('[data-tab]').forEach(item => item.classList.remove('active'));
+          tab.classList.add('active');
+        });
+      });
+
+      document.querySelector('[data-bar="like"]').addEventListener('click', event => {
+        hu_liked = !hu_liked;
+        event.currentTarget.classList.toggle('hu_pd_bar_action_active', hu_liked);
+        event.currentTarget.setAttribute('aria-pressed', String(hu_liked));
+        hu_set_count('like', hu_like_count + (hu_liked ? 1 : 0));
+      });
+
+      document.querySelector('[data-bar="forward"]').addEventListener('click', () => {
+        window.hu_app_copy(window.location.href, '帖子链接已复制');
+      });
+      document.querySelector('[data-bar="comment"]').addEventListener('click', () => {
+        window.hu_app_notify('评论功能为页面演示');
+      });
+      document.querySelector('.hu_pd_comment_input').addEventListener('click', () => {
+        window.hu_app_notify('评论功能为页面演示');
+      });
+      document.querySelector('.hu_pd_more').addEventListener('click', () => {
+        const choice = window.prompt('更多操作：输入 1 收藏，输入 2 举报', '1');
+        if (choice === '1') window.hu_app_notify('已收藏该帖子（演示）');
+        if (choice === '2') window.hu_app_notify('已收到举报反馈（演示）');
+      });
+
+      window.fetch('../data/hu_posts.json')
+        .then(response => {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(payload => {
+          if (!payload || payload.code !== 0 || !Array.isArray(payload.data)) throw new Error('帖子数据格式不正确');
+          if (!hu_id) throw new Error('缺少帖子 ID 参数');
+          const post = payload.data.find(item => item.id === hu_id);
+          if (!post) throw new Error('未找到指定帖子');
+          hu_render_post(post);
+        })
+        .catch(error => {
+          console.error('帖子详情加载失败。', error);
+          hu_name.textContent = '加载失败';
+          hu_text.textContent = error.message;
+          hu_grid.hidden = true;
+        });
+    })();
+  </script>
+</body>
+</html>
