@@ -75,7 +75,7 @@ hepingyingdi-elements/
 │   ├── hu_app_interactions.js  # 跨页面提示反馈与复制操作
 │   ├── hu_ai_config.js         # AI 后端地址配置
 │   └── hu_ai_assistant.js      # AI 聊天与 SSE 流式响应
-└── images/                     # 预留本地图片目录（当前使用 SVG/渐变占位）
+└── images/                     # 本地图片：资讯封面 news/、报告截图 report/
 ```
 
 ## 安装与运行指南
@@ -140,6 +140,7 @@ python -m http.server 8080
 ## 注意事项
 
 - 所有图片、图标均为本地实现，未引用任何网络资源。
+- 资讯详情封面为本地生成的原创插画 `images/news/hu_news_cover_tomb.jpg`，不使用游戏官方素材。
 - 因版权原因，App 原图中的真实头像、活动海报使用占位图或渐变块替代。
 
 ## 三级项目指导书核对（2026-12-07）
