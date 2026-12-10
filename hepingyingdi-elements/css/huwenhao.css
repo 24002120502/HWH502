@@ -361,6 +361,10 @@ body.hu_entry_body { min-height: 100vh; background: #101923; }
 .hu_splash_logo h1 { font-size: 28px; letter-spacing: 5px; }
 .hu_splash_logo p { margin-top: 5px; color: rgba(255,255,255,.7); font-size: 11px; letter-spacing: 3px; }
 .hu_splash_footer { position: relative; z-index: 1; text-align: center; }
+.hu_splash_body { background: #0b1220; }
+.hu_splash_screen { position: relative; width: 100%; min-height: 100vh; min-height: 100dvh; background: #0b1220 url("../images/splash/hu_splash_bg.jpg") center top / cover no-repeat; }
+.hu_splash_screen h1 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hu_splash_overlay_footer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; padding: 6px 12px; color: rgba(255,255,255,.72); background: linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0)); font-size: 10px; }
 .hu_splash_enter { width: 100%; min-height: 48px; border: 0; border-radius: 26px; color: #263440; background: linear-gradient(100deg,#ffe38a,#efb839); font: inherit; font-size: 16px; font-weight: 700; box-shadow: 0 8px 26px rgba(223,170,57,.22); cursor: pointer; }
 .hu_splash_version { margin-top: 15px; color: rgba(255,255,255,.55); font-size: 10px; }
 
