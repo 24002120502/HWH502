@@ -67,7 +67,7 @@
       'use strict';
 
       const hu_params = new URLSearchParams(window.location.search);
-      const hu_id = hu_params.get('id');
+      const hu_id = hu_params.get('id') || '103';
       const hu_avatar = document.querySelector('.hu_pd_avatar');
       const hu_name = document.querySelector('.hu_pd_name');
       const hu_offline = document.querySelector('.hu_pd_offline');
@@ -190,23 +190,40 @@
         if (choice === '2') window.hu_app_notify('已收到举报反馈（演示）');
       });
 
+      // 内联演示数据：file:// 下浏览器禁止 fetch 本地 JSON，用此兜底保证可渲染
+      const hu_posts_fallback = {
+        code: 0,
+        data: [
+          { id: '103', author: '之遥', avatarText: '之', clan: '之茷', level: '超级王牌2星', online: false, date: '12-07', location: '湖北', content: '#地铁BOSS速刷，谁是战蛛克星#\n战蛛克星必须是PKM\n大弹量续航能打 不用频繁换弹\n持续火力走位输出 速刷强袭战蛛', topic: '地铁BOSS速刷，谁是战蛛克星', images: [{ label: '任务成功' }, { label: '对局画面' }, { label: '战利品' }, { label: '撤离点' }, { label: '队友配合' }, { label: '地图路线' }, { label: '结算面板' }, { label: '战蛛' }, { label: 'PKM' }], stats: { forward: 0, comment: 146, like: 770 }, reactions: [{ key: 'eat', label: '吃瓜', count: 18 }, { key: 'like', label: '喜欢', count: 9 }, { key: 'hug', label: '抱抱', count: 7 }] },
+          { id: '101', author: '星火燎燎', avatarText: '星', clan: '营地官方', level: '官方账号', online: false, date: '03-14', location: '广东', content: '##地铁暴富选对枪，比什么都强##\n地铁暴富选对枪，比什么都强。你们最喜欢用哪一把？', topic: '地铁暴富选对枪，比什么都强', images: [{ label: '地铁入口' }, { label: '物资点' }, { label: '撤离路线' }], stats: { forward: 155, comment: 42, like: 320 }, reactions: [{ key: 'eat', label: '吃瓜', count: 6 }, { key: 'like', label: '喜欢', count: 11 }, { key: 'hug', label: '抱抱', count: 2 }] },
+          { id: '102', author: '4AM', avatarText: '4', clan: '赛事', level: '赛事官方', online: false, date: '07-31', location: '上海', content: '明导猫三语OB世界杯｜你们说这把鸡香不香~\n更多精彩赛事解读尽在和平营地，快来一起围观！', topic: '明导猫三语OB世界杯', images: [{ label: '赛事海报' }, { label: '第一局' }, { label: '第二局' }, { label: '第三局' }, { label: '赛后数据' }, { label: '精彩瞬间' }], stats: { forward: 0, comment: 18, like: 96 }, reactions: [{ key: 'eat', label: '吃瓜', count: 4 }, { key: 'like', label: '喜欢', count: 15 }, { key: 'hug', label: '抱抱', count: 1 }] }
+        ]
+      };
+
+      const hu_apply_posts = payload => {
+        if (!payload || !Array.isArray(payload.data)) throw new Error('帖子数据格式不正确');
+        if (!hu_id) throw new Error('缺少帖子 ID 参数');
+        const post = payload.data.find(item => item.id === hu_id);
+        if (!post) throw new Error('未找到指定帖子');
+        hu_render_post(post);
+      };
+
       window.fetch('../data/hu_posts.json')
         .then(response => {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
         })
-        .then(payload => {
-          if (!payload || payload.code !== 0 || !Array.isArray(payload.data)) throw new Error('帖子数据格式不正确');
-          if (!hu_id) throw new Error('缺少帖子 ID 参数');
-          const post = payload.data.find(item => item.id === hu_id);
-          if (!post) throw new Error('未找到指定帖子');
-          hu_render_post(post);
-        })
+        .then(hu_apply_posts)
         .catch(error => {
-          console.error('帖子详情加载失败。', error);
-          hu_name.textContent = '加载失败';
-          hu_text.textContent = error.message;
-          hu_grid.hidden = true;
+          console.warn('帖子详情 JSON 加载失败，使用内置演示数据。', error);
+          try {
+            hu_apply_posts(hu_posts_fallback);
+          } catch (hu_error) {
+            console.error('帖子详情加载失败。', hu_error);
+            hu_name.textContent = '加载失败';
+            hu_text.textContent = hu_error.message;
+            hu_grid.hidden = true;
+          }
         });
     })();
   </script>
