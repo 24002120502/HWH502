@@ -59,35 +59,61 @@
   });
 
   const hu_login_feedback = document.querySelector('.hu_login_feedback');
+  const hu_login_sheet = document.querySelector('.hu_login_sheet');
+  const hu_login_sheet_feedback = document.querySelector('.hu_login_sheet_feedback');
+
+  function hu_set_login_sheet(hu_open) {
+    if (!hu_login_sheet) return;
+    hu_login_sheet.hidden = !hu_open;
+    if (hu_open && hu_identifier_input) {
+      window.setTimeout(() => hu_identifier_input.focus(), 60);
+    }
+  }
+
+  document.querySelectorAll('[data-login-phone]').forEach(hu_button => {
+    hu_button.addEventListener('click', () => {
+      if (hu_login_feedback) hu_login_feedback.textContent = '';
+      if (hu_login_sheet_feedback) hu_login_sheet_feedback.textContent = '';
+      hu_set_login_sheet(true);
+    });
+  });
+  document.querySelectorAll('[data-login-close]').forEach(hu_element => {
+    hu_element.addEventListener('click', () => hu_set_login_sheet(false));
+  });
+  window.addEventListener('keydown', hu_event => {
+    if (hu_event.key === 'Escape') hu_set_login_sheet(false);
+  });
+
   const hu_phone_login_form = document.querySelector('.hu_login_phone_form');
+  const hu_identifier_input = hu_phone_login_form ? hu_phone_login_form.elements.identifier : null;
   if (hu_phone_login_form) {
-    const hu_identifier_input = hu_phone_login_form.elements.identifier;
     const hu_password_input = hu_phone_login_form.elements.password;
     const hu_submit_button = hu_phone_login_form.querySelector('.hu_login_submit');
+    const hu_form_feedback = hu_login_sheet_feedback || hu_login_feedback;
 
     hu_phone_login_form.addEventListener('submit', async event => {
       event.preventDefault();
       const hu_identifier = hu_identifier_input.value.trim();
       const hu_password = hu_password_input.value;
       if (!/^1\d{10}$/.test(hu_identifier) && !/^[A-Za-z0-9_]{3,20}$/.test(hu_identifier)) {
-        hu_login_feedback.textContent = '请输入有效手机号或 3-20 位用户名';
+        hu_form_feedback.textContent = '请输入有效手机号或 3-20 位用户名';
         hu_identifier_input.focus();
         return;
       }
       if (!hu_password) {
-        hu_login_feedback.textContent = '请输入密码';
+        hu_form_feedback.textContent = '请输入密码';
         hu_password_input.focus();
         return;
       }
 
       hu_submit_button.disabled = true;
-      hu_login_feedback.textContent = '正在登录…';
+      hu_form_feedback.textContent = '正在登录…';
       try {
         await window.hu_app_auth.loginWithIdentifier(hu_identifier, hu_password);
-        hu_login_feedback.textContent = '登录成功，正在进入首页';
+        hu_form_feedback.textContent = '登录成功，正在进入首页';
         window.setTimeout(() => hu_navigate('news'), 500);
       } catch (hu_error) {
-        hu_login_feedback.textContent = hu_error.message;
+        hu_form_feedback.textContent = hu_error.message;
       } finally {
         hu_submit_button.disabled = false;
       }
@@ -111,10 +137,11 @@
   const hu_qr_toggle = document.querySelector('[data-login-qr]');
   const hu_qr_panel = document.querySelector('.hu_login_qr_panel');
   if (hu_qr_toggle && hu_qr_panel) {
+    const hu_qr_label = hu_qr_toggle.querySelector('.hu_login_qr_label') || hu_qr_toggle;
     hu_qr_toggle.addEventListener('click', () => {
       const hu_visible = hu_qr_panel.classList.toggle('hu_login_qr_visible');
-      hu_qr_toggle.textContent = hu_visible ? '收起扫码登录' : '扫码登录';
-      hu_login_feedback.textContent = hu_visible ? '此二维码为页面示意，扫码服务尚未接入' : '';
+      hu_qr_label.textContent = hu_visible ? '收起扫码登录' : '扫码登录';
+      if (hu_login_feedback) hu_login_feedback.textContent = hu_visible ? '此二维码为页面示意，扫码服务尚未接入' : '';
     });
   }
 

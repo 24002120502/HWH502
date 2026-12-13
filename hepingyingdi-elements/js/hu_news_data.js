@@ -36,6 +36,7 @@
       publishedAt: hu_item.publishedAt || hu_item.published_at || '',
       summary: hu_item.summary,
       thumbnailText: hu_item.thumbnailText || hu_item.thumbnail_text || '',
+      cover: hu_item.cover || '',
       readCount: hu_item.readCount || hu_item.read_count || '',
       searchTerms: hu_item.searchTerms || hu_item.search_terms || '',
       topics: hu_parse_array(hu_item.topics),

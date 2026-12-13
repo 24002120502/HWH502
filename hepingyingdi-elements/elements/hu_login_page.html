@@ -1,55 +1,104 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-04 | 大模型：Copilot SDK（具体型号未向会话提供） -->
+  <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-10 | 大模型：DeepSeek-V4.1-Flash -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>和平营地 - 登录</title>
-  <link rel="stylesheet" href="../css/huwenhao.css?v=20261209b">
+  <link rel="stylesheet" href="../css/huwenhao.css?v=20261210c">
 </head>
-<body class="hu_entry_body">
+<body class="hu_entry_body hu_login_body">
   <main class="hu_entry_phone hu_login_screen">
-    <button class="hu_login_back" type="button" aria-label="返回启动页" data-hu-navigate="splash">‹</button>
+    <div class="hu_login_deco" aria-hidden="true">
+      <span class="hu_login_deco_word">GAME FOR PEACE</span>
+      <span class="hu_login_deco_arc hu_login_deco_arc_a"></span>
+      <span class="hu_login_deco_arc hu_login_deco_arc_b"></span>
+      <span class="hu_login_plus hu_login_plus_a"></span>
+      <span class="hu_login_plus hu_login_plus_b"></span>
+      <span class="hu_login_plus hu_login_plus_c"></span>
+      <span class="hu_login_plus hu_login_plus_d"></span>
+      <span class="hu_login_plus hu_login_plus_e"></span>
+      <span class="hu_login_plus hu_login_plus_f"></span>
+      <span class="hu_login_deco_letter hu_login_deco_letter_a">E</span>
+      <span class="hu_login_deco_letter hu_login_deco_letter_b">E</span>
+      <span class="hu_login_deco_letter hu_login_deco_letter_c">E</span>
+    </div>
+
     <section class="hu_login_brand">
-      <div class="hu_login_mark" aria-hidden="true">和</div>
-      <h1>欢迎来到和平营地</h1>
-      <p>与千万特种兵一起分享精彩</p>
+      <h1 class="hu_login_logo">和<span class="hu_login_logo_ping">平<i class="hu_login_bolt" aria-hidden="true"><svg viewBox="0 0 20 36"><path d="M12.4 0.8 2.6 21.2h5.6L6 35.2l10.6-19.9h-6L18.4.8z"></path></svg></i></span>营地</h1>
+      <p class="hu_login_logo_en">CAMPS OF PEACE</p>
     </section>
-    <section class="hu_login_methods" aria-labelledby="hu_login_heading">
-      <h2 id="hu_login_heading">手机号 / 用户名登录</h2>
-      <form class="hu_login_phone_form" novalidate>
-        <div class="hu_login_field">
-          <label for="hu_login_identifier">手机号或用户名</label>
-          <input id="hu_login_identifier" name="identifier" type="text" maxlength="20" autocomplete="username" placeholder="请输入手机号或注册用户名">
-        </div>
-        <div class="hu_login_field">
-          <label for="hu_login_password">密码</label>
-          <input id="hu_login_password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码">
-        </div>
-        <button class="hu_login_submit" type="submit">登录</button>
-      </form>
-      <p class="hu_login_other_title">其他登录方式</p>
-      <div class="hu_login_social">
-        <button class="hu_login_button" type="button" data-login-provider="QQ">
-          <span class="hu_login_social_icon" aria-hidden="true">Q</span>QQ 登录
-        </button>
-        <button class="hu_login_button" type="button" data-login-provider="微信">
-          <span class="hu_login_social_icon hu_login_social_icon_wechat" aria-hidden="true">微</span>微信登录
-        </button>
-      </div>
-      <button class="hu_login_qr" type="button" data-login-qr>扫码登录</button>
+
+    <section class="hu_login_methods" aria-label="登录方式">
+      <button class="hu_login_action hu_login_action_wechat" type="button" data-login-phone>
+        <svg class="hu_login_action_icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8.2 3.1H5.6c-1 0-1.9.8-1.9 1.8C3.7 13 10.9 20.2 19.1 20.3c1 0 1.8-.8 1.8-1.8v-2.7l-4.3-1.7-1.9 1.9c-2.6-1.2-4.8-3.4-6-6l1.9-1.9L8.2 3.1z"/></svg>
+        手机号登录
+      </button>
+      <button class="hu_login_action hu_login_action_qq" type="button" data-login-provider="QQ">
+        <svg class="hu_login_action_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M12 2.3c-2.9 0-4.9 2-5.2 4.7-.1 1-.6 1.8-1.2 2.6-1 1.3-1.9 2.8-1.9 4.1 0 1 .6 1.7 1.5 1.7.5 0 1-.3 1.4-.7.4 1.2 1 2.2 1.8 2.9-.8.2-1.4.8-1.4 1.4 0 .9 1.3 1.6 2.9 1.6.9 0 1.7-.2 2.3-.6.2.1.4.1.7.1s.5 0 .7-.1c.6.4 1.4.6 2.3.6 1.6 0 2.9-.7 2.9-1.6 0-.6-.6-1.2-1.4-1.4.8-.7 1.4-1.7 1.8-2.9.4.4.9.7 1.4.7.9 0 1.5-.7 1.5-1.7 0-1.3-.9-2.8-1.9-4.1-.6-.8-1.1-1.6-1.2-2.6C16.9 4.3 14.9 2.3 12 2.3z"/>
+          <ellipse cx="8.2" cy="20.9" rx="1.8" ry=".9" fill="currentColor"/>
+          <ellipse cx="15.8" cy="20.9" rx="1.8" ry=".9" fill="currentColor"/>
+          <circle cx="10.1" cy="7.3" r="1.1" fill="#1cb9f0"/>
+          <circle cx="13.9" cy="7.3" r="1.1" fill="#1cb9f0"/>
+          <path d="M10.8 10.1h2.4L12 11.5z" fill="#1cb9f0"/>
+        </svg>
+        QQ登录
+      </button>
+      <button class="hu_login_action hu_login_action_wechat" type="button" data-login-provider="微信">
+        <svg class="hu_login_action_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M9.3 3.4c-3.6 0-6.5 2.4-6.5 5.4 0 1.7 1 3.2 2.5 4.2l-.7 2.1 2.4-1.2c.6.2 1.3.3 2 .3h.4c-.2-.5-.3-1.1-.3-1.7 0-2.9 2.8-5.2 6.2-5.2h.3c-.8-2.2-3.3-3.9-6.3-3.9z"/>
+          <path fill="currentColor" d="M16.4 8.1c-3 0-5.4 2-5.4 4.5s2.4 4.5 5.4 4.5c.6 0 1.2-.1 1.8-.3l2 1-.6-1.8c1.3-.8 2.1-2 2.1-3.4 0-2.5-2.4-4.5-5.3-4.5z"/>
+          <circle cx="7.6" cy="7.6" r=".8" fill="#05b558"/>
+          <circle cx="11" cy="7.6" r=".8" fill="#05b558"/>
+          <circle cx="14.6" cy="11.7" r=".75" fill="#05b558"/>
+          <circle cx="18.2" cy="11.7" r=".75" fill="#05b558"/>
+        </svg>
+        微信登录
+      </button>
+      <button class="hu_login_qr" type="button" data-login-qr>
+        <span class="hu_login_qr_label">扫码登录</span><i class="hu_login_qr_arrow" aria-hidden="true">›</i>
+      </button>
       <div class="hu_login_qr_panel" aria-live="polite">
         <div class="hu_fake_qr" aria-label="扫码登录示意图"></div>
         <p>扫码登录示意 · 功能未接入</p>
       </div>
       <p class="hu_login_feedback" aria-live="polite"></p>
-      <button class="hu_login_guest" type="button" data-hu-navigate="news">暂不登录，先逛逛</button>
-      <button class="hu_register_login" type="button" data-hu-navigate="register">没有账号？立即注册</button>
-      <p class="hu_login_agreement">登录即表示同意 <a href="#hu_terms">用户协议</a> 与 <a href="#hu_privacy">隐私政策</a></p>
+      <div class="hu_login_agreement">
+        <input class="hu_login_agree_box" id="hu_login_agree" type="checkbox">
+        <p class="hu_login_agreement_text">我已阅读并同意<a href="#hu_terms">《和平营地许可及服务协议》</a>、<a href="#hu_privacy">《和平营地隐私保护指引》</a>、<a href="#hu_child">《儿童隐私保护声明》</a>和<a href="#hu_third">《第三方信息共享清单》</a></p>
+      </div>
+      <p class="hu_login_extra">
+        <button class="hu_login_link" type="button" data-hu-navigate="register">没有账号？立即注册</button>
+        <span class="hu_login_extra_split">|</span>
+        <button class="hu_login_link" type="button" data-hu-navigate="news">暂不登录，先逛逛</button>
+      </p>
     </section>
+
+    <footer class="hu_footer hu_login_footer">和平营地 · 胡文豪 24002120502</footer>
+
+    <div class="hu_login_sheet" hidden>
+      <div class="hu_login_sheet_mask" data-login-close></div>
+      <section class="hu_login_sheet_body" role="dialog" aria-modal="true" aria-labelledby="hu_login_sheet_title">
+        <h2 id="hu_login_sheet_title">手机号登录</h2>
+        <p class="hu_login_sheet_tip">手机号或用户名 + 密码，登录后保持登录状态</p>
+        <form class="hu_login_phone_form" novalidate>
+          <div class="hu_login_field">
+            <label for="hu_login_identifier">手机号或用户名</label>
+            <input id="hu_login_identifier" name="identifier" type="text" maxlength="20" autocomplete="username" placeholder="请输入手机号或注册用户名">
+          </div>
+          <div class="hu_login_field">
+            <label for="hu_login_password">密码</label>
+            <input id="hu_login_password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码">
+          </div>
+          <p class="hu_login_sheet_feedback" aria-live="polite"></p>
+          <button class="hu_login_submit" type="submit">登录</button>
+        </form>
+        <button class="hu_login_sheet_close" type="button" data-login-close>取消</button>
+      </section>
+    </div>
   </main>
-  <footer class="hu_footer">和平营地 · 胡文豪 24002120502 · 网页元素设计演示</footer>
   <script src="../js/hu_app_auth.js"></script>
-  <script src="../js/hu_app_pages.js?v=20261209c"></script>
+  <script src="../js/hu_app_pages.js?v=20261210c"></script>
 </body>
 </html>

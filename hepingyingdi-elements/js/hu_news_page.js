@@ -150,17 +150,24 @@
       hu_copy.className = 'hu_news_banner_copy';
       const hu_strong = document.createElement('strong');
       hu_strong.textContent = hu_item.title || '';
-      const hu_bold = document.createElement('b');
-      hu_bold.textContent = hu_item.subtitle || '';
-      const hu_small = document.createElement('small');
-      hu_small.textContent = hu_item.time_text || '';
+      hu_copy.appendChild(hu_strong);
+      if (hu_item.subtitle) {
+        const hu_bold = document.createElement('b');
+        hu_bold.textContent = hu_item.subtitle;
+        hu_copy.appendChild(hu_bold);
+      }
+      if (hu_item.time_text) {
+        const hu_small = document.createElement('small');
+        hu_small.textContent = hu_item.time_text;
+        hu_copy.appendChild(hu_small);
+      }
       const hu_button = document.createElement('button');
       hu_button.className = 'hu_news_banner_button';
       hu_button.type = 'button';
       hu_button.dataset.bannerAction = '';
       hu_button.textContent = hu_item.action_text || '了解详情';
       if (hu_index !== 0) hu_button.tabIndex = -1;
-      hu_copy.append(hu_strong, hu_bold, hu_small, hu_button);
+      hu_copy.appendChild(hu_button);
       hu_slide.appendChild(hu_copy);
       hu_slide_fragment.appendChild(hu_slide);
     });
@@ -338,11 +345,19 @@
 
     const hu_thumb_text = document.createElement('span');
     hu_thumb_text.className = 'hu_news_thumb_text';
-    String(hu_item.thumbnailText || hu_item.title).split('\n').forEach((hu_line, hu_index) => {
-      if (hu_index) hu_thumb_text.appendChild(document.createElement('br'));
-      hu_thumb_text.appendChild(document.createTextNode(hu_line));
-    });
-    hu_thumb.appendChild(hu_thumb_text);
+    if (hu_item.cover) {
+      const hu_base = (window.hu_api_config && window.hu_api_config.base_url)
+        ? window.hu_api_config.base_url
+        : ('http://' + (window.location.hostname || 'localhost') + ':8502');
+      hu_thumb.classList.add('has-cover');
+      hu_thumb.style.backgroundImage = 'url("' + hu_base + '/' + hu_item.cover + '")';
+    } else {
+      String(hu_item.thumbnailText || hu_item.title).split('\n').forEach((hu_line, hu_index) => {
+        if (hu_index) hu_thumb_text.appendChild(document.createElement('br'));
+        hu_thumb_text.appendChild(document.createTextNode(hu_line));
+      });
+      hu_thumb.appendChild(hu_thumb_text);
+    }
 
     const hu_body = document.createElement('div');
     hu_body.className = 'hu_news_card_body';

@@ -18,7 +18,7 @@
     班级：电商 24005
     项目选题：和平营地
   -->
-  <link rel="stylesheet" href="../css/huwenhao.css?v=20261209b">
+  <link rel="stylesheet" href="../css/huwenhao.css?v=20261210e">
 </head>
 <body class="hu_page_post" data-active-tab="community">
   <div class="hu_phone">
@@ -28,15 +28,15 @@
         <div class="hu_square_search" role="button" tabindex="0" data-hu-navigate="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>极限追猎</div>
       </header>
       <section class="hu_square_banner_stack" aria-label="社区热门话题轮播" aria-roledescription="轮播" tabindex="0">
-        <article class="hu_square_banner hu_square_banner--boss" data-topic-slide data-position="0" aria-hidden="false">
+        <article class="hu_square_banner hu_square_banner--boss" data-topic-slide data-position="0" data-hu-cover="images/library/HWH_hpjy_01.jpg" aria-hidden="false">
           <div class="hu_square_banner_copy"><strong>地铁BOSS速刷，谁是战蛛克星</strong><span>#地铁BOSS速刷，谁是战蛛克星# 冰封列车战术攻略</span></div>
           <span class="hu_square_banner_count">1177人参与</span>
         </article>
-        <article class="hu_square_banner hu_square_banner--tomb" data-topic-slide data-position="1" aria-hidden="true">
+        <article class="hu_square_banner hu_square_banner--tomb" data-topic-slide data-position="1" data-hu-cover="images/library/HWH_hpjy_04.jpg" aria-hidden="true">
           <div class="hu_square_banner_copy"><strong>价值一个亿的古墓收藏馆</strong><span>#古墓藏宝图# 一起来看看谁能满载而归</span></div>
           <span class="hu_square_banner_count">2486人参与</span>
         </article>
-        <article class="hu_square_banner hu_square_banner--fishing" data-topic-slide data-position="2" aria-hidden="true">
+        <article class="hu_square_banner hu_square_banner--fishing" data-topic-slide data-position="2" data-hu-cover="images/library/HWH_cover_oasis.png" aria-hidden="true">
           <div class="hu_square_banner_copy"><strong>和平钓鱼佬永不空军</strong><span>#绿洲垂钓# 今天的好运和锦鲤都收到了</span></div>
           <span class="hu_square_banner_count">3898人参与</span>
         </article>
@@ -179,6 +179,21 @@
     */
     (function () {
       'use strict';
+
+      // 话题轮播封面：使用后端图片库中的真实图片，加载失败时回退渐变底
+      const hu_cover_base = (window.hu_api_config && window.hu_api_config.base_url)
+        ? window.hu_api_config.base_url
+        : ('http://' + (window.location.hostname || 'localhost') + ':8502');
+      document.querySelectorAll('.hu_square_banner[data-hu-cover]').forEach(banner => {
+        const hu_cover_img = document.createElement('img');
+        hu_cover_img.className = 'hu_square_banner_img';
+        hu_cover_img.alt = '';
+        hu_cover_img.setAttribute('aria-hidden', 'true');
+        hu_cover_img.addEventListener('load', () => banner.classList.add('hu_square_banner_has_cover'), { once: true });
+        hu_cover_img.addEventListener('error', () => hu_cover_img.remove(), { once: true });
+        hu_cover_img.src = hu_cover_base + '/' + banner.dataset.huCover;
+        banner.prepend(hu_cover_img);
+      });
 
       // 处理所有帖子卡
       document.querySelectorAll('.hu_post_card').forEach(card => {
