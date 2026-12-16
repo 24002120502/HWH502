@@ -1,166 +1,163 @@
-# 和平营地 - 网页元素设计
+# 和平营地 - 移动端网站（三级项目）
 
 - **学号**：24002120502
 - **姓名**：胡文豪
 - **班级**：电商 24005
-- **项目选题**：和平营地（模仿）
+- **项目选题**：和平营地（模仿与制作）
+- **所选端**：移动端
+- **后端路径**：全栈（Express + MySQL，前后端分离，后端位于独立目录）
 
 ## 项目介绍
 
-本项目为《高级网页设计 I》课程「网页元素设计」阶段作业，选取手游《和平营地》App 中的典型界面，并扩展启动、登录、搜索和 AI 助手演示页，使用原生 HTML / CSS / JavaScript 还原与实现：
+本项目为《高级网页设计 I》三级项目，选取手游《和平营地》App 的典型界面，使用原生 HTML / CSS / JavaScript 还原并扩展为完整的移动端网站，共 14 个页面。前端通过 `fetch` 调用独立后端（端口 `8502`）的接口；后端未启动时，资讯类功能自动回退本地 JSON，页面不会白屏。
 
-> 当前目录是独立的前端原型，不包含后端、数据库或完整报告/演示交付物；不能单独视为已完成的全栈三级项目。
+前端实现包括：页面结构、统一样式、交互脚本、接口对接与文档记录。后台管理页面、统计仪表盘与项目报告已完成，分别位于独立后台与报告文件中。
 
-1. **APP 启动画面**：全屏启动图；已登录时直接进入资讯页，未登录展示约 1.8 秒后进入登录页。
-2. **登录方式页**：展示 QQ、微信和扫码入口；账号密码登录已接后端，第三方入口为演示。
-3. **账号注册页**：提供手机号、验证码和密码校验，演示版不保存真实账号。
-4. **统一搜索页**：提供搜索历史、清除历史、并排热搜与推荐词；搜索结果与资讯列表、详情共用后端资讯接口，本地 JSON 作为回退。
-5. **消息/联系人列表项**：含头像、标题、摘要、时间、未读角标，支持点击已读、新消息滑入、顶部快捷入口点击反馈。
-6. **社区广场与帖子卡**：顶部话题卡支持左滑切换，右侧预览卡上下逐级缩小；含热榜、分类和排序入口，帖子卡展示作者信息、话题、正文、媒体和互动操作；点击帖子正文进入帖子详情页，含作者栏、九宫格媒体、话题、互动统计与底部评论栏。
-7. **资讯推荐页**：从本地 JSON 加载资讯列表，含频道、活动横幅、快捷入口、话题筛选、真实分页和双列推荐卡片。
-8. **资讯详情页**：通过 `id` URL 参数读取同一份本地 JSON 数据；视频类条目（`feeds` 含 `video`）打开全屏竖屏播放器，含静音开关、右侧互动栏、作者与话题标签；文章类条目展示完整正文。视频不可用时回退为图文详情，无效 ID 会明确显示错误。
-9. **个人中心与游戏名片**：含个人资料头部、功能入口网格、游戏战绩信息和动态分区。
-10. **战绩与底部导航**：含赛季段位、数据面板、战利品、最近战绩表，以及资讯 / 好友 / 社区 / 战绩 / 我五个可跳转入口。
-11. **AI 助手**：从资讯首页进入，通过 SSE 接口获取流式回复，支持会话内连续提问与新建对话；网络异常和请求频繁时显示中文提示。
+## 在线地址
 
-后续将以此为基础扩展为完整的 8 页期末大作业（首页、栏目页、内容页、我的、后台管理等）。
+- 在线演示（GitHub Pages）：<https://24002120502.github.io/HWH502/hepingyingdi-elements/index.html>
+- GitHub 仓库：<https://github.com/24002120502/HWH502>
+- Gitee 仓库：<https://gitee.com/neusoft_wangyao_jsj/gaojiwangyehuwenhao>
+
+> GitHub Pages 只托管静态文件，接口仍指向「当前主机:8502」。远程访问时资讯回退本地 JSON，登录、视频与 AI 对话需要本地启动后端。
 
 ## 技术架构
 
-- **结构**：HTML5（语义化标签）
-- **样式**：原生 CSS3（CSS 变量、Flexbox、Grid、动画、响应式）
-- **交互**：原生 JavaScript（ES6+，无 jQuery / Vue / React）
-- **数据**：资讯列表、搜索和详情统一读取 `data/hu_news.json`；资讯首页轮播、帖子卡视频、登录注册和 AI 助手调用独立后端（端口 8502），后端目录位于本项目之外
-- **资源**：本地字体、内联 SVG 与 CSS 绘制的演示素材，无外部 CDN
-- **命名**：所有 `class` / `id` 均以姓氏拼音 `hu_` 开头
+- **结构**：HTML5，语义化标签，每页设置 `viewport`
+- **样式**：原生 CSS3（CSS 变量、Flexbox、Grid、动画），全部页面共用 `css/huwenhao.css`
+- **交互**：原生 JavaScript（ES6+，IIFE 模块，无 jQuery / Vue / React）
+- **数据**：资讯列表、详情、搜索优先走后端接口，失败回退 `data/hu_news.json`；帖子数据来自 `data/hu_posts.json`
+- **接口**：统一响应 `{ code, message, data }`，共调用 8 个（见「接口清单」）
+- **资源**：本地 iconfont、内联 SVG、本地图片，无任何 CDN
+- **命名**：所有 `class` / `id` 以 `hu_` 开头；源文件头注释注明姓名、学号、时间
+
+## 页面清单（14 个）
+
+| 类型 | 页面 | 文件 | 主要功能 |
+|---|---|---|---|
+| 首页 | 资讯推荐页 | `elements/hu_news_page.html` | 频道/话题筛选、活动轮播、双列卡片、分页、下拉刷新 |
+| 列表 | 社区广场 | `elements/hu_post_card.html` | 话题轮播、热榜、帖子卡视频内联播放、点赞/关注 |
+| 列表 | 消息/联系人 | `elements/hu_msg_item.html` | 未读角标、点击已读、新消息滑入 |
+| 列表 | 搜索结果 | `elements/hu_search_page.html` | 搜索历史、热搜榜单、结果列表 |
+| 详情 | 内容详情（社区） | `elements/hu_post_detail.html` | 九宫格媒体、互动统计、底部评论栏 |
+| 详情 | 内容详情（视频） | `elements/hu_detail_page.html` | `id` 参数加载、全屏竖屏视频、静音、右侧互动栏 |
+| 个人中心 | 个人中心/游戏名片 | `elements/hu_profile_grid.html` | 资料头部、功能入口、战绩信息 |
+| 个人中心 | 设置页 | `elements/hu_settings_page.html` | 账号信息、偏好本地存储、退出登录 |
+| 个人中心 | 战绩与底部导航 | `elements/hu_bottom_nav.html` | 赛季段位、数据面板、五个导航入口 |
+| 登录注册 | 登录页 | `elements/hu_login_page.html` | 手机号/用户名登录、QQ/微信演示、扫码示意、协议勾选 |
+| 登录注册 | 注册页 | `elements/hu_register_page.html` | 用户名、密码强度、确认密码、协议校验 |
+| 登录注册 | 启动页 | `elements/hu_splash_page.html` | 全屏启动图，已登录直达资讯页 |
+| 扩展 | AI 助手 | `elements/hu_ai_assistant.html` | SSE 流式对话、连续提问、新建会话 |
+| 扩展 | 汇总预览页 | `index.html` | 单页切换器：左侧页面列表 + 手机框内嵌预览 |
 
 ## 目录结构
 
 ```
 hepingyingdi-elements/
-├── index.html                  # 页面汇总预览页
-├── README.md                   # 项目说明
-├── agents.md                   # 项目开发规则
-├── 24002120502-胡文豪-prompt.md  # 提示词记录
-├── 24002120502-胡文豪-interface.md  # 接口文档
-├── 24002120502-胡文豪-database.md   # 数据文档（C 路径 JSON 结构）
+├── index.html                       # 页面汇总预览页
+├── README.md                        # 项目说明
+├── agents.md                        # 项目开发规则
+├── 24002120502-胡文豪-prompt.md      # 提示词记录（32 条）
+├── 24002120502-胡文豪-interface.md   # 接口文档
+├── 24002120502-胡文豪-database.md    # 数据库/数据结构文档
 ├── css/
-│   └── huwenhao.css            # 统一外部样式（全局变量、导航外壳、页面样式、iconfont）
-├── elements/
-│   ├── hu_splash_page.html     # APP 启动画面
-│   ├── hu_login_page.html      # 登录方式演示页（不含注册）
-│   ├── hu_search_page.html     # 搜索历史、热搜与本地演示结果
-│   ├── hu_msg_item.html        # 元素一：消息/联系人列表项
-│   ├── hu_post_card.html       # 元素二：社区帖子卡
-│   ├── hu_post_detail.html     # 社区帖子详情页（九宫格与互动）
-│   ├── hu_news_page.html       # 元素三：资讯推荐页
-│   ├── hu_profile_grid.html    # 元素四：个人中心与游戏名片
-│   ├── hu_settings_page.html  # 设置页，登录后显示账号信息和切换账号入口
-│   ├── hu_bottom_nav.html      # 元素五：战绩页与底部导航
-│   └── hu_ai_assistant.html    # AI 助手聊天页
-├── font/                       # iconfont 图标字体包（本地编译生成）
-│   ├── iconfont.css            # @font-face 与图标类（hu_ 前缀）
-│   ├── iconfont.ttf / .woff / .woff2
-│   ├── demo_index.html         # 字体图标演示页
-│   └── README.md               # 图标来源与 iconfont 图标 id 溯源表
-├── svg/                        # iconfont 图标源文件（检索自 iconfont.cn）
+│   └── huwenhao.css                 # 统一外部样式（变量、外壳、页面样式、动画）
+├── elements/                        # 13 个页面
+│   ├── hu_splash_page.html
+│   ├── hu_login_page.html
+│   ├── hu_register_page.html
+│   ├── hu_news_page.html
+│   ├── hu_detail_page.html
+│   ├── hu_post_card.html
+│   ├── hu_post_detail.html
+│   ├── hu_msg_item.html
+│   ├── hu_search_page.html
+│   ├── hu_profile_grid.html
+│   ├── hu_settings_page.html
+│   ├── hu_bottom_nav.html
+│   └── hu_ai_assistant.html
+├── js/
+│   ├── hu_app_chrome.js             # 页脚与底部导航等公共外壳
+│   ├── hu_app_pages.js              # 启动、登录、搜索、导航交互
+│   ├── hu_app_auth.js               # 登录态与登录/注册请求
+│   ├── hu_news_data.js              # 资讯接口加载、校验与本地 JSON 回退
+│   ├── hu_news_page.js              # 资讯首页轮播、筛选、分页
+│   ├── hu_api_config.js             # 后端接口地址配置
+│   ├── hu_app_interactions.js       # 提示反馈与剪贴板复制
+│   ├── hu_demo_game_data.js         # 战绩演示数据
+│   ├── hu_ai_config.js              # AI 接口地址配置
+│   └── hu_ai_assistant.js           # AI 对话与 SSE 流式响应
 ├── data/
-│   ├── hu_news.json            # 本地演示资讯数据（列表、搜索、详情共用）
-│   └── hu_posts.json           # 本地演示帖子数据（帖子详情共用）
-├── js/                         # AI 配置与交互脚本
-│   ├── hu_news_data.js         # 资讯接口加载（本地 JSON 回退）、结构校验与请求复用
-│   ├── hu_app_pages.js         # 启动、登录、搜索与页面导航交互
-│   ├── hu_app_auth.js          # 本地演示登录态
-│   ├── hu_demo_game_data.js    # 按登录账号稳定生成的战绩演示数据
-│   ├── hu_app_interactions.js  # 跨页面提示反馈与复制操作
-│   ├── hu_ai_config.js         # AI 后端地址配置
-│   └── hu_ai_assistant.js      # AI 聊天与 SSE 流式响应
-└── images/                     # 本地图片：启动页 splash/、资讯封面 news/、报告截图 report/
+│   ├── hu_news.json                 # 资讯演示数据（列表/搜索/详情共用）
+│   └── hu_posts.json                # 帖子演示数据
+├── font/                            # 本地 iconfont（css + ttf/woff/woff2）
+├── svg/                             # 图标源文件（检索自 iconfont.cn）
+└── images/                          # splash/ 启动图、news/ 资讯封面、report/ 报告截图
 ```
 
-## 安装与运行指南
+## 运行方式
 
-1. 使用任意现代浏览器（Chrome / Edge / Firefox / Safari）打开 `index.html`。
-2. 如需单独查看某个元素，可直接打开 `elements/` 目录下的对应 HTML 文件。
-3. 建议使用 VS Code 的 Live Server 插件或 Python 本地服务器预览：
+1. 直接双击 `index.html`，或进入 `elements/` 打开单个页面。
+2. 建议用本地服务器预览，避免 `file://` 下的跨域限制：
 
 ```bash
-# 进入项目目录后执行
+# 在 hepingyingdi-elements 目录执行
 python -m http.server 8080
 ```
 
-然后在浏览器访问 `http://localhost:8080`。
+浏览器访问 `http://localhost:8080`。
 
-## JS 效果说明
+3. 需要登录、视频与 AI 功能时，另行启动后端（Express + MySQL，端口 `8502`）；接口地址见 `js/hu_api_config.js`、`js/hu_ai_config.js`。
 
-- **消息列表**：点击消息项已读（角标消失）、3 秒后模拟新消息滑入、顶部快捷入口点击缩放反馈。
-- **社区与帖子卡**：顶部话题卡片自动轮播，支持左滑和键盘切换；左滑时当前卡向左滑出，右侧预览卡同步进入并逐级放大，右侧预览卡上下逐级缩小；关注/已关注状态切换、正文全文/收起、点赞心形弹跳动画、操作按钮点击缩放。
-- **九宫格**：图标悬停放大、点击涟漪、装饰中心 NEW 标签呼吸闪烁。
-- **底部导航**：Tab 选中态切换、图标弹跳、点击涟漪、点击“好友”模拟已读角标消失。
-- **页面控件**：资讯频道/话题、活动轮播、消息与联系人筛选、个人中心入口、战绩赛季/模式筛选均可交互；点赞、评论、发布动态、收藏等在当前页面演示，不上传或写入真实账号数据。
-- **反馈与分享**：未接入的外部功能会显示明确提示；资讯/帖子/战绩分享使用本地剪贴板复制，并在权限不可用时提示失败。
-- **接口驱动媒体**：资讯首页活动轮播通过 `GET /api/carousel` 加载，支持图片与视频混排，并保留自动轮播、左右滑动、圆点切换与暂停；帖子卡点击播放按钮后从 `GET /api/videos` 获取公共视频并内联播放；资讯详情页统一为全屏竖屏视频播放，视频资源同样来自 `GET /api/videos`，不再提供图文详情视图。接口不可用时回退为本地演示轮播和海报占位。
-- **搜索页**：搜索框支持提交；营地热搜和猜你想搜在常见手机宽度下并排展示，极窄屏自动纵向排列，条目均可直接检索；历史最多保存 8 条并可清空。热门榜单包含人气榜和高能榜两张横向滑动卡片，卡片条目可触发搜索。结果与资讯页使用同一份 `data/hu_news.json`，搜索返回会回到打开搜索前的页面。
-- **设置页**：参考提供的和平营地设置截图；登录后展示当前站内账号、对应演示角色数据、账号切换和退出入口，未登录不显示账号信息。深色模式、移动网络图片加载和战绩展示偏好保存在本机；绑定手机号、缓存清理等未接入的服务会明确提示。
-- **登录与注册页**：前端调用本机后端 `POST /api/auth/login` 与 `POST /api/auth/register`；后端及其 bcrypt 实现不包含在本目录，须启动另行提供的后端后才能验证。QQ、微信仍为明确标注的本机演示登录。未登录时个人中心和战绩页隐藏个人数据并提供登录入口；战绩样例不关联真实游戏账号。
-- **AI 助手**：前端调用 `POST /api/ai/chat/stream`；后端不包含在本目录。配置地址见 `js/hu_ai_config.js`；H5 页面需能访问 `8502` 端口后端，且后端需允许当前页面来源跨域请求。
-- **运行限制**：资讯内容使用本地 JSON 演示数据；轮播与帖子卡视频依赖独立后端，后端未启动时回退为本地演示轮播和海报占位。真实游戏战绩、短信验证、第三方授权及官方图片素材尚未接入。登录和 AI 接口同样依赖独立后端，本目录无法单独提供这些服务。
+## 前端调用接口（8 个）
 
-### JavaScript 与动画要求核对
+| 方法 | 路径 | 用途 |
+|---|---|---|
+| GET | `/api/carousel` | 资讯首页活动轮播（图片/视频混排） |
+| GET | `/api/videos` | 帖子卡视频与视频详情播放 |
+| GET | `/api/news` | 资讯列表与分页 |
+| GET | `/api/news/:id` | 资讯详情 |
+| GET | `/api/news/search` | 资讯搜索 |
+| POST | `/api/auth/login` | 手机号/用户名登录 |
+| POST | `/api/auth/register` | 注册 |
+| POST | `/api/ai/chat/stream` | AI 助手 SSE 流式对话 |
 
-本项目已实现以下 JavaScript 效果（不少于 6 项，覆盖轮播、Tab、滚动监听、本地存储、表单校验和搜索过滤等类型）：
+## JavaScript 效果与动画核对
+
+JavaScript 效果 8 项，覆盖轮播、Tab、滚动监听、本地存储、表单校验、搜索过滤等类型：
 
 | 效果 | 交互与实现位置 |
 |---|---|
 | 话题轮播 | 社区话题卡自动轮播，支持指针滑动和键盘切换；`elements/hu_post_card.html` |
-| 接口轮播与视频播放 | 资讯首页轮播从 `/api/carousel` 渲染图片/视频；帖子卡从 `/api/videos` 取公共视频并点击内联播放；资讯详情页从 `/api/videos` 取视频全屏播放；`js/hu_news_page.js`、`elements/hu_post_card.html`、`elements/hu_detail_page.html` |
-| 资讯接口 | 列表、详情、搜索分别调用 `GET /api/news`、`GET /api/news/:id`、`GET /api/news/search`；接口不可用时回退本地 JSON；`js/hu_news_data.js` |
-| 活动轮播 | 4 张独立活动卡自动轮播，支持圆点、键盘左右键和横向滑动；可手动暂停，悬停/聚焦/页面隐藏或减少动态效果时暂停；`elements/hu_news_page.html`、`js/hu_news_page.js` |
-| Tab 与话题筛选 | 切换资讯频道和话题后重新筛选卡片；`js/hu_news_page.js` |
-| 滚动监听与分页 | 滚动时更新频道栏样式；`IntersectionObserver` 按需加载资讯；`js/hu_news_page.js` |
-| 本地存储 | 搜索历史、设置偏好写入并从 `localStorage` 恢复；`js/hu_app_pages.js`、`elements/hu_settings_page.html` |
-| 表单校验 | 登录校验手机号/用户名与密码；注册校验用户名、密码强度、确认密码和协议勾选；`js/hu_app_pages.js`、`elements/hu_register_page.html` |
-| 搜索过滤 | 按标题、分类、作者、摘要和搜索词过滤本地资讯；`js/hu_app_pages.js` |
+| 接口轮播与视频播放 | 首页轮播从 `/api/carousel` 渲染；帖子卡与视频详情从 `/api/videos` 取视频；`js/hu_news_page.js`、`elements/hu_post_card.html`、`elements/hu_detail_page.html` |
+| 资讯接口 | 列表/详情/搜索调用 `/api/news`、`/api/news/:id`、`/api/news/search`，失败回退本地 JSON；`js/hu_news_data.js` |
+| 活动轮播 | 4 张活动卡自动轮播，支持圆点、键盘、滑动、暂停；`js/hu_news_page.js` |
+| Tab 与话题筛选 | 切换频道与话题后重新筛选卡片；`js/hu_news_page.js` |
+| 滚动监听与分页 | 滚动更新频道栏样式，`IntersectionObserver` 按需加载；`js/hu_news_page.js` |
+| 本地存储 | 搜索历史、设置偏好、登录态写入 `localStorage`；`js/hu_app_pages.js`、`js/hu_app_auth.js` |
+| 表单校验 | 登录校验手机号/用户名与密码，注册校验密码强度与协议；`js/hu_app_pages.js` |
+| 搜索过滤 | 按标题、分类、作者、摘要过滤资讯；`js/hu_app_pages.js` |
 
-动画至少 3 处，并覆盖 CSS `transition` 与 `@keyframes` 两种实现：
+动画 5 处，覆盖 CSS `transition` 与 `@keyframes` 两种：
 
 | 动画 | 类型 | 触发效果与实现位置 |
 |---|---|---|
-| 社区话题卡片切换 | `transition` | 卡片位移、缩放和淡出；`elements/hu_post_card.html` |
-| 设置开关 | `transition` | 切换时滑块移动、轨道变色；`elements/hu_settings_page.html` |
+| 社区话题卡片切换 | `transition` | 卡片位移、缩放、淡出；`elements/hu_post_card.html` |
+| 设置开关 | `transition` | 滑块移动、轨道变色；`elements/hu_settings_page.html` |
 | 新消息滑入 | `@keyframes` | 模拟新消息进入列表；`elements/hu_msg_item.html` |
-| 点赞反馈 | `@keyframes` | 点击点赞图标时弹跳；`elements/hu_post_card.html` |
+| 点赞反馈 | `@keyframes` | 点击点赞图标弹跳；`elements/hu_post_card.html` |
 | 下拉刷新指示器 | `@keyframes` | 刷新时旋转加载图标；`css/huwenhao.css` |
 
-## 图标说明（iconfont）
+另外，登录页按钮使用 `clip-path` 斜切角与 `radial-gradient` 点阵纹理，手机号登录面板使用 `@keyframes` 上滑动画。
 
-- 底部导航五个图标均检索自 [iconfont 阿里巴巴矢量图标库](https://www.iconfont.cn/)，图标 id 与原始名称见 `font/README.md`，可溯源。
-- 图标源文件存于 `svg/`，经编译生成图标字体包 `font/`（iconfont.css + ttf/woff/woff2），网页通过字体类名引用，不依赖在线资源。
+## 图标与资源
 
-## 注意事项
+- 底部导航 5 个图标检索自 [iconfont](https://www.iconfont.cn/)，id 与来源见 `font/README.md`，源文件存于 `svg/`。
+- 图片全部本地：启动页 `images/splash/`、资讯封面 `images/news/`（原创插画），不使用游戏官方素材。
+- 无 CDN、无在线字体、无带文字截图充当页面图片。
 
-- 所有图片、图标均为本地实现，未引用任何网络资源。
-- 资讯详情封面为本地生成的原创插画 `images/news/hu_news_cover_tomb.jpg`，不使用游戏官方素材。
-- 启动页背景图仅用于课程演示，不作为商业发布素材。
-- 因版权原因，App 原图中的真实头像、活动海报使用占位图或渐变块替代。
+## 已知限制
 
-## 三级项目指导书核对（2026-12-07）
-
-已按原始《高级网页设计 I》三级项目实验指导书（含附录 A、B）核对；不再以其他课程的衍生清单代替原书。指导书要求完整的移动端网站及配套后台、接口、文档和发布成果。当前目录仍是前端原型/元素演示集合，以下结论只描述本目录可见内容，不把未接入服务或组件演示页算作已完成交付。
-
-| 指导书要求 | 本目录现状 | 结论 |
-|---|---|---|
-| 至少 8 个完整前台页面；须有首页、栏目/列表、内容/详情、登录、注册、个人中心；后台页面另计 | 目录中有多个页面和元素演示，但不能仅按 HTML 文件数量计为完整页面；应逐页确认必选页面、结构与跳转 | 未能证明满足 |
-| 页面结构与样式规范 | 指导书要求每页正确设置 viewport、包含页头/主体/页脚，并引用同一个外部 CSS（文件名为本人姓名全拼）；目前 14 个页面均有 viewport 和页脚（带底部导航的页面由 `hu_app_chrome.js` 生成 `footer.hu_app_nav`，其余页面为静态 `footer.hu_footer`），且统一引用 `css/huwenhao.css`；各页面原本的内联 `<style>` 已全部迁入该文件，并按 `body.hu_page_*` 作用域类隔离 | 满足 |
-| 页面布局与视觉依据 | 页面主要为移动端原型；需确认至少一个页面高精度还原参考站点或按完整原创原型实现，并在报告附参考截图/原型稿 | 需补原型/参考材料和报告说明 |
-| 数据、接口和后端路径 | 资讯列表、详情、搜索已改走后端 `HWH_news` 表（前端保留本地 JSON 回退）；后端位于 `全站实践/backend`（Express + MySQL，端口 8502），轮播、视频、登录注册、AI 接口已联调；接口文档新增 3 个资讯接口。后端仍未纳入本仓库 | A 路径已用于资讯与媒体；后端需随项目提交 |
-| 登录注册、安全和后台鉴权 | 有登录相关前端页面/调用；后端未随目录提供。指导书要求登录、注册页面及接口、校验、状态保持，以及密码加密存储或图形验证码至少一项；后台页面和管理接口均须鉴权 | 部分前端原型；整体未满足/无法验证 |
-| 后台实体与仪表盘 | 本目录没有后台管理；要求至少 3 个实体分别支持列表、搜索、分页、增删改查，并有由统计接口真实数据驱动的图表 | 未满足 |
-| JavaScript 与动画 | 已逐项列出 7 项 JS 效果及 5 处动画；JS 涵盖轮播、Tab、滚动监听、本地存储、表单校验、搜索过滤，动画使用 CSS `transition` 和 `@keyframes` | 满足数量与类型要求；Canvas 非必需 |
-| 资源与代码规范 | 本地 iconfont 有 5 个图标及来源信息；仍须确认所有图片、图标、字体均本地、无 CDN、无带文字截图；命名以本人姓/名拼音开头，源码文件头注明姓名/学号/时间 | 图标数量有记录；其余需逐项核验 |
-| LLM 功能 | AI 助手前端请求独立后端，但后端不在本目录，当前不能证明实际调用可运行。指导书要求至少一项可运行的大模型能力，并在报告说明目的、实现方式与效果 | 未能证明满足 |
-| 提示词与过程记录 | 当前提示词记录为 25 条；2026-12-08、09 的记录均为真实会话，含时间、提示词全文、模型名称、产出与后续修改 | 数量满足；历史条目未补造 |
-| 文档、测试与提交物 | 已新增 `24002120502-胡文豪-interface.md` 与 `24002120502-胡文豪-database.md`（C 路径 JSON 结构与测试数据）；仍没有数据库导出、项目报告、演示视频及接口/交互/后台/兼容性测试截图 | 部分满足；报告与测试证据未完成 |
-| Git 发布与答辩 | 项目已发布至 Gitee、GitHub；本工作区本身不是 Git 仓库，无法在此核验项目是否有至少 3 次与功能对应的提交。指导书还要求链接可访问、准备现场答辩 | 发布链接已提供；提交粒度须在远端核验，答辩材料待完成 |
-
-**结论**：前端页面、统一样式、页脚与资讯接口已基本成型：14 个页面，资讯列表/详情/搜索接入后端 `HWH_news`，轮播、视频、登录注册、AI 接口已联调。但后端仍位于独立目录且未纳入本仓库，后台管理页面与统计图表、测试截图、数据库导出、演示视频和正式报告仍未完成，暂不能按“完整三级项目”提交。
+- QQ、微信登录为演示入口，未接第三方授权；评论、转发、收藏为页面内演示。
+- 后端位于独立目录，前端单独运行时登录、视频、AI 依赖本地 `8502` 服务。
+- 页面按 390px 移动端设计，桌面端居中展示，未做完整响应式适配。
