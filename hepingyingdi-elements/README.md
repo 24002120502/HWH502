@@ -48,7 +48,7 @@
 | 登录注册 | 注册页 | `elements/hu_register_page.html` | 用户名、密码强度、确认密码、协议校验 |
 | 登录注册 | 启动页 | `elements/hu_splash_page.html` | 全屏启动图，已登录直达资讯页 |
 | 扩展 | AI 助手 | `elements/hu_ai_assistant.html` | SSE 流式对话、连续提问、新建会话 |
-| 扩展 | 汇总预览页 | `index.html` | 单页切换器：左侧页面列表 + 手机框内嵌预览 |
+| 扩展 | 汇总预览页 | `index.html` | 只保留居中手机框，内嵌页面预览 |
 
 ## 目录结构
 

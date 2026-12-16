@@ -4,84 +4,41 @@
   <!-- 姓名：胡文豪 | 学号：24002120502 | 日期：2026-12-16 | 大模型：DeepSeek-V4.1-Flash -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>24002120502 胡文豪 - 和平营地移动端网站</title>
+  <title>和平营地 - 胡文豪 24002120502</title>
   <link rel="stylesheet" href="css/huwenhao.css?v=20261216">
 </head>
 <body class="hu_page_index">
-  <aside class="hu_index_side">
-    <div class="hu_info">
-      <h1>和平营地 · 移动端网站</h1>
-      <p>学号：24002120502 &nbsp;|&nbsp; 姓名：胡文豪 &nbsp;|&nbsp; 班级：电商 24005</p>
-    </div>
-    <nav class="hu_index_list" aria-label="页面列表">
-      <button class="hu_index_link hu_index_link_active" type="button" data-index-key="splash"><span class="hu_index_no">01</span>启动页</button>
-      <button class="hu_index_link" type="button" data-index-key="login"><span class="hu_index_no">02</span>登录页</button>
-      <button class="hu_index_link" type="button" data-index-key="register"><span class="hu_index_no">03</span>注册页</button>
-      <button class="hu_index_link" type="button" data-index-key="news"><span class="hu_index_no">04</span>资讯首页</button>
-      <button class="hu_index_link" type="button" data-index-key="detail"><span class="hu_index_no">05</span>视频资讯详情</button>
-      <button class="hu_index_link" type="button" data-index-key="community"><span class="hu_index_no">06</span>社区广场</button>
-      <button class="hu_index_link" type="button" data-index-key="post"><span class="hu_index_no">07</span>社区帖子详情</button>
-      <button class="hu_index_link" type="button" data-index-key="friend"><span class="hu_index_no">08</span>消息/联系人</button>
-      <button class="hu_index_link" type="button" data-index-key="search"><span class="hu_index_no">09</span>统一搜索</button>
-      <button class="hu_index_link" type="button" data-index-key="me"><span class="hu_index_no">10</span>个人中心</button>
-      <button class="hu_index_link" type="button" data-index-key="settings"><span class="hu_index_no">11</span>账号设置</button>
-      <button class="hu_index_link" type="button" data-index-key="record"><span class="hu_index_no">12</span>战绩与底部导航</button>
-      <button class="hu_index_link" type="button" data-index-key="ai"><span class="hu_index_no">13</span>AI 助手</button>
-    </nav>
-  </aside>
-
-  <main class="hu_index_stage">
-    <div class="hu_index_phone">
-      <div class="hu_index_bar">
-        <span class="hu_index_title">APP 启动画面</span>
-        <a class="hu_index_open" href="elements/hu_splash_page.html" target="_blank" rel="noopener">新窗口打开</a>
-      </div>
-      <iframe class="hu_index_frame" src="elements/hu_splash_page.html" title="页面预览"></iframe>
-    </div>
+  <main class="hu_index_phone">
+    <iframe class="hu_index_frame" src="elements/hu_splash_page.html" title="和平营地页面预览" allow="autoplay; clipboard-write"></iframe>
   </main>
-
-  <footer class="hu_footer hu_footer_dark">和平营地 · 胡文豪 24002120502 · 网页元素设计汇总</footer>
-
   <script>
     (() => {
       'use strict';
 
       const hu_pages = {
-        splash: { file: 'elements/hu_splash_page.html', title: 'APP 启动画面' },
-        login: { file: 'elements/hu_login_page.html', title: '登录页' },
-        register: { file: 'elements/hu_register_page.html', title: '注册页' },
-        news: { file: 'elements/hu_news_page.html', title: '资讯首页' },
-        detail: { file: 'elements/hu_detail_page.html?id=gun-test', title: '视频资讯详情' },
-        community: { file: 'elements/hu_post_card.html', title: '社区广场（帖子卡）' },
-        post: { file: 'elements/hu_post_detail.html?id=103', title: '社区帖子详情' },
-        friend: { file: 'elements/hu_msg_item.html', title: '消息/联系人' },
-        search: { file: 'elements/hu_search_page.html', title: '统一搜索' },
-        me: { file: 'elements/hu_profile_grid.html', title: '个人中心' },
-        settings: { file: 'elements/hu_settings_page.html', title: '账号设置' },
-        record: { file: 'elements/hu_bottom_nav.html', title: '战绩与底部导航' },
-        ai: { file: 'elements/hu_ai_assistant.html', title: 'AI 助手' }
+        splash: 'elements/hu_splash_page.html',
+        login: 'elements/hu_login_page.html',
+        register: 'elements/hu_register_page.html',
+        news: 'elements/hu_news_page.html',
+        detail: 'elements/hu_detail_page.html?id=gun-test',
+        community: 'elements/hu_post_card.html',
+        post: 'elements/hu_post_detail.html?id=103',
+        friend: 'elements/hu_msg_item.html',
+        search: 'elements/hu_search_page.html',
+        me: 'elements/hu_profile_grid.html',
+        settings: 'elements/hu_settings_page.html',
+        record: 'elements/hu_bottom_nav.html',
+        ai: 'elements/hu_ai_assistant.html'
       };
 
       const hu_frame = document.querySelector('.hu_index_frame');
-      const hu_title = document.querySelector('.hu_index_title');
-      const hu_open_link = document.querySelector('.hu_index_open');
-      const hu_links = Array.from(document.querySelectorAll('[data-index-key]'));
-      let hu_active_page_key = 'splash';
+      let hu_active_key = 'splash';
       let hu_search_return_key = null;
 
-      const hu_select_page = (hu_key, hu_force) => {
-        const hu_page = hu_pages[hu_key];
-        if (!hu_page) return false;
-
-        if (hu_force || hu_frame.getAttribute('src') !== hu_page.file) {
-          hu_frame.setAttribute('src', hu_page.file);
-        }
-        hu_title.textContent = hu_page.title;
-        hu_open_link.href = hu_page.file;
-        hu_links.forEach(hu_link => {
-          hu_link.classList.toggle('hu_index_link_active', hu_link.dataset.indexKey === hu_key);
-        });
-        hu_active_page_key = hu_key;
+      const hu_select_page = hu_key => {
+        if (!hu_pages[hu_key]) return false;
+        hu_active_key = hu_key;
+        hu_frame.setAttribute('src', hu_pages[hu_key]);
         return true;
       };
 
@@ -90,53 +47,24 @@
         hu_frame.contentWindow?.postMessage({ type: 'hu_app_shell', mobile: hu_mobile }, '*');
       };
 
-      // 页面内部自行跳转（如启动页跳登录页）时，同步左侧高亮与标题
-      const hu_sync_from_frame = () => {
-        let hu_path = '';
-        try {
-          hu_path = hu_frame.contentWindow.location.pathname.split('/').pop() || '';
-        } catch (hu_error) {
-          return;
-        }
-        const hu_key = Object.keys(hu_pages).find(key => hu_pages[key].file.split('?')[0].split('/').pop() === hu_path);
-        if (!hu_key || hu_key === hu_active_page_key) return;
-        hu_active_page_key = hu_key;
-        hu_title.textContent = hu_pages[hu_key].title;
-        hu_open_link.href = hu_pages[hu_key].file;
-        hu_links.forEach(hu_link => {
-          hu_link.classList.toggle('hu_index_link_active', hu_link.dataset.indexKey === hu_key);
-        });
-      };
-
-      hu_links.forEach(hu_link => {
-        hu_link.addEventListener('click', () => hu_select_page(hu_link.dataset.indexKey));
-      });
-
-      hu_frame.addEventListener('load', () => {
-        hu_send_shell_mode();
-        hu_sync_from_frame();
-      });
+      hu_frame.addEventListener('load', hu_send_shell_mode);
       window.addEventListener('resize', hu_send_shell_mode);
 
       window.addEventListener('message', hu_event => {
         if (hu_event.source !== hu_frame.contentWindow) return;
 
         if (hu_event.data?.type === 'hu_app_navigate') {
-          hu_search_return_key = hu_event.data.key === 'search' ? hu_active_page_key : null;
+          hu_search_return_key = hu_event.data.key === 'search' ? hu_active_key : null;
           hu_select_page(hu_event.data.key);
           return;
         }
         if (hu_event.data?.type === 'hu_app_back') {
           const hu_fallback_key = hu_pages[hu_event.data.fallbackKey] ? hu_event.data.fallbackKey : 'news';
-          const hu_return_key = hu_active_page_key === 'search' && hu_search_return_key
-            ? hu_search_return_key
-            : hu_fallback_key;
+          hu_select_page(hu_search_return_key || hu_fallback_key);
           hu_search_return_key = null;
-          hu_select_page(hu_return_key);
         }
       });
 
-      hu_select_page('splash', true);
       hu_send_shell_mode();
     })();
   </script>
