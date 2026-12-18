@@ -1,6 +1,6 @@
 /*
  * 姓名：胡文豪 | 学号：24002120502
- * 时间：2026-12-06 | 大模型：Copilot SDK（具体型号未向会话提供）
+ * 时间：2026-12-18 | 大模型：DeepSeek-V4.1-Flash
  */
 (function () {
   'use strict';
@@ -8,17 +8,31 @@
   const hu_demo_storage_key = 'hu_app_demo_login_provider';
   const hu_session_storage_key = 'hu_app_auth_session';
 
+  // 接口基地址：默认本机 http://localhost:8502，可用 window.HU_API_BASE 覆盖
+  function hu_resolve_api_base() {
+    const hu_manual = typeof window.HU_API_BASE === 'string' ? window.HU_API_BASE.trim() : '';
+    if (hu_manual) return hu_manual.replace(/\/+$/, '');
+    return 'http://localhost:8502';
+  }
+
+  function hu_connection_hint() {
+    const hu_base = hu_resolve_api_base();
+    if (window.location.protocol === 'https:') {
+      return '当前页面是 HTTPS，浏览器会拦截 http 接口（' + hu_base + '）。请改用 http 或本地文件方式打开。';
+    }
+    return '无法连接账户服务（' + hu_base + '），请确认后端已启动。';
+  }
+
   async function hu_auth_request(hu_path, hu_body) {
-    const hu_host = window.location.hostname || 'localhost';
     let hu_response;
     try {
-      hu_response = await window.fetch('http://' + hu_host + ':8502/api/auth/' + hu_path, {
+      hu_response = await window.fetch(hu_resolve_api_base() + '/api/auth/' + hu_path, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(hu_body)
       });
     } catch (hu_error) {
-      throw new Error('无法连接账户服务，请确认后端已启动并检查网络。');
+      throw new Error(hu_connection_hint());
     }
 
     let hu_payload;

@@ -109,6 +109,14 @@ python -m http.server 8080
 
 3. 需要登录、视频与 AI 功能时，另行启动后端（Express + MySQL，端口 `8502`）；接口地址见 `js/hu_api_config.js`、`js/hu_ai_config.js`。
 
+接口基地址默认固定为 `http://localhost:8502`；如需在其他设备调试，可在页面里设置：
+
+```html
+<script>window.HU_API_BASE = 'http://电脑局域网IP:8502';</script>
+```
+
+注意：HTTPS 页面会被浏览器按混合内容拦截 http 接口，登录页会给出明确提示。
+
 ## 前端调用接口（8 个）
 
 | 方法 | 路径 | 用途 |

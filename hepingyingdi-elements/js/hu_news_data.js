@@ -13,8 +13,7 @@
     if (window.hu_api_config && window.hu_api_config.base_url) {
       return window.hu_api_config.base_url;
     }
-    const hu_host = window.location.hostname || 'localhost';
-    return 'http://' + hu_host + ':8502';
+    return 'http://localhost:8502';
   }
 
   function hu_normalize_item(hu_item) {

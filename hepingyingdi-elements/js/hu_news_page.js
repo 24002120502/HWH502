@@ -348,7 +348,7 @@
     if (hu_item.cover) {
       const hu_base = (window.hu_api_config && window.hu_api_config.base_url)
         ? window.hu_api_config.base_url
-        : ('http://' + (window.location.hostname || 'localhost') + ':8502');
+        : 'http://localhost:8502';
       hu_thumb.classList.add('has-cover');
       hu_thumb.style.backgroundImage = 'url("' + hu_base + '/' + hu_item.cover + '")';
     } else {
