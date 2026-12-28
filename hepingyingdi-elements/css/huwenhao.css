@@ -22,12 +22,14 @@
   --hu-border: #e7ebee;
   --hu-gold: #f5b900;
   --hu-gold-light: #ffd43b;
+  --hu-accent: #f3a900;
   --hu-red: #ff3b30;
   --hu-green: #34c759;
   --hu-blue: #0a84ff;
   --hu-radius: 12px;
   --hu-radius-sm: 8px;
   --hu-space: 16px;
+  --hu-font-size: 16px;
 }
 
 * {
@@ -37,7 +39,7 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: var(--hu-font-size, 16px);
   -webkit-font-smoothing: antialiased;
   overscroll-behavior-y: none;
 }
@@ -255,7 +257,7 @@ html.hu_page_entering body {
 .hu_app_nav_icon .hu_iconfont { font-size: 23px; line-height: 1; }
 .hu_app_nav_label { font-size: 11px; line-height: 16px; color: #90969d; }
 .hu_app_nav_item_active .hu_iconfont,
-.hu_app_nav_item_active .hu_app_nav_label { color: #f3a900; }
+.hu_app_nav_item_active .hu_app_nav_label { color: var(--hu-accent); }
 .hu_app_nav_badge { position: absolute; top: -4px; right: -12px; min-width: 15px; height: 16px; padding: 0 3px; border-radius: 3px; background: #ed7028; color: #fff; font-size: 10px; line-height: 16px; font-weight: 700; }
 
 .hu_phone.hu_phone_has_nav { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }

@@ -9,10 +9,10 @@ description: 提交项目到 Gitee 远程仓库并推送。当用户说 提交�
 
 ## 仓库约定
 
-- 项目根目录：d:\02_个人数据\学习资料\高级网页设计
+- 项目根目录：当前 Git 仓库根目录
 - 远程 origin：https://gitee.com/neusoft_wangyao_jsj/gaojiwangyehuwenhao.git
 - 默认分支：master（Gitee 默认分支名）
-- 提交者已配置（胡文豪 / hwhpl20242006@qq.com），凭据由 Git Credential Manager（credential.helper=manager）托管
+- 提交者已配置（姓名 / 本机 Git 配置的邮箱），凭据由 Git Credential Manager（credential.helper=manager）托管
 
 ## 流程
 

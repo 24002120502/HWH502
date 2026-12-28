@@ -1,3 +1,17 @@
 .trae-html-share-packages/
 .screenshots/
 db/node_modules/
+
+# 环境变量与密钥文件
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+
+# 日志
+*.log
+
+# 本机资料与打包文件
+高级网页设计项目资料/
+HWH_提交技能包.zip

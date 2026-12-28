@@ -9,11 +9,11 @@ description: 将项目提交并推送到 GitHub 仓库（SSH 公钥认证）。�
 
 ## 仓库约定
 
-- 项目根目录：d:\02_个人数据\学习资料\高级网页设计
+- 项目根目录：当前 Git 仓库根目录
 - GitHub 远程名：github（origin 已被 gitee 占用，勿动 origin）
 - 远程地址（SSH，公钥认证）：git@github.com:24002120502/HWH502.git
 - 分支：master（跟随本地当前分支推送）
-- 提交者已配置（胡文豪 / hwhpl20242006@qq.com）
+- 提交者已配置（姓名 / 本机 Git 配置的邮箱）
 
 ## 流程
 

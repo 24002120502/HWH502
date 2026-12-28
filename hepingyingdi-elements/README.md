@@ -83,6 +83,7 @@ hepingyingdi-elements/
 │   ├── hu_news_data.js              # 资讯接口加载、校验与本地 JSON 回退
 │   ├── hu_news_page.js              # 资讯首页轮播、筛选、分页
 │   ├── hu_api_config.js             # 后端接口地址配置
+│   ├── hu_theme.js                  # 主题变量加载（GET /api/theme）
 │   ├── hu_app_interactions.js       # 提示反馈与剪贴板复制
 │   ├── hu_demo_game_data.js         # 战绩演示数据
 │   ├── hu_ai_config.js              # AI 接口地址配置
@@ -92,7 +93,7 @@ hepingyingdi-elements/
 │   └── hu_posts.json                # 帖子演示数据
 ├── font/                            # 本地 iconfont（css + ttf/woff/woff2）
 ├── svg/                             # 图标源文件（检索自 iconfont.cn）
-└── images/                          # splash/ 启动图、news/ 资讯封面、report/ 报告截图
+└── images/                          # splash/ 启动图、report/ 报告截图
 ```
 
 ## 运行方式
@@ -117,7 +118,30 @@ python -m http.server 8080
 
 注意：HTTPS 页面会被浏览器按混合内容拦截 http 接口，登录页会给出明确提示。
 
-## 前端调用接口（8 个）
+## 由后端托管的访问方式（推荐）
+
+启动后端后，页面由后端统一提供，不再依赖本地静态服务器：
+
+| 地址 | 内容 |
+|---|---|
+| `http://localhost:8502/hu/index.html` | 汇总预览页 |
+| `http://localhost:8502/hu/elements/hu_news_page.html` | 资讯首页 |
+
+后端 `app.js` 以 `/hu` 前缀托管本目录，目录可用环境变量 `HWH_CAMP_DIR` 覆盖；HTML/CSS/JS 不缓存，改完刷新即生效。
+
+### 主题样式由数据库控制
+
+页面配色、圆角、字号等来自后端 `GET /api/theme`，数据表为 `HWH_theme`：
+
+```sql
+UPDATE HWH_theme SET var_value = '#ff2d55' WHERE var_name = '--hu-accent';
+UPDATE HWH_theme SET var_value = '#fff1c9' WHERE var_name = '--hu-bg';
+UPDATE HWH_theme SET var_value = '18px'    WHERE var_name = '--hu-font-size';
+```
+
+刷新页面即生效，无需重启后端。字段与默认值见数据库文档「主题配置表 HWH_theme」。
+
+## 前端调用接口（9 个）
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
@@ -129,6 +153,7 @@ python -m http.server 8080
 | POST | `/api/auth/login` | 手机号/用户名登录 |
 | POST | `/api/auth/register` | 注册 |
 | POST | `/api/ai/chat/stream` | AI 助手 SSE 流式对话 |
+| GET | `/api/theme` | 主题 CSS 变量（13 个页面统一加载） |
 
 ## JavaScript 效果与动画核对
 
@@ -161,7 +186,7 @@ JavaScript 效果 8 项，覆盖轮播、Tab、滚动监听、本地存储、表
 ## 图标与资源
 
 - 底部导航 5 个图标检索自 [iconfont](https://www.iconfont.cn/)，id 与来源见 `font/README.md`，源文件存于 `svg/`。
-- 图片全部本地：启动页 `images/splash/`、资讯封面 `images/news/`（原创插画），不使用游戏官方素材。
+- 图片全部本地：启动页背景 `images/splash/`、报告截图 `images/report/`；资讯封面由后端媒体库下发，不使用游戏官方素材。
 - 无 CDN、无在线字体、无带文字截图充当页面图片。
 
 ## 已知限制
